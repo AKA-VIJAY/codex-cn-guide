@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="面向中文开发者的 Codex 实战教程：从安装、提示词、AGENTS.md 到安全审查与高效工作流。">
+  <meta name="keywords" content="Codex教程,OpenAI Codex,AI编程,AGENTS.md,Codex CLI">
+  <meta name="author" content="Codex 实战指南">
+  <meta property="og:title" content="Codex 实战指南｜中文开发者教程">
+  <meta property="og:description" content="从第一次任务到复杂工程协作，系统掌握 Codex。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="theme-color" content="#07130f">
+  <title>Codex 实战指南｜中文开发者教程</title>
+  <link rel="canonical" href="https://aka-vijay.github.io/codex-cn-guide/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "name": "Codex 实战指南",
+    "description": "面向中文开发者的 Codex 实战教程",
+    "provider": {"@type": "Organization", "name": "Codex 实战指南"},
+    "inLanguage": "zh-CN",
+    "isAccessibleForFree": true
+  }
+  </script>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="返回首页">
+      <span class="brand-mark">&gt;_</span>
+      <span>CODEX<span class="brand-dot">.</span>指南</span>
+    </a>
+    <nav class="top-nav" aria-label="主导航">
+      <a href="#learn">教程</a>
+      <a href="#workflow">工作流</a>
+      <a href="#prompts">提示词</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="header-cta" href="#start">开始学习 <span>↗</span></a>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-grid"></div>
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> 中文 Codex 实战教程</div>
+        <h1>把 AI 编程助手<br>变成你的<span>工程队友</span></h1>
+        <p>不只教你“让 Codex 写代码”，更教你如何定义任务、控制风险、验证结果，并建立可复用的 AI 开发工作流。</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#start">从零开始 <span>→</span></a>
+          <a class="button ghost" href="#prompts">获取提示词模板</a>
+        </div>
+        <div class="hero-metrics">
+          <div><strong>7</strong><span>核心章节</span></div>
+          <div><strong>20+</strong><span>实战模板</span></div>
+          <div><strong>0¥</strong><span>免费阅读</span></div>
+        </div>
+      </div>
+      <div class="terminal-card" aria-label="Codex 使用演示">
+        <div class="terminal-top">
+          <div class="terminal-dots"><i></i><i></i><i></i></div>
+          <span>codex · tutorial</span>
+          <b>LIVE</b>
+        </div>
+        <div class="terminal-body">
+          <p><span class="muted">~/my-project</span> <span class="green">codex</span></p>
+          <p class="terminal-question">› 帮我分析这个项目，并修复登录接口的<br>&nbsp;&nbsp;超时问题。先解释根因，再修改和测试。</p>
+          <div class="thinking"><i></i> 正在读取项目结构...</div>
+          <div class="file-line"><span>✓</span> 检查 <b>src/api/auth.ts</b></div>
+          <div class="file-line"><span>✓</span> 发现连接池未设置超时</div>
+          <div class="file-line"><span>✓</span> 添加回归测试并通过</div>
+          <div class="terminal-result">
+            <span>完成</span>
+            修改 2 个文件 · 6 个测试通过
+          </div>
+          <p class="cursor-line"><span class="muted">~/my-project</span> <i></i></p>
+        </div>
+        <div class="terminal-label">清晰任务 + 验证标准 = 稳定结果</div>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="教程特点">
+      <span>以官方文档为事实基础</span>
+      <span>◈</span>
+      <span>适合 CLI / IDE / Codex App</span>
+      <span>◈</span>
+      <span>持续更新工作流</span>
+      <span>◈</span>
+      <span>不隶属于 OpenAI</span>
+    </section>
+
+    <aside class="ad-shell ad-wide" data-ad-slot="top">
+      <span>广告位 · 支持本站持续更新</span>
+      <small>广告启用后将在这里展示</small>
+    </aside>
+
+    <section class="section" id="learn">
+      <div class="section-heading">
+        <div>
+          <span class="section-index">01 / LEARNING PATH</span>
+          <h2>一条清晰的学习路线</h2>
+          <p>从第一次对话，到让 Codex 稳定完成跨文件工程任务。</p>
+        </div>
+        <label class="search-box">
+          <span>⌕</span>
+          <input id="lessonSearch" type="search" placeholder="搜索教程..." aria-label="搜索教程">
+        </label>
+      </div>
+
+      <div class="lesson-grid" id="lessonGrid">
+        <article class="lesson featured" id="start" data-search="入门 安装 启动 第一个任务">
+          <div class="lesson-top"><span>01</span><b>入门</b><i>15 MIN</i></div>
+          <h3>第一次把任务交给 Codex</h3>
+          <p>认识不同使用界面，准备项目，并完成一个有验证结果的真实任务。</p>
+          <div class="lesson-code">
+            <code>npm i -g @openai/codex</code>
+            <button class="copy-btn" data-copy="npm i -g @openai/codex">复制</button>
+          </div>
+          <ul>
+            <li>在项目目录启动 Codex</li>
+            <li>先让它读取上下文，再明确修改目标</li>
+            <li>要求它运行项目已有测试</li>
+          </ul>
+          <a href="#quickstart">阅读本章 <span>→</span></a>
+        </article>
+
+        <article class="lesson" data-search="提示词 prompt 上下文 需求 验收">
+          <div class="lesson-top"><span>02</span><b>核心</b><i>20 MIN</i></div>
+          <h3>写出可执行的任务描述</h3>
+          <p>用“目标、范围、约束、验证”四段式减少返工。</p>
+          <div class="lesson-tags"><span>提示词</span><span>上下文</span><span>验收</span></div>
+          <a href="#prompts">查看模板 <span>→</span></a>
+        </article>
+
+        <article class="lesson" data-search="AGENTS.md 项目规则 规范 命令">
+          <div class="lesson-top"><span>03</span><b>进阶</b><i>25 MIN</i></div>
+          <h3>用 AGENTS.md 固化规则</h3>
+          <p>告诉 Codex 项目结构、编码规范、测试命令和不能触碰的边界。</p>
+          <div class="lesson-tags"><span>AGENTS.md</span><span>规范</span></div>
+          <a href="#agents">阅读本章 <span>→</span></a>
+        </article>
+
+        <article class="lesson" data-search="审查 安全 diff git 风险 权限">
+          <div class="lesson-top"><span>04</span><b>必修</b><i>20 MIN</i></div>
+          <h3>审查修改与控制风险</h3>
+          <p>读懂变更、限制权限、识别危险操作，并保留人工决策点。</p>
+          <div class="lesson-tags"><span>安全</span><span>代码审查</span></div>
+          <a href="#safety">阅读本章 <span>→</span></a>
+        </article>
+
+        <article class="lesson" data-search="调试 bug 根因 测试 修复">
+          <div class="lesson-top"><span>05</span><b>实战</b><i>30 MIN</i></div>
+          <h3>让 Codex 调试复杂问题</h3>
+          <p>要求复现、定位、最小修复和回归测试，不接受“看起来能用”。</p>
+          <div class="lesson-tags"><span>Debug</span><span>测试</span></div>
+          <a href="#workflow">查看工作流 <span>→</span></a>
+        </article>
+
+        <article class="lesson" data-search="自动化 技能 skill mcp 工具">
+          <div class="lesson-top"><span>06</span><b>扩展</b><i>35 MIN</i></div>
+          <h3>扩展 Codex 的能力边界</h3>
+          <p>理解 Skills、MCP 和自动化分别适合解决什么问题。</p>
+          <div class="lesson-tags"><span>Skills</span><span>MCP</span></div>
+          <a href="#extensions">阅读本章 <span>→</span></a>
+        </article>
+      </div>
+      <p class="empty-state" id="emptyState">没有找到匹配的教程。试试“提示词”或“安全”。</p>
+    </section>
+
+    <section class="deep-dive" id="quickstart">
+      <div class="deep-sidebar">
+        <span class="section-index">02 / QUICK START</span>
+        <h2>从一个好任务开始</h2>
+        <p>Codex 的输出质量，首先取决于任务是否足够明确。</p>
+        <nav>
+          <a class="active" href="#quickstart">快速开始</a>
+          <a href="#prompts">任务描述</a>
+          <a href="#agents">项目规则</a>
+          <a href="#safety">安全审查</a>
+        </nav>
+      </div>
+      <div class="article-body">
+        <span class="chapter-label">核心方法</span>
+        <h2>不要只说“修一下这个 Bug”</h2>
+        <p class="lead">一个可执行的 Codex 任务应回答四个问题：要达成什么结果、允许改哪里、有哪些约束、如何证明完成。</p>
+        <div class="compare-grid">
+          <div class="compare bad">
+            <span>不推荐</span>
+            <p>“登录坏了，帮我修一下。”</p>
+            <small>缺少复现条件、范围和验收方式。</small>
+          </div>
+          <div class="compare good">
+            <span>推荐</span>
+            <p>“复现用户首次登录偶发 504 的问题。仅修改 auth 模块，保留现有 API；解释根因，添加回归测试并运行测试。”</p>
+            <small>目标、范围、约束和验证都很明确。</small>
+          </div>
+        </div>
+        <div class="principles">
+          <div><strong>01</strong><h3>先读再改</h3><p>让 Codex 先检查相关代码、配置和测试，确认理解后再实施。</p></div>
+          <div><strong>02</strong><h3>缩小范围</h3><p>指出允许修改的模块，避免无关重构扩大风险。</p></div>
+          <div><strong>03</strong><h3>要求验证</h3><p>明确测试、构建、lint 或手工检查的验收标准。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="ad-shell ad-inline" data-ad-slot="article">
+      <span>内容推荐 / 广告</span>
+      <small>此位置适合原生广告或课程推荐</small>
+    </aside>
+
+    <section class="section dark-section" id="workflow">
+      <div class="section-heading">
+        <div>
+          <span class="section-index">03 / RELIABLE WORKFLOW</span>
+          <h2>稳定交付的五步工作流</h2>
+          <p>把复杂任务拆成可观察、可审查、可回滚的步骤。</p>
+        </div>
+      </div>
+      <div class="workflow">
+        <article><span>01</span><div><b>CONTEXT</b><h3>建立上下文</h3><p>读取项目结构、相关文件和现有规则，先确认当前行为。</p></div></article>
+        <article><span>02</span><div><b>PLAN</b><h3>提出计划</h3><p>对高风险或跨模块任务，先列步骤、风险和验证方式。</p></div></article>
+        <article><span>03</span><div><b>IMPLEMENT</b><h3>小步实现</h3><p>保持改动聚焦，遵循项目现有模式，不顺手做无关重构。</p></div></article>
+        <article><span>04</span><div><b>VERIFY</b><h3>执行验证</h3><p>运行针对性测试、构建和静态检查，处理真实失败。</p></div></article>
+        <article><span>05</span><div><b>REVIEW</b><h3>审查差异</h3><p>检查最终 diff、剩余风险和未验证项，再决定是否合并。</p></div></article>
+      </div>
+    </section>
+
+    <section class="section prompt-section" id="prompts">
+      <div class="section-heading">
+        <div>
+          <span class="section-index">04 / PROMPT BUILDER</span>
+          <h2>生成你的任务提示词</h2>
+          <p>填写四个关键字段，得到可直接交给 Codex 的任务描述。</p>
+        </div>
+      </div>
+      <div class="prompt-builder">
+        <form id="promptForm">
+          <label>目标结果<textarea id="goalInput" placeholder="例如：修复首次登录偶发 504 问题"></textarea></label>
+          <label>允许范围<input id="scopeInput" placeholder="例如：仅修改 src/auth 和相关测试"></label>
+          <label>关键约束<input id="constraintInput" placeholder="例如：保持现有 API 向后兼容"></label>
+          <label>验收方式<input id="verifyInput" placeholder="例如：添加回归测试并运行 npm test"></label>
+          <button class="button primary" type="submit">生成提示词 <span>→</span></button>
+        </form>
+        <div class="prompt-output">
+          <div class="output-top"><span>生成结果</span><button id="copyPrompt" type="button">复制全文</button></div>
+          <pre id="promptResult">请先阅读相关代码、项目规则和现有测试。
+
+目标：修复首次登录偶发 504 问题。
+范围：仅修改 src/auth 和相关测试。
+约束：保持现有 API 向后兼容。
+验收：添加回归测试并运行 npm test。
+
+实施前简要说明根因和计划；完成后总结修改、验证结果和剩余风险。</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section split-section" id="agents">
+      <div>
+        <span class="section-index">05 / PROJECT RULES</span>
+        <h2>用 AGENTS.md 告诉 Codex 如何工作</h2>
+        <p>把长期有效的项目约定写进仓库，而不是在每次对话里重复。</p>
+        <ul class="check-list">
+          <li>项目结构与关键模块</li>
+          <li>安装、测试、构建和 lint 命令</li>
+          <li>编码风格与现有设计模式</li>
+          <li>禁止修改的文件与安全边界</li>
+        </ul>
+        <a class="text-link" href="https://developers.openai.com/codex/guides/agents-md" target="_blank" rel="noopener">查看 OpenAI 官方 AGENTS.md 指南 <span>↗</span></a>
+      </div>
+      <div class="code-window">
+        <div><span>AGENTS.md</span><button class="copy-btn" data-copy="# Project guide&#10;&#10;## Commands&#10;- Test: npm test&#10;- Lint: npm run lint&#10;&#10;## Rules&#10;- Keep public APIs backward compatible&#10;- Add tests for bug fixes&#10;- Never edit generated files">复制</button></div>
+        <pre><code><em># Project guide</em>
+
+<b>## Commands</b>
+- Test: <span>npm test</span>
+- Lint: <span>npm run lint</span>
+
+<b>## Rules</b>
+- Keep public APIs backward compatible
+- Add tests for bug fixes
+- Never edit generated files</code></pre>
+      </div>
+    </section>
+
+    <section class="section safety-section" id="safety">
+      <span class="section-index">06 / SAFETY</span>
+      <div class="safety-title">
+        <h2>把最终决定留给人</h2>
+        <p>Codex 能提高开发速度，但你仍应对权限、数据和生产变更负责。</p>
+      </div>
+      <div class="safety-grid">
+        <article><span>01</span><h3>不要暴露密钥</h3><p>不要把 API 密钥、密码、生产数据或客户隐私写进提示词和仓库。</p></article>
+        <article><span>02</span><h3>审查危险命令</h3><p>删除、覆盖、迁移数据以及生产部署前，必须明确检查影响范围。</p></article>
+        <article><span>03</span><h3>查看最终差异</h3><p>合并前阅读 diff，确认没有无关改动、调试代码或静默行为变化。</p></article>
+        <article><span>04</span><h3>保留回滚路径</h3><p>使用版本控制、小步提交和备份，确保出现问题时可以恢复。</p></article>
+      </div>
+    </section>
+
+    <section class="section extensions-section" id="extensions">
+      <div class="section-heading">
+        <div>
+          <span class="section-index">07 / EXTENSIONS</span>
+          <h2>选择合适的扩展方式</h2>
+        </div>
+      </div>
+      <div class="extension-grid">
+        <article><span>AGENTS.md</span><h3>仓库规则</h3><p>适合长期有效的项目约定、命令和验证要求。</p></article>
+        <article><span>Skills</span><h3>可复用流程</h3><p>适合带脚本、参考资料和步骤的重复性任务。</p></article>
+        <article><span>MCP</span><h3>外部工具与数据</h3><p>适合连接文档、代码托管、数据库或内部系统。</p></article>
+        <article><span>Automations</span><h3>定时任务</h3><p>适合周期性检查、摘要、监控与后续跟进。</p></article>
+      </div>
+    </section>
+
+    <section class="section faq-section" id="faq">
+      <span class="section-index">08 / FAQ</span>
+      <h2>常见问题</h2>
+      <div class="faq-list">
+        <details><summary>Codex 可以完全替代程序员吗？<span>+</span></summary><p>不能。Codex 擅长阅读、修改、测试和解释代码，但需求判断、架构取舍、安全责任和最终验收仍需要人负责。</p></details>
+        <details><summary>应该一次让 Codex 修改多少内容？<span>+</span></summary><p>优先选择范围清晰、可以独立验证的任务。跨模块任务应先让它提出计划，再分阶段实现和检查。</p></details>
+        <details><summary>怎样减少 Codex 的错误修改？<span>+</span></summary><p>提供项目规则，限制允许修改的范围，要求先解释理解，并明确测试、构建或人工检查的验收标准。</p></details>
+        <details><summary>本站与 OpenAI 有什么关系？<span>+</span></summary><p>本站是独立制作的中文教程网站，不隶属于 OpenAI。产品能力和使用方式请以 OpenAI 官方文档为准。</p></details>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div><span class="section-index">START BUILDING</span><h2>从一个真实的小任务开始</h2><p>让 Codex 先读项目、明确计划、完成修改并运行验证。</p></div>
+      <a class="button primary" href="#start">回到第一章 <span>↑</span></a>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="#top"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a>
+    <p>面向中文开发者的独立教程站。Codex 和 OpenAI 是 OpenAI 的商标。</p>
+    <div><a href="privacy.html">隐私政策</a><a href="https://developers.openai.com/codex/" target="_blank" rel="noopener">官方文档 ↗</a><a href="https://github.com/AKA-VIJAY/codex-cn-guide/issues" target="_blank" rel="noopener">反馈</a></div>
+  </footer>
+
+  <div class="toast" id="toast">已复制</div>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
