@@ -136,6 +136,18 @@ button { cursor: pointer; }
 .principles h3 { margin: 18px 0 8px; font-size: 16px; }
 .principles p { color: #789286; font-size: 11px; line-height: 1.7; }
 
+.curriculum-section { background: #eef1eb; }
+.curriculum-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+.curriculum-card { display: flex; flex-direction: column; min-height: 260px; padding: 24px; background: var(--paper); border: 1px solid var(--line); }
+.curriculum-card span { color: #0d7550; font: 9px var(--mono); letter-spacing: .08em; }
+.curriculum-card h3 { margin: 34px 0 10px; font-size: 20px; letter-spacing: -.04em; }
+.curriculum-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
+.curriculum-card b { margin-top: auto; padding-top: 18px; color: #123c2b; font-size: 12px; line-height: 1.6; }
+.practice-panel { display: grid; grid-template-columns: .8fr 1.2fr; gap: 24px; margin-top: 28px; padding: 30px; color: #d9e6de; background: var(--deep); border: 1px solid #29483a; }
+.practice-panel h3 { margin: 18px 0 10px; font-size: 26px; letter-spacing: -.04em; }
+.practice-panel p { color: #8aa093; font-size: 13px; line-height: 1.8; }
+.practice-panel pre { margin: 0; padding: 24px; overflow-x: auto; background: #08140f; border: 1px solid #29483a; color: #b9cec2; font: 11px/2 var(--mono); }
+
 .dark-section { color: #d9e6de; background: #0d2119; }
 .dark-section .section-index { color: var(--green); }
 .dark-section .section-heading p { color: #819a8e; }
@@ -211,8 +223,10 @@ footer a:hover { color: var(--green); }
   .lesson-grid { grid-template-columns: repeat(2,1fr); }
   .deep-dive { grid-template-columns: 1fr; }
   .deep-sidebar { padding: 70px 7vw 30px; border-right: 0; }
-  .deep-sidebar nav { grid-template-columns: repeat(4,1fr); }
+  .deep-sidebar nav { grid-template-columns: repeat(5,1fr); }
   .article-body { padding: 55px 7vw 75px; }
+  .curriculum-grid { grid-template-columns: repeat(2,1fr); }
+  .practice-panel { grid-template-columns: 1fr; }
   .workflow { grid-template-columns: repeat(3,1fr); }
   .safety-grid, .extension-grid { grid-template-columns: repeat(2,1fr); }
 }
@@ -232,7 +246,7 @@ footer a:hover { color: var(--green); }
   .section { padding: 70px 20px; }
   .section-heading, .safety-title, .final-cta { align-items: start; flex-direction: column; }
   .search-box { width: 100%; }
-  .lesson-grid, .compare-grid, .principles, .prompt-builder, .split-section { grid-template-columns: 1fr; }
+  .lesson-grid, .compare-grid, .principles, .curriculum-grid, .prompt-builder, .split-section { grid-template-columns: 1fr; }
   .lesson.featured { grid-row: auto; min-height: 560px; }
   .deep-sidebar { padding: 60px 20px 25px; }
   .deep-sidebar nav { grid-template-columns: 1fr 1fr; }

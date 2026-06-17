@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="面向中文开发者的 Codex 实战教程：从安装、提示词、AGENTS.md 到安全审查与高效工作流。">
+  <meta name="description" content="面向中文开发者的 Codex 实战教程：从安装、提示词、AGENTS.md、调试、安全审查到系统学习路线。">
   <meta name="keywords" content="Codex教程,OpenAI Codex,AI编程,AGENTS.md,Codex CLI">
   <meta name="author" content="Codex 实战指南">
   <meta property="og:title" content="Codex 实战指南｜中文开发者教程">
@@ -38,11 +38,12 @@
     </a>
     <nav class="top-nav" aria-label="主导航">
       <a href="#learn">教程</a>
+      <a href="#curriculum">路线</a>
       <a href="#workflow">工作流</a>
       <a href="#prompts">提示词</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a class="header-cta" href="#start">开始学习 <span>↗</span></a>
+    <a class="header-cta" href="#curriculum">学习路线 <span>↗</span></a>
   </header>
 
   <main id="top">
@@ -57,8 +58,8 @@
           <a class="button ghost" href="#prompts">获取提示词模板</a>
         </div>
         <div class="hero-metrics">
-          <div><strong>7</strong><span>核心章节</span></div>
-          <div><strong>20+</strong><span>实战模板</span></div>
+          <div><strong>9</strong><span>核心章节</span></div>
+          <div><strong>30+</strong><span>实战模板</span></div>
           <div><strong>0¥</strong><span>免费阅读</span></div>
         </div>
       </div>
@@ -169,6 +170,15 @@
           <div class="lesson-tags"><span>Skills</span><span>MCP</span></div>
           <a href="#extensions">阅读本章 <span>→</span></a>
         </article>
+
+        <article class="lesson" data-search="训练营 学习路线 15天 入门 进阶 实战">
+          <div class="lesson-top"><span>07</span><b>路线</b><i>45 MIN</i></div>
+          <h3>15 天 Codex 训练营</h3>
+          <p>把零散技巧压缩成每天一个可练习、可产出的学习任务。</p>
+          <div class="lesson-tags"><span>训练营</span><span>练习</span></div>
+          <a href="#curriculum">查看路线 <span>→</span></a>
+        </article>
+
       </div>
       <p class="empty-state" id="emptyState">没有找到匹配的教程。试试“提示词”或“安全”。</p>
     </section>
@@ -180,6 +190,7 @@
         <p>Codex 的输出质量，首先取决于任务是否足够明确。</p>
         <nav>
           <a class="active" href="#quickstart">快速开始</a>
+          <a href="#curriculum">训练路线</a>
           <a href="#prompts">任务描述</a>
           <a href="#agents">项目规则</a>
           <a href="#safety">安全审查</a>
@@ -209,6 +220,81 @@
       </div>
     </section>
 
+    <section class="section curriculum-section" id="curriculum">
+      <div class="section-heading">
+        <div>
+          <span class="section-index">03 / RECOMMENDED CURRICULUM</span>
+          <h2>我推荐的 Codex 学习教程</h2>
+          <p>不要只看功能清单。按下面顺序练，每一步都有明确产出，能把 Codex 变成稳定的工程协作工具。</p>
+        </div>
+      </div>
+
+      <div class="curriculum-grid">
+        <article class="curriculum-card">
+          <span>DAY 01-02</span>
+          <h3>选对使用入口</h3>
+          <p>理解 CLI、IDE、Codex App、云端任务分别适合什么场景。先用一个小项目完成“读代码、改一处、跑测试”的闭环。</p>
+          <b>产出：第一个可验证的 Codex 修改记录</b>
+        </article>
+        <article class="curriculum-card">
+          <span>DAY 03-04</span>
+          <h3>掌握四段式提示词</h3>
+          <p>每个任务都写清目标、范围、约束和验收标准。让 Codex 先复述理解，再进入实现。</p>
+          <b>产出：5 条可复用任务提示词</b>
+        </article>
+        <article class="curriculum-card">
+          <span>DAY 05-06</span>
+          <h3>训练“先计划再动手”</h3>
+          <p>对跨文件任务，先让 Codex 列出修改计划、风险点和验证命令。计划不合理时先改计划，不急着改代码。</p>
+          <b>产出：一个功能改造计划和最终 diff</b>
+        </article>
+        <article class="curriculum-card">
+          <span>DAY 07-08</span>
+          <h3>写好 AGENTS.md</h3>
+          <p>把项目命令、目录说明、编码风格、测试要求和禁止事项写进仓库，让 Codex 每次都从统一规则开始。</p>
+          <b>产出：一个可直接复用的 AGENTS.md</b>
+        </article>
+        <article class="curriculum-card">
+          <span>DAY 09-10</span>
+          <h3>用 Codex 调试 Bug</h3>
+          <p>要求它先复现、再定位根因，最后做最小修复和回归测试。不要接受只改代码、不说明原因的结果。</p>
+          <b>产出：一份 Bug 根因报告和测试用例</b>
+        </article>
+        <article class="curriculum-card">
+          <span>DAY 11</span>
+          <h3>做一次代码审查</h3>
+          <p>让 Codex 按严重程度审查 diff，重点看行为回归、安全风险、边界条件和缺失测试。</p>
+          <b>产出：一份 review checklist</b>
+        </article>
+        <article class="curriculum-card">
+          <span>DAY 12-13</span>
+          <h3>扩展到 Skills 和 MCP</h3>
+          <p>把重复流程沉淀成 Skill；需要外部数据或工具时再考虑 MCP，不要为了炫技增加复杂度。</p>
+          <b>产出：一个团队可复用流程说明</b>
+        </article>
+        <article class="curriculum-card">
+          <span>DAY 14-15</span>
+          <h3>完成真实项目演练</h3>
+          <p>选择一个真实仓库，让 Codex 完成需求澄清、计划、实现、测试、总结和回滚说明。</p>
+          <b>产出：一篇可发布的实战教程文章</b>
+        </article>
+      </div>
+
+      <div class="practice-panel">
+        <div>
+          <span class="chapter-label">练习提示词</span>
+          <h3>每天用同一个结构复盘</h3>
+          <p>把“我让 Codex 做了什么、它如何理解、改了什么、如何验证、哪里还需要人判断”写下来。这些复盘就是后续教程站最有价值的原创内容。</p>
+        </div>
+        <pre><code>请作为资深工程协作者处理这个任务：
+1. 先阅读相关文件和项目规则，不要急着修改。
+2. 用 5 条以内说明你理解的目标、风险和计划。
+3. 只在约定范围内做最小必要修改。
+4. 运行可用的测试或检查命令。
+5. 最后输出：修改摘要、验证结果、剩余风险。</code></pre>
+      </div>
+    </section>
+
     <aside class="ad-shell ad-inline" data-ad-slot="article">
       <span>内容推荐 / 广告</span>
       <small>此位置适合原生广告或课程推荐</small>
@@ -217,7 +303,7 @@
     <section class="section dark-section" id="workflow">
       <div class="section-heading">
         <div>
-          <span class="section-index">03 / RELIABLE WORKFLOW</span>
+          <span class="section-index">04 / RELIABLE WORKFLOW</span>
           <h2>稳定交付的五步工作流</h2>
           <p>把复杂任务拆成可观察、可审查、可回滚的步骤。</p>
         </div>
@@ -234,7 +320,7 @@
     <section class="section prompt-section" id="prompts">
       <div class="section-heading">
         <div>
-          <span class="section-index">04 / PROMPT BUILDER</span>
+          <span class="section-index">05 / PROMPT BUILDER</span>
           <h2>生成你的任务提示词</h2>
           <p>填写四个关键字段，得到可直接交给 Codex 的任务描述。</p>
         </div>
@@ -263,7 +349,7 @@
 
     <section class="section split-section" id="agents">
       <div>
-        <span class="section-index">05 / PROJECT RULES</span>
+        <span class="section-index">06 / PROJECT RULES</span>
         <h2>用 AGENTS.md 告诉 Codex 如何工作</h2>
         <p>把长期有效的项目约定写进仓库，而不是在每次对话里重复。</p>
         <ul class="check-list">
@@ -290,7 +376,7 @@
     </section>
 
     <section class="section safety-section" id="safety">
-      <span class="section-index">06 / SAFETY</span>
+      <span class="section-index">07 / SAFETY</span>
       <div class="safety-title">
         <h2>把最终决定留给人</h2>
         <p>Codex 能提高开发速度，但你仍应对权限、数据和生产变更负责。</p>
@@ -306,7 +392,7 @@
     <section class="section extensions-section" id="extensions">
       <div class="section-heading">
         <div>
-          <span class="section-index">07 / EXTENSIONS</span>
+          <span class="section-index">08 / EXTENSIONS</span>
           <h2>选择合适的扩展方式</h2>
         </div>
       </div>
@@ -319,7 +405,7 @@
     </section>
 
     <section class="section faq-section" id="faq">
-      <span class="section-index">08 / FAQ</span>
+      <span class="section-index">09 / FAQ</span>
       <h2>常见问题</h2>
       <div class="faq-list">
         <details><summary>Codex 可以完全替代程序员吗？<span>+</span></summary><p>不能。Codex 擅长阅读、修改、测试和解释代码，但需求判断、架构取舍、安全责任和最终验收仍需要人负责。</p></details>
