@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="用 Codex 调试 Bug 的流程：复现、定位根因、最小修复、回归测试和风险总结。">
+  <title>用 Codex 调试 Bug：从复现到回归测试｜Codex 实战指南</title>
+  <link rel="canonical" href="https://aka-vijay.github.io/codex-cn-guide/articles/debug-with-codex.html">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a><nav class="top-nav"><a href="./">文章</a><a href="../tools/agents-md-generator.html">工具</a><a href="../resources/templates.html">资源</a></nav><a class="header-cta" href="./">文章目录 <span>↗</span></a></header>
+  <main class="article-layout">
+    <article class="article-main">
+      <span class="section-index">DEBUG</span>
+      <h1>用 Codex 调试 Bug：从复现到回归测试</h1>
+      <p class="lead">调试任务最忌讳让 Codex 直接“猜一个修复”。正确流程是先复现，再定位根因，最后最小修改。</p>
+      <h2>五步流程</h2>
+      <ol>
+        <li>描述现象：输入、输出、报错、影响范围。</li>
+        <li>要求 Codex 找现有测试和相关代码。</li>
+        <li>先让它提出复现方式或最小失败用例。</li>
+        <li>只做最小必要修改。</li>
+        <li>添加回归测试，并运行验证命令。</li>
+      </ol>
+      <h2>推荐提示词</h2>
+      <pre><code>请调试这个问题：[问题描述]
+不要直接修改。先完成：
+1. 找到相关代码和现有测试。
+2. 说明最可能的根因和验证方式。
+3. 提出最小修复计划。
+我确认计划后再修改。
+
+修改后请添加回归测试，并输出验证命令结果。</code></pre>
+      <h2>验收标准</h2>
+      <p>修复完成不等于任务完成。你应该看到：根因说明、代码差异、测试结果、未覆盖风险。</p>
+      <div class="article-callout">如果 Codex 不能复现问题，让它先写一个失败测试。失败测试比猜测更可靠。</div>
+    </article>
+    <aside class="article-aside"><a href="code-review-checklist.html">下一篇：代码审查清单 →</a><a href="../resources/code-review-checklist.md">下载审查清单 →</a></aside>
+  </main>
+  <footer><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a><p>独立中文教程站</p><div><a href="../privacy.html">隐私政策</a></div></footer>
+</body>
+</html>

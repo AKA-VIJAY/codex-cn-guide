@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Codex 提示词模板：修 Bug、写测试、重构、代码审查和解释代码的常用任务描述。">
+  <title>Codex 提示词模板：目标、范围、约束、验收｜Codex 实战指南</title>
+  <link rel="canonical" href="https://aka-vijay.github.io/codex-cn-guide/articles/prompt-templates.html">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a><nav class="top-nav"><a href="./">文章</a><a href="../tools/agents-md-generator.html">工具</a><a href="../resources/templates.html">资源</a></nav><a class="header-cta" href="../resources/codex-prompt-templates.md">下载模板 <span>↗</span></a></header>
+  <main class="article-layout">
+    <article class="article-main">
+      <span class="section-index">PROMPTS</span>
+      <h1>Codex 提示词模板：目标、范围、约束、验收</h1>
+      <p class="lead">高质量提示词不是越长越好，而是能让 Codex 明确行动边界和完成标准。</p>
+      <h2>通用模板</h2>
+      <pre><code>请先阅读相关代码、项目规则和现有测试。
+
+目标：[要达成的结果]
+范围：[允许修改的文件或模块]
+约束：[兼容性、风格、安全边界]
+验收：[测试、构建、lint 或人工检查]
+
+实施前先说明计划；完成后总结修改、验证结果和剩余风险。</code></pre>
+      <h2>修 Bug 模板</h2>
+      <pre><code>请复现并修复 [具体问题]。
+先定位根因，不要直接猜改。
+只修改 [范围]。
+添加或更新回归测试。
+最后说明根因、修改点、验证命令和剩余风险。</code></pre>
+      <h2>代码审查模板</h2>
+      <pre><code>请以代码审查视角检查当前改动。
+优先找行为回归、安全问题、边界条件和缺失测试。
+按严重程度排序，并给出文件位置和修复建议。</code></pre>
+      <h2>重构模板</h2>
+      <p>重构任务必须强调“行为保持不变”和“测试验证”。否则 Codex 容易顺手改变业务逻辑。</p>
+    </article>
+    <aside class="article-aside"><a href="../resources/codex-prompt-templates.md">下载提示词模板 →</a><a href="debug-with-codex.html">下一篇：调试流程 →</a></aside>
+  </main>
+  <footer><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a><p>独立中文教程站</p><div><a href="../privacy.html">隐私政策</a></div></footer>
+</body>
+</html>

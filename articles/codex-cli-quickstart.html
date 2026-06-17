@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Codex CLI 中文入门教程：如何准备项目、启动 Codex、描述任务并验证修改结果。">
+  <title>Codex CLI 入门：完成第一个可验证任务｜Codex 实战指南</title>
+  <link rel="canonical" href="https://aka-vijay.github.io/codex-cn-guide/articles/codex-cli-quickstart.html">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a>
+    <nav class="top-nav" aria-label="主导航"><a href="./">文章</a><a href="../tools/agents-md-generator.html">工具</a><a href="../resources/templates.html">资源</a></nav>
+    <a class="header-cta" href="./">文章目录 <span>↗</span></a>
+  </header>
+  <main class="article-layout">
+    <article class="article-main">
+      <span class="section-index">QUICKSTART</span>
+      <h1>Codex CLI 入门：完成第一个可验证任务</h1>
+      <p class="lead">新手不要一上来就让 Codex 重构整个项目。最稳的方式是选一个小任务，让它读上下文、做最小修改、运行验证。</p>
+      <h2>1. 准备项目目录</h2>
+      <p>在你要修改的项目根目录启动 Codex。这样它能读取仓库结构、项目规则和测试命令。</p>
+      <pre><code>cd my-project
+codex</code></pre>
+      <h2>2. 用四段式描述任务</h2>
+      <p>把任务写成“目标、范围、约束、验收”。这比一句“帮我修 bug”稳定得多。</p>
+      <pre><code>目标：修复登录接口偶发超时。
+范围：只修改 src/auth 和相关测试。
+约束：保持现有 API 兼容，不做无关重构。
+验收：添加回归测试，并运行 npm test。</code></pre>
+      <h2>3. 要求先解释计划</h2>
+      <p>如果任务涉及多个文件，先让 Codex 说明它准备读哪些文件、可能风险是什么、准备用什么测试验证。</p>
+      <h2>4. 检查最终结果</h2>
+      <p>完成后重点看三件事：修改是否在范围内、测试是否真的运行、是否还有未验证风险。</p>
+      <div class="article-callout">建议：第一次练习只做 30 分钟以内能完成的小任务。目标是建立闭环，不是追求一次性自动化所有工作。</div>
+    </article>
+    <aside class="article-aside">
+      <a href="prompt-templates.html">下一篇：提示词模板 →</a>
+      <a href="../tools/agents-md-generator.html">打开 AGENTS.md 生成器 →</a>
+      <a href="https://developers.openai.com/codex/" target="_blank" rel="noopener">OpenAI Codex 官方文档 ↗</a>
+    </aside>
+  </main>
+  <footer><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a><p>独立中文教程站</p><div><a href="../privacy.html">隐私政策</a></div></footer>
+</body>
+</html>

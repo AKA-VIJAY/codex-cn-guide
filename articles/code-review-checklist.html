@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Codex 代码审查清单：让 Codex 重点检查行为回归、安全风险、边界条件和缺失测试。">
+  <title>Codex 代码审查清单：发现真正重要的问题｜Codex 实战指南</title>
+  <link rel="canonical" href="https://aka-vijay.github.io/codex-cn-guide/articles/code-review-checklist.html">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a><nav class="top-nav"><a href="./">文章</a><a href="../tools/agents-md-generator.html">工具</a><a href="../resources/templates.html">资源</a></nav><a class="header-cta" href="../resources/code-review-checklist.md">下载清单 <span>↗</span></a></header>
+  <main class="article-layout">
+    <article class="article-main">
+      <span class="section-index">REVIEW</span>
+      <h1>Codex 代码审查清单：发现真正重要的问题</h1>
+      <p class="lead">让 Codex 做审查时，不要让它泛泛评价“代码质量”。要让它优先找会造成线上问题的风险。</p>
+      <h2>审查提示词</h2>
+      <pre><code>请审查当前改动。
+只输出具体问题，不要泛泛表扬。
+按严重程度排序：
+P0：会导致数据丢失、安全漏洞、生产不可用
+P1：明显行为回归或重要边界缺失
+P2：测试缺失、可维护性风险
+
+每条问题包含：文件位置、风险说明、建议修复。</code></pre>
+      <h2>重点检查项</h2>
+      <ul>
+        <li>接口兼容性是否被破坏。</li>
+        <li>权限、鉴权、数据过滤是否遗漏。</li>
+        <li>错误处理、空值、超时、重试是否合理。</li>
+        <li>测试是否覆盖了修复或新行为。</li>
+        <li>是否包含调试代码、密钥或无关重构。</li>
+      </ul>
+      <h2>审查后的动作</h2>
+      <p>不要把 Codex 的审查结果直接当结论。你要确认它引用的文件位置真实、风险成立、修复建议符合项目设计。</p>
+    </article>
+    <aside class="article-aside"><a href="../resources/code-review-checklist.md">下载 Markdown 清单 →</a><a href="./">返回文章目录 →</a></aside>
+  </main>
+  <footer><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a><p>独立中文教程站</p><div><a href="../privacy.html">隐私政策</a></div></footer>
+</body>
+</html>

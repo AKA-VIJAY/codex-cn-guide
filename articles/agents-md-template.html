@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AGENTS.md 中文模板教程：为 Codex 写清项目结构、命令、编码规范和安全边界。">
+  <title>AGENTS.md 中文模板：让 Codex 遵守项目规则｜Codex 实战指南</title>
+  <link rel="canonical" href="https://aka-vijay.github.io/codex-cn-guide/articles/agents-md-template.html">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a><nav class="top-nav"><a href="./">文章</a><a href="../tools/agents-md-generator.html">工具</a><a href="../resources/templates.html">资源</a></nav><a class="header-cta" href="../tools/agents-md-generator.html">生成模板 <span>↗</span></a></header>
+  <main class="article-layout">
+    <article class="article-main">
+      <span class="section-index">AGENTS.MD</span>
+      <h1>AGENTS.md 中文模板：让 Codex 遵守项目规则</h1>
+      <p class="lead">AGENTS.md 适合存放长期有效的仓库规则，例如项目命令、目录说明、测试要求和禁止事项。它能减少你每次重复交代上下文的成本。</p>
+      <h2>推荐结构</h2>
+      <pre><code># Project guide
+
+## Project structure
+- src/: application code
+- tests/: automated tests
+
+## Commands
+- Install: npm install
+- Test: npm test
+- Lint: npm run lint
+
+## Coding rules
+- Keep public APIs backward compatible.
+- Prefer existing helper functions and project patterns.
+- Add tests for bug fixes.
+
+## Safety
+- Do not edit generated files.
+- Do not commit secrets or production data.
+- Ask before destructive data operations.</code></pre>
+      <h2>写 AGENTS.md 的原则</h2>
+      <ul>
+        <li>写命令，不写模糊偏好。</li>
+        <li>写边界，不把所有事情交给模型判断。</li>
+        <li>写验证方式，让 Codex 知道完成标准。</li>
+        <li>越靠近具体子目录的规则越适合写细节。</li>
+      </ul>
+      <h2>常见错误</h2>
+      <p>不要把 AGENTS.md 写成百科全书。它应该是工程协作规则，而不是完整产品说明书。</p>
+      <div class="article-callout">直接使用工具页可以生成一份初稿，然后再按你的项目补细节。</div>
+    </article>
+    <aside class="article-aside"><a href="../tools/agents-md-generator.html">打开生成器 →</a><a href="../resources/agents-md-template.md">下载模板 →</a><a href="https://developers.openai.com/codex/guides/agents-md" target="_blank" rel="noopener">官方 AGENTS.md 指南 ↗</a></aside>
+  </main>
+  <footer><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a><p>独立中文教程站</p><div><a href="../privacy.html">隐私政策</a></div></footer>
+</body>
+</html>

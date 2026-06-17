@@ -12,6 +12,13 @@ npx serve .
 
 GitHub Pages 使用仓库根目录的静态文件。推送到默认分支后，在仓库设置中将 Pages 来源设为 `Deploy from a branch`，选择 `main / root`。
 
+## 内容结构
+
+- `index.html`：首页和学习路线
+- `articles/`：Codex 教程文章
+- `tools/`：免费工具页
+- `resources/`：可下载模板资源
+
 ## 接入 Google AdSense
 
 1. 先发布站点，并准备原创内容、隐私政策、清晰导航和稳定域名。
@@ -33,6 +40,8 @@ window.SITE_CONFIG = {
 AdSense 是否批准以及实际收入取决于内容质量、访问量、用户地区、广告政策和点击质量，不能保证收益。不要点击自己的广告，也不要诱导用户点击。
 
 完整增长与变现路线见 [`MONETIZATION.md`](MONETIZATION.md)。
+
+需要登录账号或提供验证文件时，按 [`ACCOUNT_SETUP.md`](ACCOUNT_SETUP.md) 处理。
 
 ## 内容维护
 
