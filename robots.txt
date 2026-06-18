@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://aka-vijay.github.io/codex-cn-guide/sitemap.xml
+Sitemap: https://aka-vijay.github.io/codex-cn-guide/sitemap.txt
