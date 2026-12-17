@@ -12,6 +12,22 @@
   --sans: "Noto Sans SC", sans-serif;
 }
 
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid #168b5f; outline-offset: 4px; }
+.mobile-nav { display: none; }
+.ad-placement { min-width: 0; margin: 40px 0; padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.ad-placement > span { display: block; margin-bottom: 12px; color: var(--muted); font-size: 12px; text-align: center; }
+.ad-placement { min-height: 310px; }
+.ad-wide { max-width: 1180px; margin: 40px auto; }
+.article-toc, .related-links { display: flex; flex-wrap: wrap; gap: 12px 20px; padding: 18px 0; border-block: 1px solid var(--line); }
+.article-toc a, .related-links a { color: #096943; font-size: 16px; text-decoration: underline; text-underline-offset: 4px; }
+.article-meta { color: var(--muted); font-size: 14px; line-height: 1.8; }
+.article-main { min-width: 0; }
+.article-main a { color: #096943; text-decoration: underline; text-underline-offset: 4px; }
+.article-main h2[id] { scroll-margin-top: 110px; }
+.article-main pre code { overflow-wrap: normal; }
+.article-main :not(pre) > code { overflow-wrap: anywhere; }
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; color: var(--ink); background: var(--bg); font-family: var(--sans); }
@@ -239,6 +255,16 @@ footer a:hover { color: var(--green); }
 .tool-output { min-height: 560px; background: var(--deep); border: 1px solid #29483a; }
 .tool-output pre { min-height: 505px; margin: 0; border: 0; white-space: pre-wrap; }
 
+/* Reading and form controls remain legible at normal browser zoom. */
+.article-main p, .article-main li, .article-callout,
+.article-card-grid p, .resource-grid p,
+.generator-panel input, .generator-panel textarea { font-size: 16px; }
+.article-main .article-meta { font-size: 14px; }
+.article-main pre, .tool-output pre { font-size: 14px; }
+.article-aside a, .article-card-grid a, .resource-grid a, .generator-panel label { font-size: 14px; }
+footer { flex-wrap: wrap; font-size: 13px; }
+footer div { flex-wrap: wrap; line-height: 1.8; }
+
 @media (max-width: 1050px) {
   .hero { grid-template-columns: 1fr; padding-bottom: 50px; }
   .hero-copy { padding: 90px 7vw 30px; }
@@ -260,6 +286,8 @@ footer a:hover { color: var(--green); }
 @media (max-width: 720px) {
   .site-header { min-height: 60px; padding: 0 18px; }
   .top-nav, .header-cta { display: none; }
+  .mobile-nav { display: flex; gap: 22px; overflow-x: auto; white-space: nowrap; padding: 15px 20px; color: #dce9e2; background: var(--deep-2); font-size: 14px; }
+  .ad-wide { margin-inline: 20px; }
   .hero-copy { padding: 70px 22px 20px; }
   .hero h1 { font-size: 48px; }
   .hero-copy > p { font-size: 14px; }
