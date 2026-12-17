@@ -7,9 +7,18 @@
   <title>用 Codex 调试 Bug：从复现到回归测试｜Codex 实战指南</title>
   <link rel="canonical" href="https://aka-vijay.github.io/codex-cn-guide/articles/debug-with-codex.html">
   <link rel="stylesheet" href="../styles.css">
+  <script src="../config.js" defer></script>
+  <script src="../ads.js" defer></script>
+  <meta property="og:title" content="用 Codex 调试 Bug：从复现到回归测试｜Codex 实战指南">
+  <meta property="og:description" content="用 Codex 调试 Bug 的流程：复现、定位根因、最小修复、回归测试和风险总结。">
+  <meta property="og:url" content="https://aka-vijay.github.io/codex-cn-guide/articles/debug-with-codex.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="google-adsense-account" content="ca-pub-2228193488482404">
 </head>
 <body>
   <header class="site-header"><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a><nav class="top-nav"><a href="./">文章</a><a href="../tools/agents-md-generator.html">工具</a><a href="../resources/templates.html">资源</a></nav><a class="header-cta" href="./">文章目录 <span>↗</span></a></header>
+<nav class="mobile-nav" aria-label="移动导航"><a href="../articles/">教程文章</a><a href="../tools/agents-md-generator.html">免费工具</a><a href="../resources/templates.html">模板资源</a><a href="../about.html">关于</a></nav>
   <main class="article-layout">
     <article class="article-main">
       <span class="section-index">DEBUG</span>
@@ -32,12 +41,16 @@
 我确认计划后再修改。
 
 修改后请添加回归测试，并输出验证命令结果。</code></pre>
+      <aside class="ad-placement" data-ad-placement="article" aria-label="广告" hidden><span>广告</span></aside>
+      <h2>练习一次搜索故障</h2>
+      <p>在<a href="https://aka-vijay.github.io/">搜索框练习</a>里，先搜 <code>Codex</code>，再单独改变大小写，最后只在开头多输入一个空格。把每一次的实际结果记下来。这样能区分大小写和空格分别造成的影响。</p>
+      <p>切到“修复后”，再搜 <code>Codex CLI</code>。只去掉首尾空格应当匹配一条，误删关键词中间的空格却会漏掉这条。将它加入回归测试，就能发现一个看似简单的修复有没有改坏原功能。</p>
       <h2>验收标准</h2>
       <p>修复完成不等于任务完成。你应该看到：根因说明、代码差异、测试结果、未覆盖风险。</p>
       <div class="article-callout">如果 Codex 不能复现问题，让它先写一个失败测试。失败测试比猜测更可靠。</div>
     </article>
     <aside class="article-aside"><a href="code-review-checklist.html">下一篇：代码审查清单 →</a><a href="../resources/code-review-checklist.md">下载审查清单 →</a></aside>
   </main>
-  <footer><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a><p>独立中文教程站</p><div><a href="../privacy.html">隐私政策</a></div></footer>
+  <footer><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a><p>独立中文教程站</p><div><a href="../privacy.html">隐私政策</a><a href="../about.html">关于本站与广告</a></div></footer>
 </body>
 </html>
