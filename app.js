@@ -68,31 +68,3 @@ document.querySelectorAll(".faq-list details").forEach((detail) => {
     detail.querySelector("summary span").textContent = detail.open ? "−" : "+";
   });
 });
-
-function initializeAds() {
-  const config = window.SITE_CONFIG;
-  if (!config?.adsenseClient || !config.adsenseClient.startsWith("ca-pub-")) return;
-
-  const script = document.createElement("script");
-  script.async = true;
-  script.crossOrigin = "anonymous";
-  script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${config.adsenseClient}`;
-  document.head.appendChild(script);
-
-  document.querySelectorAll("[data-ad-slot]").forEach((container) => {
-    const slotId = config.adSlots[container.dataset.adSlot];
-    if (!slotId) return;
-    container.replaceChildren();
-    const ad = document.createElement("ins");
-    ad.className = "adsbygoogle";
-    ad.style.display = "block";
-    ad.dataset.adClient = config.adsenseClient;
-    ad.dataset.adSlot = slotId;
-    ad.dataset.adFormat = "auto";
-    ad.dataset.fullWidthResponsive = "true";
-    container.appendChild(ad);
-    (window.adsbygoogle = window.adsbygoogle || []).push({});
-  });
-}
-
-initializeAds();
