@@ -1,46 +1,69 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
+<html lang="zh-CN"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Codex CLI 中文入门教程：如何准备项目、启动 Codex、描述任务并验证修改结果。">
-  <title>Codex CLI 入门：完成第一个可验证任务｜Codex 实战指南</title>
+  <meta name="description" content="Codex CLI 中文安装教程：Windows PowerShell、macOS 和 Linux 的 npm 安装、版本检查、ChatGPT 首次登录、第一项任务与常见报错。">
+  <title>Codex CLI 安装与登录：从零完成第一个任务｜Codex 实战指南</title>
   <link rel="canonical" href="https://aka-vijay.github.io/codex-cn-guide/articles/codex-cli-quickstart.html">
   <link rel="stylesheet" href="../styles.css">
-</head>
-<body>
-  <header class="site-header">
-    <a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a>
-    <nav class="top-nav" aria-label="主导航"><a href="./">文章</a><a href="../tools/agents-md-generator.html">工具</a><a href="../resources/templates.html">资源</a></nav>
-    <a class="header-cta" href="./">文章目录 <span>↗</span></a>
-  </header>
-  <main class="article-layout">
-    <article class="article-main">
-      <span class="section-index">QUICKSTART</span>
-      <h1>Codex CLI 入门：完成第一个可验证任务</h1>
-      <p class="lead">新手不要一上来就让 Codex 重构整个项目。最稳的方式是选一个小任务，让它读上下文、做最小修改、运行验证。</p>
-      <h2>1. 准备项目目录</h2>
-      <p>在你要修改的项目根目录启动 Codex。这样它能读取仓库结构、项目规则和测试命令。</p>
-      <pre><code>cd my-project
+  <script src="../config.js" defer></script>
+  <script src="../ads.js" defer></script>
+  <meta property="og:title" content="Codex CLI 安装与登录：从零完成第一个任务｜Codex 实战指南">
+  <meta property="og:description" content="Codex CLI 中文安装教程：Windows PowerShell、macOS 和 Linux 的 npm 安装、版本检查、ChatGPT 首次登录、第一项任务与常见报错。">
+  <meta property="og:url" content="https://aka-vijay.github.io/codex-cn-guide/articles/codex-cli-quickstart.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="google-adsense-account" content="ca-pub-2228193488482404">
+</head><body>
+  <header class="site-header"><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a><nav class="top-nav" aria-label="主导航"><a href="../articles/">文章</a><a href="../tools/agents-md-generator.html">工具</a><a href="../resources/templates.html">免费资源</a></nav><a class="header-cta" href="../articles/">文章目录</a></header>
+<nav class="mobile-nav" aria-label="移动导航"><a href="../articles/">教程文章</a><a href="../tools/agents-md-generator.html">免费工具</a><a href="../resources/templates.html">模板资源</a><a href="../about.html">关于</a></nav>
+  <main class="article-layout"><article class="article-main"><span class="section-index">CLI QUICKSTART</span><h1>Codex CLI 安装与登录：从零完成第一个任务</h1>
+
+<p class="article-meta">由 Codex 实战指南维护 · 核对于 <time datetime="2026-12-14">2026 年 12 月 14 日</time> · 约 10 分钟</p>
+<p class="lead">第一次用 Codex，不必先准备复杂项目。这篇从安装命令、版本检查和登录讲起，最后在一个空文件夹里做出能用浏览器打开的网页。已有安装环境，可以直接跳到首次登录。</p>
+<nav class="article-toc" aria-label="本文目录"><a href="#install">安装 CLI</a><a href="#login">首次登录</a><a href="#task">第一个任务</a><a href="#check">验收结果</a><a href="#errors">常见报错</a></nav>
+<h2 id="install">1. 安装并检查版本</h2>
+<p>这里使用 npm 安装路线，Windows、macOS 和 Linux 都能参考。先到 <a href="https://nodejs.org/en/download">Node.js 官网</a>安装当前 LTS 版；安装后重新打开终端。Windows 用 PowerShell，macOS 和 Linux 用终端。</p>
+<pre><code>node --version
+npm --version</code></pre>
+<p>两条命令都应输出版本号。如果提示找不到命令，先解决 Node.js 安装或 PATH 问题。接着安装 CLI：</p>
+<pre><code>npm install -g @openai/codex
+codex --version</code></pre>
+<p>看到 Codex 的版本号，说明当前终端已经能找到 CLI。不要照抄截图里的固定版本号，以本机输出为准。后续通过 npm 安装最新版，可以运行：</p>
+<pre><code>npm install -g @openai/codex@latest</code></pre>
+<p>如果你通过其他方式安装，应使用对应方式更新，避免多套安装互相覆盖。macOS 用户还可使用 <code>brew install --cask codex</code>；独立安装器和二进制下载见 <a href="https://github.com/openai/codex#installing-and-running-codex-cli">官方安装说明</a>。</p>
+<h2 id="login">2. 第一次启动与登录</h2>
+<p>在一个专门用于练习的新文件夹中启动。请使用尚不存在的目录名，避免覆盖手头项目：</p>
+<pre><code>mkdir codex-first-project
+cd codex-first-project
 codex</code></pre>
-      <h2>2. 用四段式描述任务</h2>
-      <p>把任务写成“目标、范围、约束、验收”。这比一句“帮我修 bug”稳定得多。</p>
-      <pre><code>目标：修复登录接口偶发超时。
-范围：只修改 src/auth 和相关测试。
-约束：保持现有 API 兼容，不做无关重构。
-验收：添加回归测试，并运行 npm test。</code></pre>
-      <h2>3. 要求先解释计划</h2>
-      <p>如果任务涉及多个文件，先让 Codex 说明它准备读哪些文件、可能风险是什么、准备用什么测试验证。</p>
-      <h2>4. 检查最终结果</h2>
-      <p>完成后重点看三件事：修改是否在范围内、测试是否真的运行、是否还有未验证风险。</p>
-      <div class="article-callout">建议：第一次练习只做 30 分钟以内能完成的小任务。目标是建立闭环，不是追求一次性自动化所有工作。</div>
-    </article>
-    <aside class="article-aside">
-      <a href="prompt-templates.html">下一篇：提示词模板 →</a>
-      <a href="../tools/agents-md-generator.html">打开 AGENTS.md 生成器 →</a>
-      <a href="https://developers.openai.com/codex/" target="_blank" rel="noopener">OpenAI Codex 官方文档 ↗</a>
-    </aside>
-  </main>
-  <footer><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a><p>独立中文教程站</p><div><a href="../privacy.html">隐私政策</a></div></footer>
-</body>
-</html>
+<p>首次启动时，根据终端提示选择 <strong>Sign in with ChatGPT</strong>，在打开的浏览器里完成登录，再回到终端。账号可用的功能与额度以账号页面为准。另一种方式是使用 API key，适合已了解 API 计费的人；不要混淆两种方式的费用与额度。</p>
+<p>检查登录方式时，在另一个终端运行 <code>codex login status</code>。请勿分享本地 <code>auth.json</code> 或上传到仓库，它可能包含访问凭据。完整说明见 <a href="https://learn.chatgpt.com/docs/auth">官方身份验证文档</a>。</p>
+<div class="article-callout">登录完成只是准备步骤。接下来用一个小任务确认：它能读懂目标、生成文件，而你也能亲手验收。</div>
+<aside class="ad-placement" data-ad-placement="article" aria-label="广告" hidden><span>广告</span></aside>
+<h2 id="task">3. 复制第一条任务</h2>
+<p>在 Codex 对话中输入下面的任务。这里选择单文件网页，是为了把第一次练习控制在容易观察的范围内。</p>
+<pre><code>请在当前空目录制作一个中文个人介绍网页。
+
+目标：生成能直接用浏览器打开的 index.html，包含姓名占位、简介和三个项目卡片。
+范围：只创建 index.html，不读取或修改当前目录以外的文件。
+约束：样式写在文件内，不安装依赖，不引用远程脚本或图片，不需要登录或后端。
+验收：页面在手机宽度下可阅读，没有横向滚动；说明我如何打开文件检查。
+
+动手前简要说明计划，完成后列出生成文件和已验证、未验证的内容。</code></pre>
+<p>检查它准备执行的命令是否与任务相关。若弹出权限请求，先阅读具体命令与目录；这个练习无需系统级安装。Windows 原生沙箱和 WSL 是不同环境，遇到问题可参考 <a href="https://developers.openai.com/codex/windows/">官方 Windows 指南</a>。</p>
+<h2 id="check">4. 打开网页，亲手验收</h2>
+<ol><li>在练习文件夹里找到 <code>index.html</code>，用浏览器打开。</li><li>确认姓名、简介和三个项目卡片都出现，没有遮挡。</li><li>缩窄窗口，检查长文字、卡片和按钮有没有溢出。</li><li>继续告诉 Codex：“把姓名改为我的名字，保留其他结构”，再刷新检查。</li></ol>
+<p>文件被生成、命令执行成功、界面看起来正确，是三种不同证据。若它没有实际打开浏览器，就不能把“已验证手机排版”当成已完成的事实。让它清楚列出没有验证的部分，你再补上检查。</p>
+<p>进入已有代码项目后，先保存工作或创建 Git 检查点，再让 Codex 阅读规则与测试。不要把空目录练习中的“无需测试”直接套用到真实业务。</p>
+<h2 id="errors">5. 卡住时先查这几项</h2>
+<h3>PowerShell 提示 npm.ps1 无法运行</h3><p>先尝试 <code>npm.cmd --version</code> 和 <code>npm.cmd install -g @openai/codex</code>；若 Codex 的 PowerShell 启动脚本也被拦截，尝试 <code>codex.cmd --version</code>。受管理的电脑应遵守组织策略，不必为了本教程修改全局执行策略。</p>
+<h3>安装成功，但找不到 codex</h3><p>重新打开终端，再检查 <code>codex --version</code>。仍然失败时，用 <code>npm prefix -g</code> 查看安装位置，确认该环境的命令目录在 PATH 中。WSL 里的安装不等于 Windows PowerShell 里也已安装。</p>
+<h3>浏览器登录后，终端一直没有继续</h3><p>核对浏览器账号，确认回到了发起登录的终端。远程或无浏览器环境可查看官方设备码登录方式 <code>codex login --device-auth</code>；该方式取决于个人安全设置或工作区权限是否允许。不要把验证码发送给别人。</p>
+<h3>任务提示额度或权限不足</h3><p>先区分账号额度、API 计费和项目权限。不要通过反复重装 CLI 来解决账号额度问题。</p>
+<h2>接下来练什么</h2><p>下一步用 <a href="prompt-templates.html">四段式提示词模板</a>描述自己的工作；开始维护代码仓库时，再用 <a href="agents-md-template.html">AGENTS.md 项目规则</a>记录命令和边界。需要可复制的文件，可进入<a href="../resources/templates.html">免费模板资源页</a>。</p>
+<h2>参考来源与适用范围</h2><p>安装命令参考 <a href="https://github.com/openai/codex">OpenAI Codex 官方仓库</a>，首次任务参考 <a href="https://learn.chatgpt.com/docs/codex/cli">官方 CLI 指南</a>，登录参考 <a href="https://learn.chatgpt.com/docs/auth">身份验证文档</a>。本文是本站设计的练习，不是 OpenAI 官方教程，界面和可用功能可能随版本变化。</p>
+
+  </article><aside class="article-aside"><a href="prompt-templates.html">继续：四段式提示词模板</a><a href="../resources/templates.html">免费模板资源</a><a href="../tools/agents-md-generator.html">AGENTS.md 生成器</a><a href="./">全部教程</a></aside></main>
+  <footer><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a><p>独立中文教程站，不隶属于 OpenAI。</p><div><a href="../privacy.html">隐私政策</a><a href="../about.html">关于本站与广告</a></div></footer>
+</body></html>
