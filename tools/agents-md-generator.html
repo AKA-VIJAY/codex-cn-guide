@@ -7,6 +7,14 @@
   <title>AGENTS.md 生成器｜Codex 实战指南</title>
   <link rel="canonical" href="https://aka-vijay.github.io/codex-cn-guide/tools/agents-md-generator.html">
   <link rel="stylesheet" href="../styles.css">
+  <script src="../config.js" defer></script>
+  <script src="../ads.js" defer></script>
+  <meta property="og:title" content="AGENTS.md 生成器｜Codex 实战指南">
+  <meta property="og:description" content="免费的 AGENTS.md 生成器：填写项目结构、命令、编码规则和安全边界，生成 Codex 可用的项目规则文件。">
+  <meta property="og:url" content="https://aka-vijay.github.io/codex-cn-guide/tools/agents-md-generator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="google-adsense-account" content="ca-pub-2228193488482404">
 </head>
 <body>
   <header class="site-header">
@@ -14,6 +22,7 @@
     <nav class="top-nav"><a href="../articles/">文章</a><a href="./agents-md-generator.html">工具</a><a href="../resources/templates.html">资源</a></nav>
     <a class="header-cta" href="../index.html">返回首页 <span>↗</span></a>
   </header>
+<nav class="mobile-nav" aria-label="移动导航"><a href="../articles/">教程文章</a><a href="../tools/agents-md-generator.html">免费工具</a><a href="../resources/templates.html">模板资源</a><a href="../about.html">关于</a></nav>
   <main class="site-page">
     <section class="page-hero">
       <span class="section-index">FREE TOOL</span>
@@ -35,16 +44,16 @@
       </div>
     </section>
   </main>
-  <footer><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a><p>独立中文教程站</p><div><a href="../privacy.html">隐私政策</a></div></footer>
+  <footer><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a><p>独立中文教程站</p><div><a href="../privacy.html">隐私政策</a><a href="../about.html">关于本站与广告</a></div></footer>
   <script>
     const form = document.getElementById("agentsForm");
     const result = document.getElementById("agentsResult");
     const defaults = {
       projectName: "my-project",
-      projectStructure: "src/: application code\\ntests/: automated tests",
-      projectCommands: "Install: npm install\\nTest: npm test\\nLint: npm run lint",
-      codingRules: "Keep public APIs backward compatible.\\nPrefer existing project patterns.\\nAdd tests for bug fixes.",
-      safetyRules: "Do not commit secrets.\\nDo not edit generated files.\\nAsk before destructive data operations."
+      projectStructure: "src/: application code\ntests/: automated tests",
+      projectCommands: "Install: npm install\nTest: npm test\nLint: npm run lint",
+      codingRules: "Keep public APIs backward compatible.\nPrefer existing project patterns.\nAdd tests for bug fixes.",
+      safetyRules: "Do not commit secrets.\nDo not edit generated files.\nAsk before destructive data operations."
     };
     function value(id) {
       return document.getElementById(id).value.trim() || defaults[id];
@@ -53,16 +62,16 @@
       result.textContent = `# ${value("projectName")} guide
 
 ## Project structure
-${value("projectStructure").split("\\n").map(line => `- ${line.replace(/^-\\s*/, "")}`).join("\\n")}
+${value("projectStructure").split(/\r?\n/).map(line => `- ${line.replace(/^-\s*/, "")}`).join("\n")}
 
 ## Commands
-${value("projectCommands").split("\\n").map(line => `- ${line.replace(/^-\\s*/, "")}`).join("\\n")}
+${value("projectCommands").split(/\r?\n/).map(line => `- ${line.replace(/^-\s*/, "")}`).join("\n")}
 
 ## Coding rules
-${value("codingRules").split("\\n").map(line => `- ${line.replace(/^-\\s*/, "")}`).join("\\n")}
+${value("codingRules").split(/\r?\n/).map(line => `- ${line.replace(/^-\s*/, "")}`).join("\n")}
 
 ## Safety
-${value("safetyRules").split("\\n").map(line => `- ${line.replace(/^-\\s*/, "")}`).join("\\n")}`;
+${value("safetyRules").split(/\r?\n/).map(line => `- ${line.replace(/^-\s*/, "")}`).join("\n")}`;
     }
     form.addEventListener("submit", event => {
       event.preventDefault();
