@@ -21,15 +21,17 @@ GitHub Pages 使用仓库根目录的静态文件。推送到默认分支后，�
 
 ## 接入 Google AdSense
 
-1. 先发布站点，并准备原创内容、隐私政策、清晰导航和稳定域名。
-2. 在 Google AdSense 提交站点并等待审核。
-3. 审核通过后，在 `config.js` 填写 `ca-pub-...` 客户 ID 和广告位 ID。
-4. 将 AdSense 提供的 `ads.txt` 内容放到站点根目录。
-5. 重新发布并检查广告展示与移动端体验。
+当前收入策略以展示广告为主，内容和工具免费。完整接入与主机根目录 `ads.txt` 注意事项见 [ADVERTISING_SETUP.md](ADVERTISING_SETUP.md)。
+
+1. 先将元标记和 `ads.txt` 发布到 `aka-vijay.github.io` 用户主页仓库。教程仍在本仓库。
+2. 使用审核模式发布教程及广告配置，检查网站首页、文章和隐私政策。
+3. 在 AdSense 验证根网址、提交网站审核并完成收款信息。
+4. 待网站就绪并核对适用的隐私消息后，再开启广告。检查实际展示、移动端体验和后台报告。
 
 ```js
 window.SITE_CONFIG = {
   adsenseClient: "ca-pub-你的发布商ID",
+  adsEnabled: false, // 审核通过并完成必要隐私消息配置后才启用
   adSlots: {
     top: "顶部广告位ID",
     article: "正文广告位ID"
