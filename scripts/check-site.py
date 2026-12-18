@@ -11,7 +11,7 @@ class Page(HTMLParser):
     def handle_starttag(self, tag, pairs):
         a=dict(pairs)
         if 'id' in a: self.ids.add(a['id'])
-        if tag in ('a','link','script'):
+        if tag in ('a','link','script','iframe'):
             link=a.get('href') or a.get('src')
             if link: self.links.append(link)
         if tag=='link' and a.get('rel')=='canonical': self.canonical.append(a.get('href'))
@@ -23,10 +23,15 @@ class Page(HTMLParser):
             self.jsonld.append(json.loads(self.script)); self.script=None
 
 pages={}
+private_editor = root/'tools'/'audio-editor.html'
 for file in root.rglob('*.html'):
     html=file.read_text(encoding='utf-8')
     if '</head>' not in html: continue
     parser=Page(); parser.feed(html); pages[file]=parser
+    if file==private_editor:
+        assert 'name="robots" content="noindex,nofollow"' in html
+        assert "connect-src 'none'" in html and 'ads.js' not in html
+        continue
     assert len(parser.canonical)==1, f'Canonical missing/duplicated: {file}'
 for file, page in pages.items():
     for link in page.links:
@@ -37,6 +42,7 @@ for file, page in pages.items():
         assert target.exists(), f'Broken link {file.name}: {link}'
         if parsed.fragment and target in pages:
             assert unquote(parsed.fragment) in pages[target].ids, f'Missing anchor {file.name}: {link}'
+del pages[private_editor]
 urls=[n.text for n in ET.parse(root/'sitemap.xml').findall('.//{*}loc')]
 assert len(urls)==len(set(urls))==len(pages)
 assert set(urls)=={p.canonical[0] for p in pages.values()}

@@ -6,6 +6,7 @@
   <title>Codex CLI 安装与登录：从零完成第一个任务｜Codex 实战指南</title>
   <link rel="canonical" href="https://aka-vijay.github.io/codex-cn-guide/articles/codex-cli-quickstart.html">
   <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../placements.css">
   <script src="../config.js" defer></script>
   <script src="../ads.js" defer></script>
   <meta property="og:title" content="Codex CLI 安装与登录：从零完成第一个任务｜Codex 实战指南">
@@ -20,6 +21,7 @@
   <main class="article-layout"><article class="article-main"><span class="section-index">CLI QUICKSTART</span><h1>Codex CLI 安装与登录：从零完成第一个任务</h1>
 
 <p class="article-meta">由 Codex 实战指南维护 · 核对于 <time datetime="2026-12-14">2026 年 12 月 14 日</time> · 约 10 分钟</p>
+      <aside class="ad-placement" data-ad-placement="article" aria-label="广告" hidden><span>广告</span></aside>
 <p class="lead">第一次用 Codex，不必先准备复杂项目。这篇从安装命令、版本检查和登录讲起，最后在一个空文件夹里做出能用浏览器打开的网页。已有安装环境，可以直接跳到首次登录。</p>
 <nav class="article-toc" aria-label="本文目录"><a href="#install">安装 CLI</a><a href="#login">首次登录</a><a href="#task">第一个任务</a><a href="#check">验收结果</a><a href="#errors">常见报错</a></nav>
 <h2 id="install">1. 安装并检查版本</h2>
@@ -40,7 +42,6 @@ codex</code></pre>
 <p>首次启动时，根据终端提示选择 <strong>Sign in with ChatGPT</strong>，在打开的浏览器里完成登录，再回到终端。账号可用的功能与额度以账号页面为准。另一种方式是使用 API key，适合已了解 API 计费的人；不要混淆两种方式的费用与额度。</p>
 <p>检查登录方式时，在另一个终端运行 <code>codex login status</code>。请勿分享本地 <code>auth.json</code> 或上传到仓库，它可能包含访问凭据。完整说明见 <a href="https://learn.chatgpt.com/docs/auth">官方身份验证文档</a>。</p>
 <div class="article-callout">登录完成只是准备步骤。接下来用一个小任务确认：它能读懂目标、生成文件，而你也能亲手验收。</div>
-<aside class="ad-placement" data-ad-placement="article" aria-label="广告" hidden><span>广告</span></aside>
 <h2 id="task">3. 复制第一条任务</h2>
 <p>在 Codex 对话中输入下面的任务。这里选择单文件网页，是为了把第一次练习控制在容易观察的范围内。</p>
 <pre><code>请在当前空目录制作一个中文个人介绍网页。
@@ -65,5 +66,6 @@ codex</code></pre>
 <h2>参考来源与适用范围</h2><p>安装命令参考 <a href="https://github.com/openai/codex">OpenAI Codex 官方仓库</a>，首次任务参考 <a href="https://learn.chatgpt.com/docs/codex/cli">官方 CLI 指南</a>，登录参考 <a href="https://learn.chatgpt.com/docs/auth">身份验证文档</a>。本文是本站设计的练习，不是 OpenAI 官方教程，界面和可用功能可能随版本变化。</p>
 
   </article><aside class="article-aside"><a href="prompt-templates.html">继续：四段式提示词模板</a><a href="../resources/templates.html">免费模板资源</a><a href="../tools/agents-md-generator.html">AGENTS.md 生成器</a><a href="./">全部教程</a></aside></main>
-  <footer><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a><p>独立中文教程站，不隶属于 OpenAI。</p><div><a href="../privacy.html">隐私政策</a><a href="../about.html">关于本站与广告</a></div></footer>
+  <footer><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a><p>独立中文教程站，不隶属于 OpenAI。</p><div><a href="../privacy.html">隐私政策</a><a href="../about.html">关于本站与广告</a></div><button class="privacy-choices" type="button" hidden>隐私和 Cookie 设置</button>
+  </footer>
 </body></html>

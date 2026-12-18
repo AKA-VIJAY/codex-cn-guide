@@ -1,0 +1,56 @@
+/* One in-flow banner. AdSense uses the actual width of the content column. */
+.ad-placement {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 26px auto 36px;
+  padding: 10px 0 18px;
+  border-block: 1px solid #d8dfda;
+  text-align: center;
+  color: #59685f;
+}
+.ad-placement[hidden], .privacy-choices[hidden] { display: none !important; }
+.ad-placement > span {
+  display: block;
+  margin: 0 0 6px;
+  font: 12px/16px system-ui, sans-serif;
+  letter-spacing: .08em;
+}
+.ad-placement ins.adsbygoogle {
+  display: block;
+  width: 100%;
+  max-width: 728px;
+  height: 90px;
+  margin: 0 auto;
+  background: transparent;
+  text-decoration: none;
+}
+.ad-placement.ad-band {
+  margin: 0;
+  padding: 20px 16px 22px;
+  border: 0;
+  background: #f6f7f4;
+}
+.ad-placement.ad-wide { width: calc(100% - 32px); max-width: 1060px; }
+.privacy-choices {
+  border: 0;
+  padding: 4px 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+@media (max-width: 799px) {
+  .ad-placement ins.adsbygoogle { max-width: 468px; height: 60px; }
+}
+@media (max-width: 539px) {
+  .ad-placement ins.adsbygoogle { max-width: 320px; height: 100px; }
+  .ad-placement { margin: 20px auto 28px; }
+  .ad-placement.ad-band { padding: 14px 12px 18px; }
+}
+@media (max-width: 359px), (max-height: 640px) {
+  .ad-placement ins.adsbygoogle { height: 50px; }
+}

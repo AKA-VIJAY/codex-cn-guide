@@ -15,10 +15,6 @@
 [hidden] { display: none !important; }
 :focus-visible { outline: 3px solid #168b5f; outline-offset: 4px; }
 .mobile-nav { display: none; }
-.ad-placement { min-width: 0; margin: 40px 0; padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.ad-placement > span { display: block; margin-bottom: 12px; color: var(--muted); font-size: 12px; text-align: center; }
-.ad-placement { min-height: 310px; }
-.ad-wide { max-width: 1180px; margin: 40px auto; }
 .article-toc, .related-links { display: flex; flex-wrap: wrap; gap: 12px 20px; padding: 18px 0; border-block: 1px solid var(--line); }
 .article-toc a, .related-links a { color: #096943; font-size: 16px; text-decoration: underline; text-underline-offset: 4px; }
 .article-meta { color: var(--muted); font-size: 14px; line-height: 1.8; }
@@ -232,6 +228,10 @@ footer a:hover { color: var(--green); }
 .page-hero { padding: 95px max(4vw,calc((100vw - 1180px)/2)) 55px; color: #dce9e2; background: var(--deep); }
 .page-hero h1 { max-width: 900px; margin: 15px 0 12px; font-size: clamp(42px,6vw,78px); line-height: 1.08; letter-spacing: -.075em; }
 .page-hero p { max-width: 760px; margin: 0; color: #94aaa0; line-height: 1.8; }
+.field-note { margin: 36px max(4vw,calc((100vw - 1180px)/2)) 0; padding-left: 22px; border-left: 3px solid #168b5f; }
+.field-note h2 { font-size: 21px; margin: 0 0 10px; letter-spacing: -.025em; }
+.field-note p { max-width: 920px; color: #475b52; font-size: 15px; line-height: 1.85; margin: 8px 0 0; }
+.field-note + section { padding-top: 38px; }
 .article-card-grid, .resource-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; padding: 70px max(4vw,calc((100vw - 1180px)/2)); }
 .article-card-grid article, .resource-grid article { display: flex; flex-direction: column; min-height: 260px; padding: 25px; background: var(--paper); border: 1px solid var(--line); }
 .article-card-grid span, .resource-grid span { color: #0d7550; font: 9px var(--mono); letter-spacing: .08em; }
@@ -284,10 +284,14 @@ footer div { flex-wrap: wrap; line-height: 1.8; }
 }
 
 @media (max-width: 720px) {
+  .field-note { margin: 28px 20px 0; padding-left: 15px; }
+  .page-hero { padding-block: 36px 32px; }
+  .article-layout { padding-top: 36px; }
+  .article-main h1 { font-size: clamp(30px, 8vw, 38px); }
+  .article-main .lead { font-size: 16px; line-height: 1.75; }
   .site-header { min-height: 60px; padding: 0 18px; }
   .top-nav, .header-cta { display: none; }
   .mobile-nav { display: flex; gap: 22px; overflow-x: auto; white-space: nowrap; padding: 15px 20px; color: #dce9e2; background: var(--deep-2); font-size: 14px; }
-  .ad-wide { margin-inline: 20px; }
   .hero-copy { padding: 70px 22px 20px; }
   .hero h1 { font-size: 48px; }
   .hero-copy > p { font-size: 14px; }

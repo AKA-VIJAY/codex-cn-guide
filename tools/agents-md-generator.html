@@ -7,6 +7,7 @@
   <title>AGENTS.md 生成器｜Codex 实战指南</title>
   <link rel="canonical" href="https://aka-vijay.github.io/codex-cn-guide/tools/agents-md-generator.html">
   <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../placements.css">
   <script src="../config.js" defer></script>
   <script src="../ads.js" defer></script>
   <meta property="og:title" content="AGENTS.md 生成器｜Codex 实战指南">
@@ -29,6 +30,11 @@
       <h1>AGENTS.md 生成器</h1>
       <p>填写项目基本信息，生成一份可复制到仓库根目录的 AGENTS.md 初稿。</p>
     </section>
+    <aside class="ad-placement ad-wide" data-ad-placement="top" aria-label="广告" hidden><span>广告</span></aside>
+    <section class="field-note">
+      <h2>先填一条真正能跑的命令</h2>
+      <p>打开项目现有的说明文件，复制一条你验证过的测试命令，再标明运行目录。如果后端和前端分开构建，就各写一行。把生成结果放进项目之前，逐项核对路径与命令，删掉没有使用的示例。请勿填写密钥、客户数据或内部凭据。</p>
+    </section>
     <section class="generator-panel">
       <form id="agentsForm">
         <label>项目名称<input id="projectName" placeholder="例如：my-saas-app"></label>
@@ -44,7 +50,8 @@
       </div>
     </section>
   </main>
-  <footer><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a><p>独立中文教程站</p><div><a href="../privacy.html">隐私政策</a><a href="../about.html">关于本站与广告</a></div></footer>
+  <footer><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a><p>独立中文教程站</p><div><a href="../privacy.html">隐私政策</a><a href="../about.html">关于本站与广告</a></div><button class="privacy-choices" type="button" hidden>隐私和 Cookie 设置</button>
+  </footer>
   <script>
     const form = document.getElementById("agentsForm");
     const result = document.getElementById("agentsResult");

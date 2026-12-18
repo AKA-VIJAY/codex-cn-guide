@@ -7,6 +7,7 @@
   <title>用 Codex 调试 Bug：从复现到回归测试｜Codex 实战指南</title>
   <link rel="canonical" href="https://aka-vijay.github.io/codex-cn-guide/articles/debug-with-codex.html">
   <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../placements.css">
   <script src="../config.js" defer></script>
   <script src="../ads.js" defer></script>
   <meta property="og:title" content="用 Codex 调试 Bug：从复现到回归测试｜Codex 实战指南">
@@ -24,6 +25,7 @@
       <span class="section-index">DEBUG</span>
       <h1>用 Codex 调试 Bug：从复现到回归测试</h1>
       <p class="lead">调试任务最忌讳让 Codex 直接“猜一个修复”。正确流程是先复现，再定位根因，最后最小修改。</p>
+      <aside class="ad-placement" data-ad-placement="article" aria-label="广告" hidden><span>广告</span></aside>
       <h2>五步流程</h2>
       <ol>
         <li>描述现象：输入、输出、报错、影响范围。</li>
@@ -41,7 +43,6 @@
 我确认计划后再修改。
 
 修改后请添加回归测试，并输出验证命令结果。</code></pre>
-      <aside class="ad-placement" data-ad-placement="article" aria-label="广告" hidden><span>广告</span></aside>
       <h2>练习一次搜索故障</h2>
       <p>在<a href="https://aka-vijay.github.io/">搜索框练习</a>里，先搜 <code>Codex</code>，再单独改变大小写，最后只在开头多输入一个空格。把每一次的实际结果记下来。这样能区分大小写和空格分别造成的影响。</p>
       <p>切到“修复后”，再搜 <code>Codex CLI</code>。只去掉首尾空格应当匹配一条，误删关键词中间的空格却会漏掉这条。将它加入回归测试，就能发现一个看似简单的修复有没有改坏原功能。</p>
@@ -51,6 +52,7 @@
     </article>
     <aside class="article-aside"><a href="code-review-checklist.html">下一篇：代码审查清单 →</a><a href="../resources/code-review-checklist.md">下载审查清单 →</a></aside>
   </main>
-  <footer><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a><p>独立中文教程站</p><div><a href="../privacy.html">隐私政策</a><a href="../about.html">关于本站与广告</a></div></footer>
+  <footer><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a><p>独立中文教程站</p><div><a href="../privacy.html">隐私政策</a><a href="../about.html">关于本站与广告</a></div><button class="privacy-choices" type="button" hidden>隐私和 Cookie 设置</button>
+  </footer>
 </body>
 </html>

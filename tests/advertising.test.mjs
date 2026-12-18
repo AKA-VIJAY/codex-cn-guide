@@ -7,21 +7,24 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 
 const source = fs.readFileSync(new URL("../ads.js", import.meta.url), "utf8");
-function run({ enabled = true, client = "ca-pub-1234567890123456", host = "aka-vijay.github.io", protocol = "https:", slot = "1234567890", twice = false, placement = "article" } = {}) {
+function run({ enabled = true, client = "ca-pub-1234567890123456", host = "aka-vijay.github.io", protocol = "https:", slot = "1234567890", twice = false, placement = "article", embed = false } = {}) {
   const head = [], observers = [], events = {};
   const container = { dataset: { adPlacement: placement }, hidden: true, children: [], appendChild(el) { this.children.push(el); } };
   const window = { SITE_CONFIG: { adsenseClient: client, adsEnabled: enabled, adSlots: { article: slot, top: "0987654321" } } };
+  window.top = embed ? {} : window;
+  const choices = { hidden:true, addEventListener(name,cb) { this[name]=cb; } };
   const document = {
     querySelectorAll: () => placement ? [container] : [],
+    querySelector: name => name === ".privacy-choices" ? choices : null,
     getElementById: id => head.find(el => el.id === id),
     createElement: tag => ({ tag, style: {}, dataset: {}, addEventListener(name, callback) { events[name] = callback; } }),
     head: { appendChild(el) { head.push(el); } }
   };
-  const context = vm.createContext({ window, document, location: { hostname: host, protocol }, console,
+  const context = vm.createContext({ window, document, location: { origin: protocol + "//" + host }, console,
     MutationObserver: class { constructor(callback) { observers.push(callback); } observe() {} } });
   vm.runInContext(source, context);
   if (twice) vm.runInContext(source, context);
-  return { head, container, window, observers, events };
+  return { head, container, window, observers, events, choices };
 }
 test("review mode and missing/invalid IDs generate no advertising requests", () => {
   for (const config of [{ enabled: false }, { client: "" }, { client: "ca-pub-example" }]) {
@@ -44,7 +47,7 @@ test("article page loads one script and enqueues one responsive unit, even if in
   assert.equal(result.container.children[0].dataset.adClient, "ca-pub-1234567890123456");
 });
 test("forks, pages without a placement and invalid slots send no requests", () => {
-  for (const options of [{ host: "fork.github.io" }, { placement: "" }, { slot: "" }, { slot: "123" }]) {
+  for (const options of [{ host: "fork.github.io" }, { host:"aka-vijay.github.io:8045" }, { embed:true }, { placement: "" }, { slot: "" }, { slot: "123" }]) {
     const result = run(options);
     assert.equal(result.container.hidden, true);
     assert.equal(result.head.length, 0);
@@ -53,9 +56,45 @@ test("forks, pages without a placement and invalid slots send no requests", () =
 test("homepage uses its own responsive unit", () => {
   const result = run({ placement: "top" });
   assert.equal(result.container.children[0].dataset.adSlot, "0987654321");
-  assert.equal(result.container.children[0].dataset.adFormat, "auto");
-  assert.equal(result.container.children[0].dataset.fullWidthResponsive, "true");
+  assert.equal(result.container.children[0].dataset.adFormat, undefined);
+  assert.equal(result.container.children[0].dataset.fullWidthResponsive, undefined);
   assert.equal(result.head[0].crossOrigin, "anonymous");
+});
+test("entry banner has one queue item and privacy choices only when applicable", () => {
+  const {window,choices}=run({twice:true});
+  assert.equal(choices.hidden,true);
+  const fc=window.googlefc;
+  assert.equal(fc.callbackQueue.length,2);
+  fc.ConsentStatusEnum={CONSENT_NOT_REQUIRED:2};
+  let count=0;
+  fc.showRevocationMessage=()=>count++;
+  fc.getConsentStatus=()=>2;
+  fc.callbackQueue[0].CONSENT_API_READY();
+  assert.equal(choices.hidden,true);
+  fc.getConsentStatus=()=>1;
+  fc.callbackQueue[1].CONSENT_DATA_READY();
+  assert.equal(choices.hidden,false);
+  choices.click();
+  assert.equal(count,1);
+  assert.equal(window.adsbygoogle.length,1);
+});
+test("one early manual unit per content page, none in the private editor or privacy policy", () => {
+  const guide=new URL("../",import.meta.url);
+  const publicFiles=fs.readFileSync(new URL("sitemap.txt",guide),"utf8").trim().split(/\s+/).map(u=>{
+    const path=new URL(u).pathname.split("/codex-cn-guide/")[1];
+    return path.endsWith("/")||path===""?path+"index.html":path;
+  });
+  for(const file of [...publicFiles,"tools/audio-editor.html"]){
+    const src=fs.readFileSync(new URL(file,guide),"utf8");
+    const active=!["privacy.html","tools/audio-editor.html"].includes(file);
+    for (const pattern of [/data-ad-placement=/g,/src="(?:\.\.\/)?ads\.js"/g,/href="(?:\.\.\/)?placements\.css"/g,/class="privacy-choices"/g]){
+      assert.equal((src.match(pattern)||[]).length, Number(active),file);
+    }
+    if (active) assert.ok(src.indexOf("data-ad-placement=")<src.indexOf("<h2"),file);
+  }
+  const audio=fs.readFileSync(new URL("tools/ncm.html",guide),"utf8");
+  assert.match(audio,/sandbox="allow-scripts allow-downloads"/);
+  assert.doesNotMatch(audio,/type="file"|allow-same-origin|audio-convert\.js/);
 });
 test("unfilled units and script failures hide placements", () => {
   const unfilled = run();

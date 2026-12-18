@@ -2,45 +2,30 @@
 
 本站以展示广告为收入方向，教程、模板与工具继续免费。不开设咨询、课程或付费功能。
 
-## 当前状态
+## 页面与广告位
 
-- `ads.js` 已在首页、文章、工具与资源页面共用，隐私和关于页面不投放。
-- 首页预留一个 `top` 手动广告位，教程正文各预留一个 `article` 广告位。
-- `config.js` 已配置发布商 ID 和两个自适应展示广告单元。审核期间 `adsEnabled` 保持 `false`，页面不请求广告。
-- 隐私消息、收款资料、网站审核和实际展示状态以 AdSense 后台为准。账号资料不要写入仓库。
+- 正式域名为 `https://aka-vijay.github.io`。根首页与指南首页、教程目录、提示词资源、AGENTS.md 生成器使用 `top`。教程正文、关于页和 NCM 格式检测页使用 `article`。隐私政策和音频工作区无广告。
+- 各页在打开时由 `ads.js` 初始化一个手动展示广告。广告位置和尺寸见各页的 `data-ad-placement` 与 `placements.css`。页内跳转、生成内容、转换或下载文件都不刷新广告。后台自动广告保持关闭，以免叠加。
+- 根首页引用本仓库的广告配置、脚本与样式。根仓库的 FoldPDF 公开页面使用独立的 `pdf/public.js` 和相同的正文单元，隐私选项也由该脚本管理。两个工具的独立文件处理区均不得加载广告脚本。
+- `config.js` 已开启正式域名的广告请求。是否获批、是否有合适的广告和实际展示量以 AdSense 为准。后台配置的 Google 认证同意消息处理适用地区的隐私选项。不要将账号登录或支付资料写入仓库。
 
-## 1. 开户和网站地址
+## 开启或暂停请求
 
-访问 [AdSense](https://adsense.google.com/)。使用真实收款国家/地区与资料，不能按代理出口所在地选择。已有 AdSense 账号时复用已有账号。
+在指南仓库中运行对应命令，检查变更并发布。第一条暂停指南和根首页广告，第二条恢复现有单元。PDF 的配置独立，不受这两条命令影响。
 
-注册和网站验证使用 `https://aka-vijay.github.io`。教程仍使用 `https://aka-vijay.github.io/codex-cn-guide/`。保留文章链接和搜索入口。
-
-## 2. 网站验证与申请审核
-
-拿到平台提供的真实 `ca-pub-` 发布商 ID 后，在仓库运行：
-
-```text
-node scripts/configure-ads.mjs --client <真实ca-pub-ID> --mode review
+```sh
+node scripts/configure-ads.mjs --client ca-pub-2228193488482404 --mode review
+node scripts/configure-ads.mjs --client ca-pub-2228193488482404 --mode live
 ```
 
-此命令更新配置、各 HTML 的静态 `google-adsense-account` 元标记，并生成真实 `ads.txt`。先发布，再在 AdSense 选择元标记验证并申请审核。审核期间保持 `adsEnabled: false`。代码接入、验证成功、审核通过和广告实际展示是不同状态。
+调整单元用 `--top-slot` 和 `--article-slot`。更换发布商会清空旧单元，需同时核对根首页、两个仓库的 `ads.txt`、所有公开页面的 `google-adsense-account`、PDF 配置和后台的隐私消息。Google 读取[根目录的 ads.txt](https://aka-vijay.github.io/ads.txt)。域名改变时还要更新脚本的来源限制和测试。
 
-### ads.txt 的主机根目录
+## 验收
 
-Google 需要访问 `https://aka-vijay.github.io/ads.txt`。同步本仓库的记录到用户主页仓库 `AKA-VIJAY/aka-vijay.github.io` 的 `ads.txt`，并核对根首页的元标记。更新发布商时两处均要更新。仅发布到项目子目录不能完成根网址验证。
-
-## 3. 审核通过后的广告投放
-
-首页教程列表前和文章正文各使用独立的自适应展示广告单元。更换时可以运行同一命令并指定 `--top-slot` 和 `--article-slot`。更换发布商会清空旧账号的广告位。
-
-在“隐私权和消息”中配置适用地区的 Google 认证 CMP 消息。本站普通隐私政策不能代替认证 CMP。完成后用 `--mode live` 开启广告，发布到线上。
-
-本站仅在正式 HTTPS 域名上加载手动广告。无广告位的页面、预览和其他域名均不请求广告。后台自动广告保持关闭，避免与手动广告重复。更换域名时要同步修改 `ads.js` 中的主机名和测试。
-
-## 4. 验收
+在本仓库运行 `node --test tests/advertising.test.mjs` 和 `python -X utf8 scripts/check-site.py`。
 
 - 配置是真实账号 ID，不使用示例 ID。
-- 所有投放页面共用一个脚本加载入口。
+- 每个页面只加载一次广告脚本，隐私选项入口按 Google 消息接口状态显示。
 - `localhost`、非 HTTPS 预览和审核模式不发送真实广告请求。
 - 未配置广告位、脚本加载失败或未填充时隐藏广告区域。
 - 广告标注为“广告”，不覆盖教程、按钮或下载入口。
@@ -53,6 +38,8 @@ Google 需要访问 `https://aka-vijay.github.io/ads.txt`。同步本仓库的�
 - [注册时的网址要求](https://support.google.com/adsense/answer/2784438?hl=zh-Hans)
 - [广告与隐私消息要求](https://support.google.com/adsense/answer/13554116?hl=zh-Hans)
 - [供用户撤消同意的链接](https://support.google.com/adsense/answer/10959060?hl=zh-Hans)
+- [自适应广告代码调整](https://support.google.com/adsense/answer/9183363?hl=zh-Hans)
+- [广告展示位置](https://support.google.com/adsense/answer/1346295?hl=zh-Hans)
 - [设置自动广告](https://support.google.com/adsense/answer/9261307/)
 
 审核结果、投放量和收入由平台及真实流量决定，接入代码不代表审核通过。

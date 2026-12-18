@@ -3,7 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'none'; style-src 'unsafe-inline'; img-src data:; media-src blob:; base-uri 'none'; form-action 'none'">
   <meta name="theme-color" content="#091a14">
   <title>NCM 格式检测工具｜普通音频转 MP3、WAV · Codex 实战指南</title>
   <meta name="description" content="在浏览器中识别网易云音乐 NCM 文件，了解 NCM 为什么不能直接改成 MP3。受保护的 NCM 仅检测，不解密、不转码。可将普通 WAV、FLAC、MP3 等音频本地转换为 MP3 或 WAV，支持批量试听和下载，无需上传。">
@@ -15,104 +14,11 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%230d2b22'/%3E%3Cpath d='M8 16v4m5-10v16m5-20v24m5-17v10m5-7v4' stroke='%2320e09b' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
-  <style>
-    :root{--ink:#102b22;--muted:#5e7069;--green:#086648;--mint:#23e29c;--line:#dce3de;--paper:#f6f7f3;--mono:Consolas,"SFMono-Regular",monospace}
-    *{box-sizing:border-box} [hidden]{display:none!important}
-    html{scroll-padding-top:22px}
-    body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
-    a{color:var(--green);text-underline-offset:4px}a:hover{text-decoration:underline}
-    h1,h2,h3,p{margin:0}svg{display:block;flex-shrink:0}button,select{font:inherit;color:inherit}
-    button{border:0;cursor:pointer;background:none;padding:0}button:disabled,select:disabled{cursor:not-allowed}
-    :focus-visible{outline:3px solid #07896a;outline-offset:4px}button:focus-visible{outline-offset:2px}
-    .wrap{width:min(1024px,calc(100% - 68px));margin:auto}
-    header{background:#091a14;color:#eff7ee}header a{text-decoration:none;color:inherit}
-    .bar,.brand,nav,.flex,.tag,.cta,.toolTitle,.summary,.rowTop,.result,footer .wrap{display:flex;align-items:center}
-    .bar,footer .wrap,.summary,.result{justify-content:space-between}
-    .bar{height:70px}nav{gap:29px;font-size:14px;color:#c8d8d0}nav a:hover{color:var(--mint);text-decoration:none}
-    .brand{gap:10px;font:600 18px var(--mono);letter-spacing:-.06em}.brand b{color:var(--mint)}.brand:hover{text-decoration:none}
-    .logo{background:var(--mint);display:grid;place-items:center;width:33px;height:33px;color:#0a2219;border-radius:6px;font-size:15px}
-    .back{padding:6px 12px;border:1px solid #476259;color:white;border-radius:7px}
-    .intro{margin:52px 0 28px;position:relative}
-    .tag{display:inline-flex;gap:7px;padding:5px 12px;font-size:13px;font-weight:600;color:#136c50;background:#e1f5ea;border:1px solid #cde9dd;border-radius:20px;position:absolute;top:9px;right:0}
-    h1{font-size:clamp(32px,3.5vw,44px);font-weight:780;letter-spacing:-.048em;line-height:1.28}
-    h1 span{letter-spacing:-.045em;color:#087456}
-    .intro p{color:var(--muted);margin-top:12px;font-size:16px}
-    .deck{border:1px solid #d9e2dd;border-radius:22px;padding:20px;background:white;box-shadow:0 12px 34px -23px #12382540,0 2px 4px #10392c04}
-    .workspace{display:grid;grid-template-columns:1.48fr 1fr;gap:0}
-    .drop{display:flex;align-items:center;justify-content:center;flex-direction:column;padding:22px 10px;text-align:center;border:1.5px dashed #8bbfad;border-radius:15px;background-color:#f1faf6;background-image:radial-gradient(#cfe8df 0.8px,transparent 1px);background-size:14px 14px;position:relative}
-    .drop>*{position:relative}
-    .drop:before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(ellipse 60% 90% at center,#f1faf6 36%,transparent)}
-    .drop.drag{border:2px solid #03946a;background:#d6f8e9}.drop.drag:before{opacity:0}
-    .album{width:clamp(210px,25vw,270px);height:auto;margin:-4px 0 1px}
-    .drop h2{font-size:20px;letter-spacing:-.025em}
-    .small{color:var(--muted);font-size:13px}
-    .cta{justify-content:center;gap:9px;border-radius:10px;font-size:16px;font-weight:650;height:49px;background:#112e25;color:white;transition:background .15s}
-    .choose{margin:17px 0 11px;padding:0 24px;background:var(--mint);color:#09281d;height:45px}
-    .cta:hover:enabled{background:#164e3b}.choose:hover:enabled{background:#16cf8b}
-    .sample{color:var(--green);font-weight:550;font-size:13px;border-bottom:1px solid #77a794;line-height:1.55}
-    .sample:hover{text-decoration:none;color:#04362a;border-color:currentColor}
-    .options{padding:10px 13px 9px 33px;align-self:center}
-    .toolTitle{gap:9px;margin-bottom:18px;font-size:18px}
-    .toolTitle svg{color:var(--green)}
-    fieldset{margin:0;padding:0;border:0;min-width:0}
-    label,legend{font-size:14px;font-weight:600;display:block;padding:0;margin-bottom:8px}
-    .formats{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-    .formats label{position:relative;margin:0;cursor:pointer}
-    .formats input{position:absolute;opacity:0;top:9px;right:9px}
-    .formats span{display:block;position:relative;border:1px solid #d5ded9;border-radius:10px;padding:12px 14px 10px;line-height:1.4;font-weight:700;font-size:17px}
-    .formats small{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:3px}
-    .formats span:after{position:absolute;content:"";right:12px;top:15px;border:1px solid #bbc8c1;border-radius:50%;width:13px;height:13px;background:white}
-    .formats input:checked+span{background:#ecfaf4;border-color:#0d9067;box-shadow:inset 0 0 0 .5px #0d9067}
-    .formats input:checked+span:after{border-color:#0b8760;background:#0b8760;box-shadow:inset 0 0 0 3px white}
-    .formats input:focus-visible+span{outline:3px solid #087652;outline-offset:2px}
-    .setting{margin:17px 0 20px}
-    select,#pcm{background:white;border:1px solid #d5ded9;border-radius:9px;padding:0 13px;width:100%;height:43px;font-size:14px}
-    select{cursor:pointer}#pcm{display:flex;align-items:center;color:#546760;background:#f7f9f8}
-    #start{width:100%}#start:disabled{background:#e6ece8;color:#5b7166}
-    .limit{text-align:center;font-size:12px;color:#62776d;margin:10px 0 0}
-    #notice{color:#8c4312;font-size:14px;margin:13px 5px 0}
-    .queue{margin:20px 4px 0;padding-top:16px;border-top:1px solid var(--line)}
-    .summary{font-size:14px;gap:10px}.summary button,.action{color:var(--green);font-weight:600}.summary button:hover,.action:hover{text-decoration:underline}
-    .row{padding:16px 0 6px}.row+.row{border-top:1px solid #e7ede8;margin-top:9px}
-    .rowTop{gap:13px}.song{flex:1;min-width:0}.fileName{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .type{font:700 13px var(--mono);min-width:54px;min-height:48px;background:#e4f7ef;color:#106a4c;border-radius:8px;display:grid;place-items:center}
-    .remove{font-size:21px;width:35px;height:35px;color:#53695f;border-radius:7px}.remove:hover{background:var(--paper)}
-    .status{font-size:14px;color:#247052;overflow-wrap:anywhere;padding:6px 0 0 67px}
-    .row[data-state="blocked"] .status,.row[data-state="error"] .status{color:#8b4312}
-    .row[data-state="blocked"] .type,.row[data-state="error"] .type{color:#8b4312;background:#fff1de}
-    progress{display:block;accent-color:#0b9669;margin:8px 0;width:100%;height:7px}
-    .result{gap:12px;margin:11px 0 4px 67px;flex-wrap:wrap}
-    audio{display:block;min-width:0;flex:auto;width:min(100%,270px);height:40px}
-    .download{font-weight:650;color:#075d44;font-size:14px;background:#def7ea;border-radius:9px;padding:8px 17px;text-decoration:none}
-    .info{display:grid;grid-template-columns:1fr 1fr;gap:45px;margin-top:43px}
-    .info h2,.faq h2{font-size:21px;letter-spacing:-.025em;margin-bottom:12px}
-    .info p,.faq p{font-size:15px;color:#485d53;line-height:1.9}.info p+p{margin-top:9px}
-    .info h2:before{content:"";display:inline-block;background:#12b97e;border-radius:3px;height:17px;width:4px;margin-right:10px;vertical-align:-1px}
-    .faq{margin:36px 0 44px}
-    details{border-top:1px solid #d1dcd5}details:last-of-type{border-bottom:1px solid #d1dcd5}
-    summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:15px 0;font-weight:620;font-size:16px;gap:14px}
-    summary::-webkit-details-marker{display:none}summary:after{content:"+";font-size:21px;line-height:1;color:var(--green);font-weight:400}details[open] summary:after{content:"−"}
-    details p{padding:0 25px 16px 0;max-width:860px}
-    footer{border-top:1px solid #d3dfd6;padding:23px 0 32px;color:#53665c;font-size:13px}
-    footer .wrap{gap:16px;flex-wrap:wrap}footer a{color:inherit}
-    @media(max-width:840px){
-      .wrap{width:calc(100% - 40px)}.workspace{grid-template-columns:1.14fr 1fr}
-      .options{padding:6px 3px 5px 22px}.deck{padding:16px}.intro{margin:36px 0 22px}.intro p{font-size:15px}
-      .album{width:205px}.tag{top:4px}.formats span{padding-left:10px}.info{gap:24px}
-    }
-    @media(max-width:710px){
-      .wrap{width:calc(100% - 32px)}.bar{height:58px}.brand{font-size:16px}.logo{width:29px;height:29px}
-      nav{gap:13px;font-size:13px}nav a:first-child{display:none}.back{padding:3px 8px}.intro{margin:26px 0 18px}
-      h1{font-size:clamp(24px,6.8vw,32px)}.intro p{font-size:14px;margin-top:8px}.tag{position:static;display:inline-flex;padding:2px 8px;font-size:12px;margin-bottom:10px}
-      .deck{padding:12px;border-radius:17px}.workspace,.info{display:block}.drop{padding:13px 7px 15px}.drop h2{font-size:17px}
-      .album{width:166px}.choose{height:42px;font-size:15px;margin:11px 0 7px}.drop .small{font-size:12px}
-      .options{padding:17px 3px 5px}.toolTitle{display:none}.setting{margin:14px 0 16px}.formats span{padding:10px}
-      .limit{font-size:11px}.queue{margin:14px 2px 0}.status,.result{padding-left:0;margin-left:0}.result audio{flex-basis:100%}
-      .info{margin-top:30px}.info article+article{margin-top:24px}.info h2,.faq h2{font-size:19px}
-      .faq{margin:25px 0 32px}.info p,.faq p{font-size:14px}.download{text-align:center;width:100%}
-    }
-  </style>
-  <script src="./audio-convert.js" defer></script>
+  <link rel="stylesheet" href="./audio.css">
+  <script src="./studio-size.js" defer></script>
+  <link rel="stylesheet" href="../placements.css">
+  <script src="../config.js" defer></script>
+  <script src="../ads.js" defer></script>
 </head>
 <body>
   <header>
@@ -127,68 +33,9 @@
       <h1><span>NCM</span> 格式检测与音频转换</h1>
       <p>普通音频可转为 MP3 或 WAV。受保护的 NCM 仅识别格式，不解密、不转码。</p>
     </section>
-    <section class="deck" aria-label="音频工作区">
-      <noscript>请启用 JavaScript，浏览器才能读取音频并在本地转换。</noscript>
-      <div class="workspace">
-        <div class="drop" id="drop">
-          <svg class="album" viewBox="0 0 276 144" fill="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="sleeve" x1="0" x2=".87" y1="0" y2="1"><stop stop-color="#65f5c1"/><stop offset="1" stop-color="#16d696"/></linearGradient>
-              <linearGradient id="vinyl" x1=".21" x2=".92" y2="1"><stop stop-color="#162c24"/><stop offset=".3" stop-color="#0a1d19"/><stop offset=".48" stop-color="#355049"/><stop offset=".65" stop-color="#112922"/><stop offset="1" stop-color="#071513"/></linearGradient>
-            </defs>
-            <g stroke="#7cccc0" stroke-linecap="round" stroke-width="3">
-              <path d="M7 72v5m8-18v30m8-22v12m8-34v56m8-48v40m8-28v15m8-25v35m8-26v18m152-20v24m8-31v37m8-45v52m8-32v13m8-24v36m8-27v16m8-22v30m8-17v4"/>
-            </g>
-            <ellipse cx="138" cy="126" rx="81" ry="8" fill="#174734" opacity=".09"/>
-            <circle cx="163" cy="72" r="58" fill="url(#vinyl)" stroke="#10251f" stroke-width="2"/>
-            <g stroke="#89a89a" opacity=".36" stroke-width=".8">
-              <circle cx="163" cy="72" r="53"/><circle cx="163" cy="72" r="49"/><circle cx="163" cy="72" r="45"/><circle cx="163" cy="72" r="40"/><circle cx="163" cy="72" r="37"/><circle cx="163" cy="72" r="32"/><circle cx="163" cy="72" r="29"/>
-            </g>
-            <circle cx="163" cy="72" r="23" fill="#ffa161"/><circle cx="163" cy="72" r="16" stroke="#ffdeb1"/><circle cx="163" cy="72" r="4.2" fill="#14271e"/>
-            <g transform="rotate(-9 113 73)">
-              <rect x="63" y="20" width="99" height="108" rx="9" fill="#075a42"/>
-              <rect x="60" y="16" width="99" height="108" rx="9" fill="url(#sleeve)" stroke="#0a664a" stroke-width="2"/>
-              <path d="M70 27h25M70 32h13M70 114h14M133 114h15" stroke="#07553f" stroke-width="2.5" stroke-linecap="round"/>
-              <circle cx="110" cy="71" r="32" stroke="#b9ffe2" stroke-width="1.7" stroke-dasharray="3 3"/>
-              <g transform="rotate(7 110 71)" stroke="#0c4233" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M101 80V60l24-5v20m-24-9 24-5"/><g fill="#0c4233"><ellipse cx="96" cy="82" rx="5.5" ry="4.3"/><ellipse cx="120" cy="77" rx="5.5" ry="4.3"/></g></g>
-            </g>
-            <path d="M221 10c.8 9 3 11 11 12-8 1-10 3-11 12-1-9-3-11-11-12 8-1 10-3 11-12Z" fill="#ff9957" stroke="#c9692c"/>
-            <path d="M42 96c.5 6 2 8 8 9-6 1-7.5 2-8 9-1-7-2-8-8-9 6-1 7-3 8-9Z" fill="#0c9669"/>
-          </svg>
-          <h2 id="dropTitle">把音频文件拖到这里</h2>
-          <p class="small" id="types">NCM 检测 · MP3 / WAV / FLAC / M4A / OGG</p>
-          <input id="files" type="file" accept=".ncm,.flac,.mp3,.wav,.m4a,.ogg,.oga,.opus,.aac,audio/*" multiple hidden>
-          <button id="choose" class="cta choose" type="button"><svg width="19" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 7V4.5q0-1 1-1h4l2 2h6q1 0 1 1V8M3 16 1.7 9.5Q1.5 8 3 8h14q1.5 0 1.2 1.5L17 16q-.2 1-1.3 1H4.3Q3 17 3 16Z"/></svg>选择文件</button>
-          <button type="button" class="sample" id="example">试用一段示例音频</button>
-        </div>
-        <div class="options">
-          <h2 class="toolTitle"><svg width="20" height="20" viewBox="0 0 22 22" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M2 5h3m5 0h10M2 11h10m5 0h3M2 17h4m5 0h9"/><circle cx="7.5" cy="5" r="2.2"/><circle cx="14.5" cy="11" r="2.2"/><circle cx="8.5" cy="17" r="2.2"/></svg>转换设置</h2>
-          <fieldset id="settings">
-            <legend>输出格式</legend>
-            <div class="formats">
-              <label><input type="radio" name="format" value="mp3" checked><span>MP3<small>轻巧，适合播放</small></span></label>
-              <label><input type="radio" name="format" value="wav"><span>WAV<small>无压缩，适合剪辑</small></span></label>
-            </div>
-            <div class="setting">
-              <div id="quality"><label for="rate">MP3 比特率</label><select id="rate">
-                <option value="128">128 kbps · 节省空间</option>
-                <option value="192" selected>192 kbps · 均衡</option>
-                <option value="256">256 kbps · 高音质</option>
-                <option value="320">320 kbps · 高比特率</option>
-              </select></div>
-              <div id="wave" hidden><label>WAV 编码</label><div id="pcm">PCM · 16 位 · 44.1 kHz</div></div>
-            </div>
-          </fieldset>
-          <button class="cta" type="button" id="start" disabled><span id="startLabel">转换为 MP3</span><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></button>
-          <p class="limit">每批最多 6 个文件 · 单个转码限 80 MB / 15 分钟</p>
-        </div>
-      </div>
-      <p role="alert" id="notice" hidden></p>
-      <div class="queue" id="queue" hidden>
-        <div class="summary"><strong id="count" aria-live="polite"></strong><button type="button" id="clear">清空列表</button></div>
-        <div id="list"></div>
-      </div>
-    </section>
+    <aside class="ad-placement" data-ad-placement="article" aria-label="广告" hidden><span>广告</span></aside>
+    <iframe id="studio" title="本地音频工作区" src="./audio-editor.html" sandbox="allow-scripts allow-downloads" referrerpolicy="no-referrer"></iframe>
+    <noscript>请启用 JavaScript 以在本机转换音频。</noscript>
     <section class="info" id="guide" aria-label="使用说明">
       <article><h2>NCM 文件能直接转 MP3 吗？</h2>
         <p>网易云音乐的部分下载使用受保护的 NCM 格式。把文件名改成 .mp3 或 .wav 不会改变里面的数据。工具只读取文件头来识别这类 NCM，识别后会停止处理。</p>
@@ -204,12 +51,18 @@
       <details><summary>为什么后缀是 .ncm，检测结果却不同？</summary><p>文件可能被改过名。选择文件后，工具先检查开头的格式标记。例如，标准 WAV 通常以 RIFF 开头，并在第 9 到 12 个字节写入 WAVE。能识别格式不代表音频完整，转换时还需要浏览器成功解码。</p></details>
       <details><summary>FLAC 转 MP3 和 WAV 该怎么选？</summary><p>MP3 是有损压缩，可节省空间。WAV 输出 44.1 kHz、16 位 PCM，立体声每分钟约 10.6 MB。高采样率原件可能被重采样，请保留原件。已经压缩的 MP3 转 WAV 也无法补回丢失的细节。</p></details>
       <details><summary>音频转换失败怎么办？</summary><p>先确认源文件能完整播放。请使用较新的浏览器，检查文件是否超过限制。一次处理一首可以降低内存占用。只支持单声道和双声道，普通转码仅导出音频，不复制歌词、封面和标签。</p></details>
-      <details><summary>这个工具怎样保护我的音频？</summary><p>本页使用浏览器的音频解码能力、<a href="https://lame.sourceforge.io/" rel="noreferrer">LAME</a> 的 JavaScript 版本和本地 WAV 写入程序。页面不需要登录，不向服务器发送文件和文件名。代码随网页加载，网站托管方仍可能记录常规网页访问。<a href="../privacy.html">查看隐私政策</a>。</p></details>
+      <details><summary>这个工具怎样保护我的音频？</summary><p>本页使用浏览器的音频解码能力、<a href="https://lame.sourceforge.io/" rel="noreferrer">LAME</a> 的 JavaScript 版本和本地 WAV 写入程序。页面不需要登录，不向服务器发送文件和文件名。文件选择、试听和下载在独立的浏览器沙箱内完成。工具外的说明页使用 Google AdSense，广告服务可能使用 Cookie 和 IP 地址。托管方可能记录常规网页访问。<a href="../privacy.html">查看隐私政策</a>。</p></details>
     </section>
+    <div class="tools-next" aria-label="其他工具和教程">
+      <a href="../articles/">Codex 教程目录 ↗</a>
+      <a href="agents-md-generator.html">AGENTS.md 生成器 ↗</a>
+      <a href="https://aka-vijay.github.io/pdf/">PDF 工具 ↗</a>
+    </div>
   </main>
   <footer><div class="wrap">
     <span>Codex 实战指南 · 免费工具</span>
     <span>MP3 编码使用 <a href="https://lame.sourceforge.io/" rel="noreferrer">LAME</a> · <a href="./audio-licenses.txt">开源许可与源码</a> · <a href="../privacy.html">隐私政策</a></span>
+  <button class="privacy-choices" type="button" hidden>隐私和 Cookie 设置</button>
   </div></footer>
 </body>
 </html>

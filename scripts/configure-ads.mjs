@@ -13,7 +13,7 @@ for (let i = 0; i < args.length; i += 2) {
   options[args[i].slice(2)] = args[i + 1];
 }
 if (!/^ca-pub-\d{16}$/.test(options.client || "")) throw new Error("A real AdSense publisher ID is required.");
-if (!["review", "live"].includes(options.mode)) throw new Error("Choose review or live. Use live only after approval and CMP setup.");
+if (!["review", "live"].includes(options.mode)) throw new Error("Choose review (no requests) or live (production requests with Google consent messages).");
 for (const key of ["top-slot", "article-slot"]) {
   if (options[key] && !/^\d{10}$/.test(options[key])) throw new Error(`Invalid ${key}`);
 }
@@ -28,7 +28,7 @@ config.adSlots.article = options["article-slot"] || config.adSlots.article;
 if (config.adsEnabled && !Object.values(config.adSlots).some(slot => /^\d{10}$/.test(slot))) {
   throw new Error("Configure a manual slot for the current publisher before enabling live ads.");
 }
-fs.writeFileSync(path.join(root, "config.js"), `// review: no live ad requests; live: requires AdSense approval and applicable CMP messages.\nwindow.SITE_CONFIG = ${JSON.stringify(config, null, 2)};\n`);
+fs.writeFileSync(path.join(root, "config.js"), `// Production requests are ${config.adsEnabled ? "enabled" : "disabled"}. AdSense controls approval and actual delivery.\nwindow.SITE_CONFIG = ${JSON.stringify(config, null, 2)};\n`);
 function htmlFiles(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
     if (entry.name.startsWith(".")) return [];
@@ -38,7 +38,7 @@ function htmlFiles(dir) {
 }
 for (const file of htmlFiles(root)) {
   let html = fs.readFileSync(file, "utf8");
-  if (!html.includes("</head>")) continue; // Search Console verification file.
+  if (!html.includes("</head>") || /<meta name="robots" content="noindex/.test(html)) continue;
   html = html.replace(/[ \t]*<meta name="google-adsense-account"[^>]*>[ \t]*(?:\r?\n)?/g, "");
   html = html.replace("</head>", `  <meta name="google-adsense-account" content="${options.client}">\n</head>`);
   fs.writeFileSync(file, html);

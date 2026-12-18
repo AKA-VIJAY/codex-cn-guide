@@ -105,7 +105,7 @@
     return loadEncoder;
   }
   async function runEncoder(job, report) {
-    if (location.protocol !== "file:" && window.Worker) {
+    if (location.protocol !== "file:" && window.top === window && window.Worker) {
       try {
         return await new Promise((resolve, reject) => {
           const worker = new Worker(mainURL);
