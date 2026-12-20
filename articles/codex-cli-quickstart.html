@@ -2,30 +2,32 @@
 <html lang="zh-CN"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Codex CLI 中文安装教程：Windows PowerShell、macOS 和 Linux 的 npm 安装、版本检查、ChatGPT 首次登录、第一项任务与常见报错。">
-  <title>Codex CLI 安装与登录：从零完成第一个任务｜Codex 实战指南</title>
+  <meta name="description" content="从检查 Node.js 到登录 ChatGPT，用 Codex CLI 创建第一个网页。附 PowerShell 脚本报错、命令找不到、远程登录卡住的检查方法。">
+  <title>Codex CLI 安装教程｜Windows、Mac、Linux 安装与登录</title>
   <link rel="canonical" href="https://aka-vijay.github.io/codex-cn-guide/articles/codex-cli-quickstart.html">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../placements.css">
   <script src="../config.js" defer></script>
   <script src="../ads.js" defer></script>
-  <meta property="og:title" content="Codex CLI 安装与登录：从零完成第一个任务｜Codex 实战指南">
-  <meta property="og:description" content="Codex CLI 中文安装教程：Windows PowerShell、macOS 和 Linux 的 npm 安装、版本检查、ChatGPT 首次登录、第一项任务与常见报错。">
+  <meta property="og:title" content="Codex CLI 安装教程｜Windows、Mac、Linux 安装与登录">
+  <meta property="og:description" content="从检查 Node.js 到登录 ChatGPT，用 Codex CLI 创建第一个网页。附 PowerShell 脚本报错、命令找不到、远程登录卡住的检查方法。">
   <meta property="og:url" content="https://aka-vijay.github.io/codex-cn-guide/articles/codex-cli-quickstart.html">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="zh_CN">
   <meta name="google-adsense-account" content="ca-pub-2228193488482404">
 </head><body>
-  <header class="site-header"><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a><nav class="top-nav" aria-label="主导航"><a href="../articles/">文章</a><a href="../tools/agents-md-generator.html">工具</a><a href="../resources/templates.html">免费资源</a></nav><a class="header-cta" href="../articles/">文章目录</a></header>
-<nav class="mobile-nav" aria-label="移动导航"><a href="../articles/">教程文章</a><a href="../tools/agents-md-generator.html">免费工具</a><a href="../resources/templates.html">模板资源</a><a href="../about.html">关于</a></nav>
-  <main class="article-layout"><article class="article-main"><span class="section-index">CLI QUICKSTART</span><h1>Codex CLI 安装与登录：从零完成第一个任务</h1>
+  <header class="site-header"><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a><nav class="top-nav" aria-label="主导航"><a href="../articles/">文章</a><a href="../tools/">工具</a><a href="../resources/templates.html">免费资源</a></nav><a class="header-cta" href="../articles/">文章目录</a></header>
+<nav class="mobile-nav" aria-label="移动导航"><a href="../articles/">教程文章</a><a href="../tools/">免费工具</a><a href="../resources/templates.html">模板资源</a><a href="../about.html">关于</a></nav>
+  <main class="article-layout"><article class="article-main"><span class="section-index">CLI QUICKSTART</span><h1>Codex CLI 安装与登录教程</h1>
 
-<p class="article-meta">由 Codex 实战指南维护 · 核对于 <time datetime="2026-12-14">2026 年 12 月 14 日</time> · 约 10 分钟</p>
+<p class="article-meta">由 Codex 实战指南维护 · 核对于 <time datetime="2026-12-20">2026 年 12 月 20 日</time> · 约 10 分钟</p>
       <aside class="ad-placement" data-ad-placement="article" aria-label="广告" hidden><span>广告</span></aside>
-<p class="lead">第一次用 Codex，不必先准备复杂项目。这篇从安装命令、版本检查和登录讲起，最后在一个空文件夹里做出能用浏览器打开的网页。已有安装环境，可以直接跳到首次登录。</p>
+<p class="lead">第一次用 Codex，不必先准备复杂项目。这篇从安装命令、版本检查和登录讲起，最后在一个空文件夹里做出能用浏览器打开的网页。已有安装环境，可以直接跳到<a href="#login">首次登录</a>。如果远程连接提示未安装，先<a href="codex-remote-cli.html">核对远程环境</a>。</p>
 <nav class="article-toc" aria-label="本文目录"><a href="#install">安装 CLI</a><a href="#login">首次登录</a><a href="#task">第一个任务</a><a href="#check">验收结果</a><a href="#errors">常见报错</a></nav>
 <h2 id="install">1. 安装并检查版本</h2>
-<p>这里使用 npm 安装路线，Windows、macOS 和 Linux 都能参考。先到 <a href="https://nodejs.org/en/download">Node.js 官网</a>安装当前 LTS 版；安装后重新打开终端。Windows 用 PowerShell，macOS 和 Linux 用终端。</p>
+<p>下文用 npm 安装。若已有可用的 <code>codex --version</code> 输出，可以直接去<a href="#login">登录</a>。先到 <a href="https://nodejs.org/en/download">Node.js 官网</a>安装当前 LTS 版；安装后重新打开终端。Windows 用 PowerShell，macOS 和 Linux 用终端。</p>
+<h3>先选好运行位置</h3><ul><li><strong>Windows 本机</strong>　在 PowerShell 里运行下面的命令。遇到脚本策略提示时，先看<a href="#errors">常见报错</a>。</li><li><strong>Mac 或 Linux</strong>　在项目使用的终端里安装。已通过 Homebrew 安装的 Mac 用户沿用原来的更新方式。</li><li><strong>WSL 或 SSH</strong>　先进入对应的 Linux 发行版或远端主机，再检查版本。每一步都在同一个环境里完成。</li></ul>
+<h3>用 npm 安装</h3>
 <pre><code>node --version
 npm --version</code></pre>
 <p>两条命令都应输出版本号。如果提示找不到命令，先解决 Node.js 安装或 PATH 问题。接着安装 CLI：</p>
@@ -56,8 +58,9 @@ codex</code></pre>
 <h2 id="check">4. 打开网页，亲手验收</h2>
 <ol><li>在练习文件夹里找到 <code>index.html</code>，用浏览器打开。</li><li>确认姓名、简介和三个项目卡片都出现，没有遮挡。</li><li>缩窄窗口，检查长文字、卡片和按钮有没有溢出。</li><li>继续告诉 Codex：“把姓名改为我的名字，保留其他结构”，再刷新检查。</li></ol>
 <p>文件被生成、命令执行成功、界面看起来正确，是三种不同证据。若它没有实际打开浏览器，就不能把“已验证手机排版”当成已完成的事实。让它清楚列出没有验证的部分，你再补上检查。</p>
-<p>进入已有代码项目后，先保存工作或创建 Git 检查点，再让 Codex 阅读规则与测试。不要把空目录练习中的“无需测试”直接套用到真实业务。</p>
+<p><a href="https://aka-vijay.github.io/">试做第二个练习，修复搜索框</a>。进入已有代码项目后，先保存工作或创建 Git 检查点，再让 Codex 阅读规则与测试。不要把空目录练习中的“无需测试”直接套用到真实业务。</p>
 <h2 id="errors">5. 卡住时先查这几项</h2>
+<nav class="article-toc" aria-label="详细排错"><a href="codex-windows-install.html">Windows 安装失败</a><a href="codex-login.html">授权后没反应</a><a href="codex-remote-cli.html">远程计算机上未安装 CLI</a></nav>
 <h3>PowerShell 提示 npm.ps1 无法运行</h3><p>先尝试 <code>npm.cmd --version</code> 和 <code>npm.cmd install -g @openai/codex</code>；若 Codex 的 PowerShell 启动脚本也被拦截，尝试 <code>codex.cmd --version</code>。受管理的电脑应遵守组织策略，不必为了本教程修改全局执行策略。</p>
 <h3>安装成功，但找不到 codex</h3><p>重新打开终端，再检查 <code>codex --version</code>。仍然失败时，用 <code>npm prefix -g</code> 查看安装位置，确认该环境的命令目录在 PATH 中。WSL 里的安装不等于 Windows PowerShell 里也已安装。</p>
 <h3>浏览器登录后，终端一直没有继续</h3><p>核对浏览器账号，确认回到了发起登录的终端。远程或无浏览器环境可查看官方设备码登录方式 <code>codex login --device-auth</code>；该方式取决于个人安全设置或工作区权限是否允许。不要把验证码发送给别人。</p>

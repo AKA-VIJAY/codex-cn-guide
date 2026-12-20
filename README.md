@@ -2,6 +2,13 @@
 
 面向中文开发者的独立 Codex 教程网站。纯静态站点，无构建步骤，可直接部署到 GitHub Pages、Cloudflare Pages 或 Vercel。
 
+## 在线阅读
+
+- [中文指南与学习路线](https://aka-vijay.github.io/codex-cn-guide/) · [从零安装 Codex CLI](https://aka-vijay.github.io/codex-cn-guide/articles/codex-cli-quickstart.html)
+- [Windows 安装报错](https://aka-vijay.github.io/codex-cn-guide/articles/codex-windows-install.html) · [登录卡住](https://aka-vijay.github.io/codex-cn-guide/articles/codex-login.html) · [远程主机找不到 CLI](https://aka-vijay.github.io/codex-cn-guide/articles/codex-remote-cli.html)
+- [设置项目规则](https://aka-vijay.github.io/codex-cn-guide/articles/agents-md-template.html) · [中文示例](resources/agents-md-template-zh.md) · [英文模板](resources/agents-md-template.md)
+- [搜索测试 Skill](https://aka-vijay.github.io/codex-cn-guide/articles/codex-skills.html) · [配置文档 MCP](https://aka-vijay.github.io/codex-cn-guide/articles/codex-mcp.html) · [免费工具](https://aka-vijay.github.io/codex-cn-guide/tools/)
+
 ## 本地预览
 
 ```powershell

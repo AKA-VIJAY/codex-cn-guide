@@ -3,62 +3,57 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="AGENTS.md 中文模板教程：为 Codex 写清项目结构、命令、编码规范和安全边界。">
-  <title>AGENTS.md 中文模板：让 Codex 遵守项目规则｜Codex 实战指南</title>
+  <meta name="description" content="下载中英文 AGENTS.md，参考搜索项目填写测试命令、修改范围与交付规则。用新会话检查是否生效，排查文件名和目录层级问题。">
+  <title>Codex AGENTS.md 中文模板与配置教程｜中英文免费下载</title>
   <link rel="canonical" href="https://aka-vijay.github.io/codex-cn-guide/articles/agents-md-template.html">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../placements.css">
   <script src="../config.js" defer></script>
   <script src="../ads.js" defer></script>
-  <meta property="og:title" content="AGENTS.md 中文模板：让 Codex 遵守项目规则｜Codex 实战指南">
-  <meta property="og:description" content="AGENTS.md 中文模板教程：为 Codex 写清项目结构、命令、编码规范和安全边界。">
+  <meta property="og:title" content="Codex AGENTS.md 中文模板与配置教程｜中英文免费下载">
+  <meta property="og:description" content="下载中英文 AGENTS.md，参考搜索项目填写测试命令、修改范围与交付规则。用新会话检查是否生效，排查文件名和目录层级问题。">
   <meta property="og:url" content="https://aka-vijay.github.io/codex-cn-guide/articles/agents-md-template.html">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="zh_CN">
   <meta name="google-adsense-account" content="ca-pub-2228193488482404">
 </head>
 <body>
-  <header class="site-header"><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a><nav class="top-nav"><a href="./">文章</a><a href="../tools/agents-md-generator.html">工具</a><a href="../resources/templates.html">资源</a></nav><a class="header-cta" href="../tools/agents-md-generator.html">生成模板 <span>↗</span></a></header>
-<nav class="mobile-nav" aria-label="移动导航"><a href="../articles/">教程文章</a><a href="../tools/agents-md-generator.html">免费工具</a><a href="../resources/templates.html">模板资源</a><a href="../about.html">关于</a></nav>
+  <header class="site-header"><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a><nav class="top-nav"><a href="./">文章</a><a href="../tools/">工具</a><a href="../resources/templates.html">资源</a></nav><a class="header-cta" href="../tools/agents-md-generator.html">生成模板 <span>↗</span></a></header>
+<nav class="mobile-nav" aria-label="移动导航"><a href="../articles/">教程文章</a><a href="../tools/">免费工具</a><a href="../resources/templates.html">模板资源</a><a href="../about.html">关于</a></nav>
   <main class="article-layout">
     <article class="article-main">
       <span class="section-index">AGENTS.MD</span>
-      <h1>AGENTS.md 中文模板：让 Codex 遵守项目规则</h1>
+      <h1>Codex AGENTS.md 中文模板与配置教程</h1>
       <p class="lead">AGENTS.md 适合存放长期有效的仓库规则，例如项目命令、目录说明、测试要求和禁止事项。它能减少你每次重复交代上下文的成本。</p>
       <aside class="ad-placement" data-ad-placement="article" aria-label="广告" hidden><span>广告</span></aside>
-      <h2>推荐结构</h2>
-      <pre><code># Project guide
+      <nav class="article-toc" aria-label="模板下载"><a download="AGENTS.md" href="../resources/agents-md-template-zh.md">下载中文 AGENTS.md ↓</a><a download="AGENTS.md" href="../resources/agents-md-template.md">下载英文通用版 ↓</a></nav>
+      <h2>中文示例，给搜索项目写一份规则</h2>
+      <p>假设你在维护一个带搜索框的 Node.js 项目。下面这份规则把“搜不到”变成可以测的行为。先对照自己的目录和 package.json，换掉跑不通的命令，再把文件放到仓库根目录。若已有同名文件，请合并需要的段落。</p>
+      <pre><code># 项目协作说明
 
-## Project structure
-- src/: application code
-- tests/: automated tests
+## 目录和范围
+- src/ 放页面和搜索逻辑，tests/ 放回归测试，docs/ 放使用说明。
+- 本次只改搜索逻辑与对应测试，保留现有接口、排序和原始标题。
+- 不改构建产物和依赖目录。遇到与任务无关的改动，保留并指出。
 
-## Commands
-- Install: npm install
-- Test: npm test
-- Lint: npm run lint
+## 验证方式
+- 在仓库根目录运行 npm test，再运行 npm run lint。
+- 搜索时忽略首尾空格和英文字母大小写，保留词间空格。
+- 对照检查空输入、没有匹配、大小写变化和带首尾空格的输入。
+- 如果命令不存在，说明缺少的脚本或依赖，不要把未运行的测试写成通过。
 
-## Coding rules
-- Keep public APIs backward compatible.
-- Prefer existing helper functions and project patterns.
-- Add tests for bug fixes.
-
-## Safety
-- Do not edit generated files.
-- Do not commit secrets or production data.
-- Ask before destructive data operations.</code></pre>
-      <h2>写 AGENTS.md 的原则</h2>
-      <ul>
-        <li>写命令，不写模糊偏好。</li>
-        <li>写边界，不把所有事情交给模型判断。</li>
-        <li>写验证方式，让 Codex 知道完成标准。</li>
-        <li>越靠近具体子目录的规则越适合写细节。</li>
-      </ul>
-<h2>常见错误</h2>
-      <p>不要把 AGENTS.md 写成百科全书。它应该是工程协作规则，而不是完整产品说明书。</p>
-      <div class="article-callout">直接使用工具页可以生成一份初稿，然后再按你的项目补细节。</div>
+## 交付
+- 不提交密钥或真实用户数据。涉及删除、迁移或权限变更时，先说明影响并确认。
+- 列出改动文件、实际运行的命令、测试结果和还没验证的情况。</code></pre>
+      <h2>如何判断规则生效了？</h2>
+      <p>从存放文件的目录启动一次新会话，发送下面的请求。看它能否说出保留词间空格、测试目录以及两条验证命令。</p>
+      <pre><code>只读当前项目规则。概括搜索行为、允许修改的目录和测试命令，列出依据的文件路径。不要改代码。</code></pre>
+      <p>再打开<a href="https://aka-vijay.github.io/">搜索框练习</a>，试一试带首尾空格的 <code> Codex CLI </code>。如果规则只要求“忽略所有空格”，很容易让 <code>CodexCLI</code> 也被错误匹配。</p>
+      <h2>没有读到规则时</h2>
+      <ol><li>确认文件名是 <code>AGENTS.md</code>，没有隐藏的 .txt 后缀。保存后重新开启会话。</li><li>检查工作目录。Codex 从项目根目录沿路径读取到当前工作目录，兄弟目录里的说明不会自动覆盖本目录。</li><li>同一目录若有非空 <code>AGENTS.override.md</code> 会优先使用它。还要检查更靠近工作目录的具体规则。</li></ol>
+      <p>详见 <a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">OpenAI 项目指令说明</a>。按项目填写可用<a href="../tools/agents-md-generator.html">规则生成器</a>，单次任务可以配合<a href="prompt-templates.html">提示词示例</a>。</p>
     </article>
-    <aside class="article-aside"><a href="../tools/agents-md-generator.html">打开生成器 →</a><a href="../resources/agents-md-template.md">下载模板 →</a><a href="https://developers.openai.com/codex/guides/agents-md" target="_blank" rel="noopener">官方 AGENTS.md 指南 ↗</a></aside>
+    <aside class="article-aside"><a href="../tools/agents-md-generator.html">打开生成器 →</a><a href="../resources/agents-md-template-zh.md" download="AGENTS.md">下载中文模板 ↓</a><a href="https://developers.openai.com/codex/guides/agents-md" target="_blank" rel="noopener">官方 AGENTS.md 指南 ↗</a></aside>
   </main>
   <footer><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a><p>独立中文教程站</p><div><a href="../privacy.html">隐私政策</a><a href="../about.html">关于本站与广告</a></div><button class="privacy-choices" type="button" hidden>隐私和 Cookie 设置</button>
   </footer>

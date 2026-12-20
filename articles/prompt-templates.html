@@ -3,27 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Codex 提示词模板：修 Bug、写测试、重构、代码审查和解释代码的常用任务描述。">
-  <title>Codex 提示词模板：目标、范围、约束、验收｜Codex 实战指南</title>
+  <meta name="description" content="复制 Codex 任务模板，用搜索框示例练习需求描述、复现故障、添加测试、重构和代码审查，附可下载的 Markdown 文件。">
+  <title>Codex 提示词模板｜编程、调试、写测试与代码审查实例</title>
   <link rel="canonical" href="https://aka-vijay.github.io/codex-cn-guide/articles/prompt-templates.html">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../placements.css">
   <script src="../config.js" defer></script>
   <script src="../ads.js" defer></script>
-  <meta property="og:title" content="Codex 提示词模板：目标、范围、约束、验收｜Codex 实战指南">
-  <meta property="og:description" content="Codex 提示词模板：修 Bug、写测试、重构、代码审查和解释代码的常用任务描述。">
+  <meta property="og:title" content="Codex 提示词模板｜编程、调试、写测试与代码审查实例">
+  <meta property="og:description" content="复制 Codex 任务模板，用搜索框示例练习需求描述、复现故障、添加测试、重构和代码审查，附可下载的 Markdown 文件。">
   <meta property="og:url" content="https://aka-vijay.github.io/codex-cn-guide/articles/prompt-templates.html">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="zh_CN">
   <meta name="google-adsense-account" content="ca-pub-2228193488482404">
 </head>
 <body>
-  <header class="site-header"><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a><nav class="top-nav"><a href="./">文章</a><a href="../tools/agents-md-generator.html">工具</a><a href="../resources/templates.html">资源</a></nav><a class="header-cta" href="../resources/codex-prompt-templates.md">下载模板 <span>↗</span></a></header>
-<nav class="mobile-nav" aria-label="移动导航"><a href="../articles/">教程文章</a><a href="../tools/agents-md-generator.html">免费工具</a><a href="../resources/templates.html">模板资源</a><a href="../about.html">关于</a></nav>
+  <header class="site-header"><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a><nav class="top-nav"><a href="./">文章</a><a href="../tools/">工具</a><a href="../resources/templates.html">资源</a></nav><a class="header-cta" href="../resources/codex-prompt-templates.md" download>下载模板 <span>↗</span></a></header>
+<nav class="mobile-nav" aria-label="移动导航"><a href="../articles/">教程文章</a><a href="../tools/">免费工具</a><a href="../resources/templates.html">模板资源</a><a href="../about.html">关于</a></nav>
   <main class="article-layout">
     <article class="article-main">
       <span class="section-index">PROMPTS</span>
-      <h1>Codex 提示词模板：目标、范围、约束、验收</h1>
+      <h1>Codex 提示词模板与编程实例</h1>
       <p class="lead">高质量提示词不是越长越好，而是能让 Codex 明确行动边界和完成标准。</p>
       <aside class="ad-placement" data-ad-placement="article" aria-label="广告" hidden><span>广告</span></aside>
       <h2>通用模板</h2>
@@ -45,10 +45,23 @@
       <pre><code>请以代码审查视角检查当前改动。
 优先找行为回归、安全问题、边界条件和缺失测试。
 按严重程度排序，并给出文件位置和修复建议。</code></pre>
-      <h2>重构模板</h2>
-      <p>重构任务必须强调“行为保持不变”和“测试验证”。否则 Codex 容易顺手改变业务逻辑。</p>
+      <h2>编程实例，添加搜索结果计数</h2>
+<pre><code>在搜索框下方显示匹配文章数。只改搜索组件与样式。
+空输入时显示全部条数，零结果时给出清空搜索的入口。
+保留现有筛选和排序。用 3 条示例数据演示全部、命中 1 条、没有匹配三种情况。</code></pre>
+<h2>补测试，区分大小写与空格</h2>
+<pre><code>只补搜索测试，先不要改实现。测试数据用 Codex CLI、Codex 入门和 AGENTS.md。
+依次检查「codex」「 Codex CLI 」「CodexCLI」，预期命中 2、1、0 条。
+把失败用例的预期值和实际值并排列出来，指出哪条规则被破坏。</code></pre>
+<h2>重构，提取可独立测试的逻辑</h2>
+<pre><code>把搜索词的首尾去空格和转小写提成一个独立函数，保留中间空格。
+不要改变导出接口、原数组或结果顺序。先跑上一组测试，改完再跑一次并比较结果。</code></pre>
+<h2>解释代码，跟踪一次输入</h2>
+<pre><code>只读搜索组件。从输入框输入「 Codex CLI 」开始，沿事件处理、标准化、筛选和渲染的顺序说明数据变化。
+每一步引用实际函数和文件位置。无法确定的情况标明待验证，不要修改文件。</code></pre>
+<p>可以先用<a href="https://aka-vijay.github.io/">搜索框练习</a>观察差异，再把通用规则写进 <a href="agents-md-template.html">AGENTS.md</a>。审查改动时，用<a href="code-review-checklist.html">代码审查清单</a>检查边界情况。</p>
     </article>
-    <aside class="article-aside"><a href="../resources/codex-prompt-templates.md">下载提示词模板 →</a><a href="debug-with-codex.html">下一篇：调试流程 →</a></aside>
+    <aside class="article-aside"><a href="../resources/codex-prompt-templates.md" download>下载提示词模板 →</a><a href="debug-with-codex.html">下一篇：调试流程 →</a></aside>
   </main>
   <footer><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a><p>独立中文教程站</p><div><a href="../privacy.html">隐私政策</a><a href="../about.html">关于本站与广告</a></div><button class="privacy-choices" type="button" hidden>隐私和 Cookie 设置</button>
   </footer>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="导入 UTF-8 字幕或粘贴 SRT，去掉序号与时间轴，导出纯文本。可选保留换行、起始时间和常见样式。">
+  <title>SRT 转 TXT 在线工具，提取字幕文字和时间｜Codex 实战指南</title>
+  <link rel="canonical" href="https://aka-vijay.github.io/codex-cn-guide/tools/srt-to-txt.html">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../placements.css">
+  <script src="../config.js" defer></script>
+  <script src="../ads.js" defer></script>
+  <meta property="og:title" content="SRT 转 TXT 在线工具，提取字幕文字和时间｜Codex 实战指南">
+  <meta property="og:description" content="导入 UTF-8 字幕或粘贴 SRT，去掉序号与时间轴，导出纯文本。可选保留换行、起始时间和常见样式。">
+  <meta property="og:url" content="https://aka-vijay.github.io/codex-cn-guide/tools/srt-to-txt.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="google-adsense-account" content="ca-pub-2228193488482404">
+  <link rel="stylesheet" href="lab.css">
+  <script src="studio-size.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a>
+    <nav class="top-nav" aria-label="主导航">
+      <a href="../index.html#learn">教程</a>
+      <a href="../articles/">文章</a>
+      <a href="../tools/">工具</a>
+      <a href="../resources/templates.html">资源</a>
+    </nav>
+    <a class="header-cta" href="../">返回首页 <span>↗</span></a>
+  </header>
+<nav class="mobile-nav" aria-label="移动导航"><a href="../articles/">教程文章</a><a href="../tools/">免费工具</a><a href="../resources/templates.html">模板资源</a><a href="../about.html">关于</a></nav>
+  <main class="site-page lab">
+    <section class="page-hero"><span class="section-index">SUBTITLES / TEXT</span>
+      <h1>SRT 字幕转 TXT</h1><p>导入 UTF-8 字幕或粘贴 SRT，去掉序号与时间轴，导出纯文本。可选保留换行、起始时间和常见样式。</p>
+    </section>
+    <aside class="ad-placement ad-wide" data-ad-placement="top" aria-label="广告" hidden><span>广告</span></aside>
+    <div class="workspace">
+      <div class="local-label"><span>浏览器本地处理 · 文件不上传</span><a href="./">全部工具 ↗</a></div>
+      <iframe id="studio" title="SRT 字幕转 TXT工作区" src="workbench.html#srt" sandbox="allow-scripts allow-downloads" referrerpolicy="no-referrer"></iframe>
+      <noscript>请在浏览器中启用 JavaScript 后使用工具。</noscript>
+      <h2>使用说明与常见问题</h2>
+      <details><summary>怎样从 SRT 提取纯台词？</summary><p>打开一个 UTF-8 编码的 .srt 文件，工具会自动处理。载入示例时，第一段的两行对白会合在一行，第二段的“23”会保留。只有紧挨时间轴上方的序号会作为编号处理。</p></details>
+<details><summary>剪辑对稿时，如何留下时间？</summary><p>勾选“保留起始时间”，再点“提取文字”。每段开头就会带上时间，方便回到剪辑软件定位。双语字幕可选“保留原换行”。若要保留斜体、粗体等标签，取消去掉样式的选项。</p></details>
+<details><summary>字幕不完整或显示乱码怎么办？</summary><p>检查各段之间是否有空行，时间轴应类似 00:00:01,000 --&gt; 00:00:02,500。原文件若采用其他编码，请在文本编辑器中另存为 UTF-8。文件上限 2 MB，不支持直接从视频中识别人声。</p></details>
+
+      <details><summary>我的文件保存在哪里？</summary><p>输入和结果留在独立的浏览器处理区，清空或刷新后请重新导入。下载的文件由你保管。外层页面可能展示广告，详见<a href="../privacy.html">隐私政策</a>。</p></details>
+      <h2>相关工具与教程</h2><div class="related-links"><a href="json-formatter.html">JSON 格式化与校验 ↗</a><a href="image-compress.html">图片压缩与格式转换 ↗</a><a href="ncm.html">音频格式检测与转换 ↗</a></div>
+    </div>
+  </main>
+  <footer>
+    <a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a>
+    <p>独立中文教程站，不隶属于 OpenAI。</p>
+    <div><a href="../privacy.html">隐私政策</a><a href="https://developers.openai.com/codex/" target="_blank" rel="noopener">官方文档 ↗</a><a href="../about.html">关于本站与广告</a></div>
+  <button class="privacy-choices" type="button" hidden>隐私和 Cookie 设置</button>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="从零写出 SKILL.md，用项目级目录安装本地 Skill，显式调用并核对测试用例。附斜杠菜单找不到技能时的检查步骤。">
+  <title>Codex Skills 安装与使用教程，做一个搜索测试助手｜Codex 实战指南</title>
+  <link rel="canonical" href="https://aka-vijay.github.io/codex-cn-guide/articles/codex-skills.html">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../placements.css">
+  <script src="../config.js" defer></script>
+  <script src="../ads.js" defer></script>
+  <meta property="og:title" content="Codex Skills 安装与使用教程，做一个搜索测试助手｜Codex 实战指南">
+  <meta property="og:description" content="从零写出 SKILL.md，用项目级目录安装本地 Skill，显式调用并核对测试用例。附斜杠菜单找不到技能时的检查步骤。">
+  <meta property="og:url" content="https://aka-vijay.github.io/codex-cn-guide/articles/codex-skills.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="google-adsense-account" content="ca-pub-2228193488482404">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a>
+    <nav class="top-nav" aria-label="主导航">
+      <a href="../index.html#learn">教程</a>
+      <a href="../articles/">文章</a>
+      <a href="../tools/">工具</a>
+      <a href="../resources/templates.html">资源</a>
+    </nav>
+    <a class="header-cta" href="../">返回首页 <span>↗</span></a>
+  </header>
+<nav class="mobile-nav" aria-label="移动导航"><a href="../articles/">教程文章</a><a href="../tools/">免费工具</a><a href="../resources/templates.html">模板资源</a><a href="../about.html">关于</a></nav>
+  <main class="article-layout">
+    <article class="article-main">
+      <span class="section-index">SKILLS / SKILL.MD</span>
+      <h1>Codex Skills 安装与使用教程，做一个搜索测试助手</h1>
+      <p class="lead">如果你每次改完搜索框都得提醒 Codex 检查大小写和空格，可以把这几步写成一个 Skill。本例只输出测试表，整个练习只需要一个 Markdown 文件。</p>
+      <p class="article-meta">Codex 实战指南维护 · <time datetime="2026-12-20">2026 年 12 月 20 日</time> 核对</p>
+      <aside class="ad-placement" data-ad-placement="article" aria-label="广告" hidden><span>广告</span></aside>
+      <nav class="article-toc" aria-label="本文目录"><a href="#place">选择位置</a><a href="#write">复制文件</a><a href="#check">调用和验收</a><a href="#missing">找不到技能</a></nav>
+<h2 id="place">只给这个项目使用</h2>
+<p>打开仓库根目录，依次创建下面的目录和文件。已有同名技能时先查看原文件，避免覆盖。注意 <code>.agents</code> 开头的点，以及文件名中的大写字母。</p>
+<pre><code>.agents/
+  skills/
+    search-test-cases/
+      SKILL.md</code></pre>
+<p>要在同一用户的多个项目使用，可改放到用户主目录下的 <code>.agents/skills/search-test-cases/</code>。练习时只放一处。安装别人提供的技能前，先阅读其中的指令、引用文件和脚本。</p>
+<h2 id="write">把验收标准写进 SKILL.md</h2>
+<pre><code>---
+name: search-test-cases
+description: 为文章标题搜索生成回归测试表，适用于检查大小写与空格处理。
+---
+
+只输出测试表，不改文件，不调用外部服务。
+以用户给出的文章标题为准，按以下规则计算预期结果：
+- 无视英文大小写，只移除查询词两端的空格，保留词间空格。
+- 子串匹配。空查询展示全部文章。
+- 覆盖大小写、两端空格、内部空格、无匹配和空查询。
+每行列出原始查询、预期条数和匹配标题。没有实际运行的用例只写预期。</code></pre>
+<p>头部的 name 和 description 用来标识技能。正文告诉它要交付哪些列、遇到空输入怎么算。日常都要遵守的项目命令可以另放在 <a href="agents-md-template.html">AGENTS.md</a>。</p>
+<h2 id="check">在 Codex CLI 中调用一次</h2>
+<p>在该项目中启动 Codex，输入 <code>/skills</code> 查看可用技能，或输入 <code>$</code> 选择技能，再提交下面的请求。</p>
+<pre><code>$search-test-cases 标题有 Codex CLI、Codex 入门、AGENTS.md。
+请包含「 CODEX 」「Codex CLI」「CodexCLI」和空输入。</code></pre>
+<p>预期命中数是 2、1、0、3。再用<a href="https://aka-vijay.github.io/">搜索框练习</a>里的实际标题试验。若多了或少了结果，先看规则是否把词中空格与首尾空格混为一谈。</p>
+<h2 id="missing">技能列表没有新条目</h2>
+<p>先核对工作目录是否在这个仓库里，再确认没有多套一层解压目录。检查文件是否误存为 SKILL.md.txt，头部两行分隔符是否齐全。保存后仍然看不到就重启 Codex。列表里有技能但没有按预期调用时，先显式选择该技能，对照测试表修改正文。</p>
+      <h2>参考资料</h2><p><a href="https://learn.chatgpt.com/docs/build-skills">OpenAI 技能创建与发现规则</a> · <a href="https://learn.chatgpt.com/docs/codex/cli">OpenAI CLI 安装指南</a></p>
+    </article>
+    <aside class="article-aside" aria-label="继续阅读"><a href="codex-cli-quickstart.html">安装与首次使用 →</a><a href="agents-md-template.html">项目规则与下载 →</a><a href="codex-mcp.html">连接文档 MCP →</a><a href="./">全部教程 →</a></aside>
+  </main>
+  <footer>
+    <a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a>
+    <p>独立中文教程站，不隶属于 OpenAI。</p>
+    <div><a href="../privacy.html">隐私政策</a><a href="https://developers.openai.com/codex/" target="_blank" rel="noopener">官方文档 ↗</a><a href="../about.html">关于本站与广告</a></div>
+  <button class="privacy-choices" type="button" hidden>隐私和 Cookie 设置</button>
+  </footer>
+</body>
+</html>

@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="面向中文开发者的 Codex 实战教程：从安装、提示词、AGENTS.md、调试、安全审查到系统学习路线。">
+  <meta name="description" content="用 Codex 做出第一个网页、修好搜索框并验证结果。提供 Windows、Mac 和 Linux 安装步骤、登录排错、中文 AGENTS.md 与可复制的提示词。">
   <meta name="keywords" content="Codex教程,OpenAI Codex,AI编程,AGENTS.md,Codex CLI">
   <meta name="author" content="Codex 实战指南">
   <meta name="theme-color" content="#07130f">
-  <title>Codex 实战指南｜中文开发者教程</title>
+  <title>Codex 中文教程｜安装、使用技巧与 AI 编程实战</title>
   <link rel="canonical" href="https://aka-vijay.github.io/codex-cn-guide/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,8 +27,8 @@
   <link rel="stylesheet" href="placements.css">
   <script src="config.js" defer></script>
   <script src="ads.js" defer></script>
-  <meta property="og:title" content="Codex 实战指南｜中文开发者教程">
-  <meta property="og:description" content="面向中文开发者的 Codex 实战教程：从安装、提示词、AGENTS.md、调试、安全审查到系统学习路线。">
+  <meta property="og:title" content="Codex 中文教程｜安装、使用技巧与 AI 编程实战">
+  <meta property="og:description" content="用 Codex 做出第一个网页、修好搜索框并验证结果。提供 Windows、Mac 和 Linux 安装步骤、登录排错、中文 AGENTS.md 与可复制的提示词。">
   <meta property="og:url" content="https://aka-vijay.github.io/codex-cn-guide/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
@@ -45,7 +45,7 @@
       <a href="#learn">教程</a>
       <a href="#curriculum">路线</a>
       <a href="articles/">文章</a>
-      <a href="tools/agents-md-generator.html">工具</a>
+      <a href="tools/">工具</a>
       <a href="resources/templates.html">资源</a>
       <a href="#workflow">工作流</a>
       <a href="#prompts">提示词</a>
@@ -53,7 +53,7 @@
     </nav>
     <a class="header-cta" href="#curriculum">学习路线 <span>↗</span></a>
   </header>
-<nav class="mobile-nav" aria-label="移动导航"><a href="articles/">教程文章</a><a href="tools/agents-md-generator.html">免费工具</a><a href="resources/templates.html">模板资源</a><a href="about.html">关于</a></nav>
+<nav class="mobile-nav" aria-label="移动导航"><a href="articles/">教程文章</a><a href="tools/">免费工具</a><a href="resources/templates.html">模板资源</a><a href="about.html">关于</a></nav>
 
   <main id="top">
     <aside class="ad-placement ad-band" data-ad-placement="top" aria-label="广告" hidden><span>广告</span></aside>
@@ -61,15 +61,15 @@
       <div class="hero-grid"></div>
       <div class="hero-copy">
         <div class="eyebrow"><span></span> 中文 Codex 实战教程</div>
-        <h1>把 AI 编程助手<br>变成你的<span>工程队友</span></h1>
-        <p>不只教你“让 Codex 写代码”，更教你如何定义任务、控制风险、验证结果，并建立可复用的 AI 开发工作流。</p>
+        <h1>学会用 Codex<br>从<span>第一个项目</span>开始</h1>
+        <p>从安装和登录开始，做出一个网页，再用四个测试修好搜索框。每一步都有可以直接试的命令和示例。</p>
         <div class="hero-actions">
           <a class="button primary" href="articles/codex-cli-quickstart.html">从安装开始 <span>→</span></a>
           <a class="button ghost" href="#prompts">获取提示词模板</a>
         </div>
         <div class="hero-metrics">
           <div><strong>9</strong><span>核心章节</span></div>
-          <div><strong>3</strong><span>免费资源文件</span></div>
+          <div><strong>4</strong><span>免费资源文件</span></div>
           <div><strong>0¥</strong><span>免费阅读</span></div>
         </div>
       </div>
@@ -119,8 +119,15 @@
         </label>
       </div>
 
+      <nav class="help-links" aria-label="排错与扩展教程">
+        <a class="help-link" href="articles/codex-windows-install.html" data-search="Windows PowerShell npm.ps1 npm.cmd Codex CLI 安装失败 找不到命令 PATH 报错">Windows 安装失败 <span aria-hidden="true">↗</span></a>
+        <a class="help-link" href="articles/codex-login.html" data-search="codex cli 登录没反应 codex cli登录 失败 登录失败 授权 卡住 设备码 浏览器">浏览器登录没反应 <span aria-hidden="true">↗</span></a>
+        <a class="help-link" href="articles/codex-remote-cli.html" data-search="此远程计算机上未安装 codex cli ssh 远程未安装 远程主机 wsl">远程未安装 Codex CLI <span aria-hidden="true">↗</span></a>
+        <a class="help-link" href="articles/codex-skills.html" data-search="技能 skills skill.md 安装 本地">创建和安装 Skills <span aria-hidden="true">↗</span></a>
+        <a class="help-link" href="articles/codex-mcp.html" data-search="mcp 配置 连接失败 服务 超时 文档">配置 MCP 文档服务 <span aria-hidden="true">↗</span></a>
+      </nav>
       <div class="lesson-grid" id="lessonGrid">
-        <article class="lesson featured" id="start" data-search="入门 安装 启动 第一个任务">
+        <article class="lesson featured" id="start" data-search="入门 安装 启动 第一个任务 Windows Mac Linux Codex CLI 登录 PowerShell Codex CLI 安装 如何安装Codex CLI Codex CLI教程 安装Codex CLI Codex CLI登录">
           <div class="lesson-top"><span>01</span><b>入门</b><i>15 MIN</i></div>
           <h3>第一次把任务交给 Codex</h3>
           <p>认识不同使用界面，准备项目，并完成一个有验证结果的真实任务。</p>
@@ -133,7 +140,7 @@
             <li>先让它读取上下文，再明确修改目标</li>
             <li>要求它运行项目已有测试</li>
           </ul>
-          <a href="articles/codex-cli-quickstart.html">阅读安装教程 <span>→</span></a>
+          <a href="articles/codex-cli-quickstart.html">Codex CLI 安装与登录 <span>→</span></a>
         </article>
 
         <article class="lesson" data-search="提示词 prompt 上下文 需求 验收">
@@ -149,7 +156,7 @@
           <h3>用 AGENTS.md 固化规则</h3>
           <p>告诉 Codex 项目结构、编码规范、测试命令和不能触碰的边界。</p>
           <div class="lesson-tags"><span>AGENTS.md</span><span>规范</span></div>
-          <a href="articles/agents-md-template.html">阅读本章 <span>→</span></a>
+          <a href="articles/agents-md-template.html">AGENTS.md 中文模板 <span>→</span></a>
         </article>
 
         <article class="lesson" data-search="审查 安全 diff git 风险 权限">
@@ -157,7 +164,7 @@
           <h3>审查修改与控制风险</h3>
           <p>读懂变更、限制权限、识别危险操作，并保留人工决策点。</p>
           <div class="lesson-tags"><span>安全</span><span>代码审查</span></div>
-          <a href="articles/code-review-checklist.html">阅读本章 <span>→</span></a>
+          <a href="articles/code-review-checklist.html">代码审查清单 <span>→</span></a>
         </article>
 
         <article class="lesson" data-search="调试 bug 根因 测试 修复">
@@ -165,7 +172,7 @@
           <h3>让 Codex 调试复杂问题</h3>
           <p>要求复现、定位、最小修复和回归测试，不接受“看起来能用”。</p>
           <div class="lesson-tags"><span>Debug</span><span>测试</span></div>
-          <a href="articles/debug-with-codex.html">查看工作流 <span>→</span></a>
+          <a href="articles/debug-with-codex.html">调试与回归测试 <span>→</span></a>
         </article>
 
         <article class="lesson" data-search="自动化 技能 skill mcp 工具">
@@ -415,7 +422,7 @@
       </div>
     </section>
 
-    <section class="section related-reading"><span class="section-index">KEEP LEARNING</span><h2>用文章把一个问题学透</h2><p>从安装到第一次任务，再把提示词、规则和审查流程带进自己的项目。</p><div class="related-links"><a href="articles/codex-cli-quickstart.html">CLI 安装与登录</a><a href="articles/prompt-templates.html">任务提示词模板</a><a href="articles/agents-md-template.html">AGENTS.md 项目规则</a><a href="articles/code-review-checklist.html">代码审查清单</a><a href="tools/ncm.html">工具实战 · NCM 格式检测与普通音频转换</a></div></section>
+    <section class="section related-reading"><span class="section-index">KEEP LEARNING</span><h2>用文章把一个问题学透</h2><p>从安装到第一次任务，再把提示词、规则和审查流程带进自己的项目。</p><div class="related-links"><a href="articles/codex-cli-quickstart.html">CLI 安装与登录</a><a href="articles/prompt-templates.html">任务提示词模板</a><a href="articles/agents-md-template.html">AGENTS.md 项目规则</a><a href="articles/code-review-checklist.html">代码审查清单</a><a href="articles/debug-with-codex.html">调试实战</a></div><h3>免费工具</h3><div class="related-links"><a href="tools/json-formatter.html">JSON 校验与格式化</a><a href="tools/srt-to-txt.html">SRT 字幕转文字</a><a href="tools/image-compress.html">图片压缩</a><a href="tools/ncm.html">音频转换</a><a href="tools/">查看全部工具 ↗</a></div></section>
     <section class="final-cta">
       <div><span class="section-index">START BUILDING</span><h2>从一个真实的小任务开始</h2><p>让 Codex 先读项目、明确计划、完成修改并运行验证。</p></div>
       <div class="final-actions">

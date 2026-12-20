@@ -18,8 +18,8 @@
   <meta name="google-adsense-account" content="ca-pub-2228193488482404">
 </head>
 <body>
-  <header class="site-header"><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a><nav class="top-nav"><a href="./">文章</a><a href="../tools/agents-md-generator.html">工具</a><a href="../resources/templates.html">资源</a></nav><a class="header-cta" href="../resources/code-review-checklist.md">下载清单 <span>↗</span></a></header>
-<nav class="mobile-nav" aria-label="移动导航"><a href="../articles/">教程文章</a><a href="../tools/agents-md-generator.html">免费工具</a><a href="../resources/templates.html">模板资源</a><a href="../about.html">关于</a></nav>
+  <header class="site-header"><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a><nav class="top-nav"><a href="./">文章</a><a href="../tools/">工具</a><a href="../resources/templates.html">资源</a></nav><a class="header-cta" href="../resources/code-review-checklist.md">下载清单 <span>↗</span></a></header>
+<nav class="mobile-nav" aria-label="移动导航"><a href="../articles/">教程文章</a><a href="../tools/">免费工具</a><a href="../resources/templates.html">模板资源</a><a href="../about.html">关于</a></nav>
   <main class="article-layout">
     <article class="article-main">
       <span class="section-index">REVIEW</span>
@@ -43,6 +43,10 @@ P2：测试缺失、可维护性风险
         <li>测试是否覆盖了修复或新行为。</li>
         <li>是否包含调试代码、密钥或无关重构。</li>
       </ul>
+<h2>拿一个真实的改动练习</h2>
+<p>打开<a href="https://aka-vijay.github.io/">搜索框练习</a>。如果有人提议删除输入中的所有空白，单搜 <code>Codex</code> 会通过，但输入 <code>Codex CLI</code> 会丢掉词间空格。把具体输入、预期的一条结果和实际结果写在审查意见里，再请作者补一个<a href="debug-with-codex.html">回归测试</a>。</p>
+<h2>在 GitHub 上复查</h2>
+<p>在拉取请求的 Files changed 中定位改动行，再对照 Checks 里实际运行的测试。已在该仓库配置 Codex 代码审查的团队可以参考 <a href="https://learn.chatgpt.com/docs/third-party/github">GitHub 审查指南</a>。在本地工作时，把<a href="prompt-templates.html">审查提示词</a>与准备合并的差异一起交给 Codex 即可。</p>
 <h2>审查后的动作</h2>
       <p>不要把 Codex 的审查结果直接当结论。你要确认它引用的文件位置真实、风险成立、修复建议符合项目设计。</p>
     </article>

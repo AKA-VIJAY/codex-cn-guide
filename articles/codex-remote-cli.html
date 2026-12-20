@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="本机能用 Codex，SSH 远端却提示未安装。用主机名、当前用户和登录 shell 的 PATH 确认远程 CLI 位置，再验证远程项目。">
+  <title>此远程计算机上未安装 Codex CLI，怎么排查？｜Codex 实战指南</title>
+  <link rel="canonical" href="https://aka-vijay.github.io/codex-cn-guide/articles/codex-remote-cli.html">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../placements.css">
+  <script src="../config.js" defer></script>
+  <script src="../ads.js" defer></script>
+  <meta property="og:title" content="此远程计算机上未安装 Codex CLI，怎么排查？｜Codex 实战指南">
+  <meta property="og:description" content="本机能用 Codex，SSH 远端却提示未安装。用主机名、当前用户和登录 shell 的 PATH 确认远程 CLI 位置，再验证远程项目。">
+  <meta property="og:url" content="https://aka-vijay.github.io/codex-cn-guide/articles/codex-remote-cli.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="google-adsense-account" content="ca-pub-2228193488482404">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a>
+    <nav class="top-nav" aria-label="主导航">
+      <a href="../index.html#learn">教程</a>
+      <a href="../articles/">文章</a>
+      <a href="../tools/">工具</a>
+      <a href="../resources/templates.html">资源</a>
+    </nav>
+    <a class="header-cta" href="../">返回首页 <span>↗</span></a>
+  </header>
+<nav class="mobile-nav" aria-label="移动导航"><a href="../articles/">教程文章</a><a href="../tools/">免费工具</a><a href="../resources/templates.html">模板资源</a><a href="../about.html">关于</a></nav>
+  <main class="article-layout">
+    <article class="article-main">
+      <span class="section-index">SSH / REMOTE</span>
+      <h1>此远程计算机上未安装 Codex CLI，怎么排查？</h1>
+      <p class="lead">在电脑上装好 Codex，连接远程项目时仍可能报“此远程计算机上未安装 Codex CLI”。下面以自己的 Linux 开发机为例，先把本机终端和远程终端分清。</p>
+      <p class="article-meta">Codex 实战指南维护 · <time datetime="2026-12-20">2026 年 12 月 20 日</time> 核对</p>
+      <aside class="ad-placement" data-ad-placement="article" aria-label="广告" hidden><span>广告</span></aside>
+      <nav class="article-toc" aria-label="本文目录"><a href="#where">确认主机</a><a href="#install">远程安装</a><a href="#shell">比较路径</a><a href="#done">重新连接</a></nav>
+<h2 id="where">确认你和应用连的是同一台主机</h2>
+<p>假设 SSH 配置里的主机别名是 <code>devbox</code>，请把它换成你在应用中选用的实际别名。在本机终端连接已有的可信开发机。</p>
+<pre><code>ssh devbox</code></pre>
+<p>连接后运行下列命令，依次检查远程主机、账号、命令路径和版本。如果 SSH 本身连不上，先解决主机名、网络或 SSH 身份问题。</p>
+<pre><code>hostname
+whoami
+command -v codex
+codex --version</code></pre>
+<h2 id="install">远端找不到命令时</h2>
+<p>若远端的 <code>command -v codex</code> 没有输出，先确认是否已在该账号下安装。准备用 npm 的话，在远程终端检查 <code>node --version</code> 和 <code>npm --version</code>。两者都能运行且确认没有其他安装时，再执行以下操作。</p>
+<pre><code>npm install -g @openai/codex
+codex --version
+codex login status</code></pre>
+<p>没有 npm 的主机可参考<a href="https://learn.chatgpt.com/docs/codex/cli">官方独立安装器</a>。用应用连接时的同一用户安装和登录。若 CLI 已可用但未登录，按<a href="codex-login.html#device">设备码登录步骤</a>继续。</p>
+<h2 id="shell">手动能用，应用仍报未安装</h2>
+<p>桌面应用通过 SSH 使用远程用户的登录 shell 启动服务。如果你的安装路径只在交互窗口临时生效，就可能出现差异。以下检查适用于远端使用 Bash 或 Zsh 的账号。</p>
+<pre><code>command -v codex
+"$SHELL" -lc 'command -v codex &amp;&amp; codex --version'</code></pre>
+<p>第二行用于初筛。它会继承部分当前环境，即使通过也不能完全复现桌面应用。若只在第一行找到命令，核对版本管理器的初始化和登录时的 PATH。把已确认的可执行文件目录加入该用户对应的登录配置，保留原有路径。重新建立 SSH 连接后再检查一次。</p>
+<h2 id="done">用远程项目验收</h2>
+<p>重新选择连接和远程目录。要求 Codex 只读报告工作目录和一份已知文件的名称，与刚才的 SSH 窗口对照。如果两种检查都能找到 CLI 但仍提示失败，核对连接别名绑定的 User、远端系统和应用提示，记录两个终端的版本输出。不要上传私钥或整个 SSH 配置。</p>
+      <h2>参考资料</h2><p><a href="https://learn.chatgpt.com/docs/remote-connections#connect-to-an-ssh-host">SSH 远程项目说明</a> · <a href="https://learn.chatgpt.com/docs/codex/cli">OpenAI CLI 安装指南</a> · <a href="https://learn.chatgpt.com/docs/auth">登录方式和设备码</a></p>
+    </article>
+    <aside class="article-aside" aria-label="继续阅读"><a href="codex-login.html">登录问题排查 →</a><a href="codex-cli-quickstart.html">安装与首次使用 →</a><a href="codex-mcp.html">连接文档 MCP →</a><a href="./">全部教程 →</a></aside>
+  </main>
+  <footer>
+    <a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a>
+    <p>独立中文教程站，不隶属于 OpenAI。</p>
+    <div><a href="../privacy.html">隐私政策</a><a href="https://developers.openai.com/codex/" target="_blank" rel="noopener">官方文档 ↗</a><a href="../about.html">关于本站与广告</a></div>
+  <button class="privacy-choices" type="button" hidden>隐私和 Cookie 设置</button>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>本地处理区</title>
+  <link rel="stylesheet" href="workbench.css">
+  <script src="workbench.js" defer></script>
+  <script src="studio-size.js" defer></script>
+</head>
+<body>
+<main id="surface">
+  <div class="toolbar">
+    <label class="file">打开文件<input type="file" id="file"></label>
+    <button id="example" type="button">载入示例</button>
+    <button id="clear" type="button">清空</button>
+    <span id="name">也可以将文件拖到这里</span>
+  </div>
+  <div class="pair" id="text-view">
+    <div>
+      <label for="src" id="caption">原文</label>
+      <textarea id="src" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+    </div>
+    <div>
+      <label for="dst">处理结果</label>
+      <textarea id="dst" readonly spellcheck="false" placeholder="处理后的文字会显示在这里"></textarea>
+    </div>
+  </div>
+  <div class="pair" id="image-view" hidden>
+    <figure><figcaption>原图</figcaption><div><img id="before" alt="原图预览" hidden><span id="hint">选择 JPG、PNG 或 WebP</span></div><small id="original"></small></figure>
+    <figure><figcaption>转换结果</figcaption><div><img id="after" alt="处理后的图片预览" hidden><span id="wait">等待处理</span></div><small id="size"></small></figure>
+  </div>
+  <div id="settings">
+    <div id="json" hidden>
+      <label>输出格式<select id="indent"><option value="2">缩进 2 个空格</option><option value="4">缩进 4 个空格</option><option value="0">压缩为一行</option></select></label>
+    </div>
+    <div id="srt" hidden>
+      <label>段落<select id="lines"><option value="cue">每条字幕一行</option><option value="keep">保留原换行</option><option value="paragraph">合并为一段</option></select></label>
+      <label><input type="checkbox" id="strip" checked>去掉常见样式标签</label>
+      <label><input type="checkbox" id="time">保留起始时间</label>
+    </div>
+    <div id="image" hidden>
+      <label>格式<select id="format"><option value="webp">WebP</option><option value="jpeg">JPG · 白底</option><option value="png">PNG</option></select></label>
+      <label>最长边 (px)<input type="number" id="edge" min="1" max="8192" value="1920"></label>
+      <label id="quality-wrap">质量<input id="quality" type="range" min="1" max="100" value="82"><output id="q">82%</output></label>
+    </div>
+  </div>
+  <div class="actions">
+    <button id="run" type="button" class="primary">开始处理</button>
+    <button id="copy" type="button" disabled>复制结果</button>
+    <a id="save" hidden download>下载 WEBP</a>
+  </div>
+  <p id="status" role="status" aria-live="polite"></p>
+  <noscript>需要开启 JavaScript 才能在浏览器本地处理文件。</noscript>
+</main>
+</body>
+</html>

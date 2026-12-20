@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="粘贴 JSON 或选择文件，检查语法、展开缩进或压缩成一行。保留大整数、转义符和键的原有顺序。">
+  <title>JSON 格式化、压缩与在线校验工具｜Codex 实战指南</title>
+  <link rel="canonical" href="https://aka-vijay.github.io/codex-cn-guide/tools/json-formatter.html">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../placements.css">
+  <script src="../config.js" defer></script>
+  <script src="../ads.js" defer></script>
+  <meta property="og:title" content="JSON 格式化、压缩与在线校验工具｜Codex 实战指南">
+  <meta property="og:description" content="粘贴 JSON 或选择文件，检查语法、展开缩进或压缩成一行。保留大整数、转义符和键的原有顺序。">
+  <meta property="og:url" content="https://aka-vijay.github.io/codex-cn-guide/tools/json-formatter.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="google-adsense-account" content="ca-pub-2228193488482404">
+  <link rel="stylesheet" href="lab.css">
+  <script src="studio-size.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a>
+    <nav class="top-nav" aria-label="主导航">
+      <a href="../index.html#learn">教程</a>
+      <a href="../articles/">文章</a>
+      <a href="../tools/">工具</a>
+      <a href="../resources/templates.html">资源</a>
+    </nav>
+    <a class="header-cta" href="../">返回首页 <span>↗</span></a>
+  </header>
+<nav class="mobile-nav" aria-label="移动导航"><a href="../articles/">教程文章</a><a href="../tools/">免费工具</a><a href="../resources/templates.html">模板资源</a><a href="../about.html">关于</a></nav>
+  <main class="site-page lab">
+    <section class="page-hero"><span class="section-index">JSON / FORMAT</span>
+      <h1>JSON 格式化与校验</h1><p>粘贴 JSON 或选择文件，检查语法、展开缩进或压缩成一行。保留大整数、转义符和键的原有顺序。</p>
+    </section>
+    <aside class="ad-placement ad-wide" data-ad-placement="top" aria-label="广告" hidden><span>广告</span></aside>
+    <div class="workspace">
+      <div class="local-label"><span>浏览器本地处理 · 文件不上传</span><a href="./">全部工具 ↗</a></div>
+      <iframe id="studio" title="JSON 格式化与校验工作区" src="workbench.html#json" sandbox="allow-scripts allow-downloads" referrerpolicy="no-referrer"></iframe>
+      <noscript>请在浏览器中启用 JavaScript 后使用工具。</noscript>
+      <h2>使用说明与常见问题</h2>
+      <details><summary>怎样快速找到 JSON 语法错误？</summary><p>载入示例，在最后一个值后面加一个逗号，再点“校验并格式化”。浏览器能提供位置时会标出行列。删除多余逗号或改用双引号，再次校验，通过后即可复制或下载。</p></details>
+<details><summary>订单号特别长，格式化后会变吗？</summary><p>示例中的 9007199254740993 超过了 JavaScript 的安全整数范围。工具先检查语法，再只调整字符串外的空白。原始数字、科学计数法、转义和重复键都会保留。语法通过不代表字段满足接口要求，也不会替你去掉重复键。</p></details>
+<details><summary>如何把多行 JSON 压缩成一行？</summary><p>将输出格式改为“压缩为一行”并重新处理。字符串内部的空格会保留。只接受标准 JSON，不支持注释和逗号结尾的 JSONC。单个 UTF-8 文件不超过 2 MB，输入不超过 200 万字符。</p></details>
+
+      <details><summary>我的文件保存在哪里？</summary><p>输入和结果留在独立的浏览器处理区，清空或刷新后请重新导入。下载的文件由你保管。外层页面可能展示广告，详见<a href="../privacy.html">隐私政策</a>。</p></details>
+      <h2>相关工具与教程</h2><div class="related-links"><a href="srt-to-txt.html">SRT 字幕转 TXT ↗</a><a href="image-compress.html">图片压缩与格式转换 ↗</a><a href="../articles/debug-with-codex.html">调试与回归测试 ↗</a></div>
+    </div>
+  </main>
+  <footer>
+    <a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a>
+    <p>独立中文教程站，不隶属于 OpenAI。</p>
+    <div><a href="../privacy.html">隐私政策</a><a href="https://developers.openai.com/codex/" target="_blank" rel="noopener">官方文档 ↗</a><a href="../about.html">关于本站与广告</a></div>
+  <button class="privacy-choices" type="button" hidden>隐私和 Cookie 设置</button>
+  </footer>
+</body>
+</html>

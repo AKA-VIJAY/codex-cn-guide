@@ -20,14 +20,15 @@ document.querySelectorAll(".copy-btn").forEach((button) => {
 });
 
 const search = document.getElementById("lessonSearch");
-const lessons = [...document.querySelectorAll(".lesson")];
+const lessons = [...document.querySelectorAll(".lesson, .help-link")];
 const emptyState = document.getElementById("emptyState");
 
 search.addEventListener("input", () => {
-  const query = search.value.trim().toLowerCase();
+  const normalize = text => text.trim().toLowerCase().replace(/\s+/g, " ");
+  const query = normalize(search.value);
   let visible = 0;
   lessons.forEach((lesson) => {
-    const matches = lesson.textContent.toLowerCase().includes(query) || lesson.dataset.search.toLowerCase().includes(query);
+    const matches = normalize(lesson.textContent + lesson.dataset.search).includes(query);
     lesson.classList.toggle("hidden", !matches);
     if (matches) visible += 1;
   });

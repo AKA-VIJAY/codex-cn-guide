@@ -319,3 +319,20 @@ footer div { flex-wrap: wrap; line-height: 1.8; }
   .code-window { margin-top: 20px; box-shadow: 8px 8px 0 #c9d0c9; }
   footer { align-items: start; flex-direction: column; }
 }
+
+/* Searchable help shortcuts above the learning path */
+.help-links {display:flex;gap:10px;flex-wrap:wrap;margin:0 0 26px}
+.help-link {background:#e2eae2;color:#145539;padding:12px 16px;font-size:14px;font-weight:600;line-height:1.5;border-radius:4px}
+.help-link span {margin-left:5px}
+.help-link:hover {background:#c5edd8}
+.help-link.hidden,.help-links:not(:has(.help-link:not(.hidden))) {display:none}
+.article-main h1,.article-main h2,.article-main h3,.article-main p,.article-card-grid article {overflow-wrap:anywhere}
+.article-main pre code {white-space:pre-wrap;overflow-wrap:anywhere}
+.article-main li+li {margin-top:8px}
+.article-main h3 {margin-top:28px;line-height:1.5}
+.article-main p code,.article-main li code {font-size:.92em;background:#e8eee8;color:#16422d;padding:.1em .28em}
+.article-main h1 {font-size:clamp(29px,4.2vw,54px);line-height:1.24;letter-spacing:-.045em;text-wrap:balance}
+.article-card-grid a:hover,.resource-grid a:hover,.article-aside a:hover {text-decoration:underline}
+.generator-panel>* {min-width:0}
+.tool-output pre {overflow-wrap:anywhere}
+@media(max-width:540px){.help-links{gap:7px}.help-link{padding:9px 10px;font-size:13px}.help-link span{margin-left:1px}.article-main pre{padding:16px}}

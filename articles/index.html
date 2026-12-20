@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Codex 中文教程文章目录：CLI 入门、AGENTS.md、提示词模板、调试流程和代码审查清单。">
-  <title>Codex 教程文章｜Codex 实战指南</title>
+  <meta name="description" content="从安装、登录与远程连接排错，到使用提示词、AGENTS.md、Skills 和 MCP。每篇都有可执行的例子或检查清单。">
+  <title>Codex 中文教程目录｜CLI 安装排错、Skills、MCP 与实战</title>
   <link rel="canonical" href="https://aka-vijay.github.io/codex-cn-guide/articles/">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../placements.css">
   <script src="../config.js" defer></script>
   <script src="../ads.js" defer></script>
-  <meta property="og:title" content="Codex 教程文章｜Codex 实战指南">
-  <meta property="og:description" content="Codex 中文教程文章目录：CLI 入门、AGENTS.md、提示词模板、调试流程和代码审查清单。">
+  <meta property="og:title" content="Codex 中文教程目录｜CLI 安装排错、Skills、MCP 与实战">
+  <meta property="og:description" content="从安装、登录与远程连接排错，到使用提示词、AGENTS.md、Skills 和 MCP。每篇都有可执行的例子或检查清单。">
   <meta property="og:url" content="https://aka-vijay.github.io/codex-cn-guide/articles/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
@@ -23,17 +23,17 @@
     <nav class="top-nav" aria-label="主导航">
       <a href="../index.html#learn">教程</a>
       <a href="./">文章</a>
-      <a href="../tools/agents-md-generator.html">工具</a>
+      <a href="../tools/">工具</a>
       <a href="../resources/templates.html">资源</a>
     </nav>
     <a class="header-cta" href="../index.html">返回首页 <span>↗</span></a>
   </header>
-<nav class="mobile-nav" aria-label="移动导航"><a href="../articles/">教程文章</a><a href="../tools/agents-md-generator.html">免费工具</a><a href="../resources/templates.html">模板资源</a><a href="../about.html">关于</a></nav>
+<nav class="mobile-nav" aria-label="移动导航"><a href="../articles/">教程文章</a><a href="../tools/">免费工具</a><a href="../resources/templates.html">模板资源</a><a href="../about.html">关于</a></nav>
   <main class="site-page">
     <section class="page-hero">
       <span class="section-index">CODEX ARTICLES</span>
-      <h1>Codex 中文教程文章</h1>
-      <p>每篇文章解决一个具体问题，适合从搜索进入后直接学习和复制模板。</p>
+      <h1>Codex 中文教程</h1>
+      <p>第一次使用从安装开始。遇到报错，按自己的终端和登录方式找对应教程。</p>
     </section>
     <aside class="ad-placement ad-wide" data-ad-placement="top" aria-label="广告" hidden><span>广告</span></aside>
     <section class="field-note">
@@ -42,11 +42,16 @@
       <p>把这次能稳定复现的测试命令记进 AGENTS.md。换一个新会话，让 Codex 只读项目规则并列出验证步骤，就能看出哪些信息还缺失。</p>
     </section>
     <section class="article-card-grid">
-      <article><span>01</span><h2>Codex CLI 入门</h2><p>从安装、启动到完成第一个可验证任务。</p><a href="codex-cli-quickstart.html">阅读文章 <b>→</b></a></article>
-      <article><span>02</span><h2>AGENTS.md 模板</h2><p>把项目规则写成 Codex 每次都能理解的说明。</p><a href="agents-md-template.html">阅读文章 <b>→</b></a></article>
-      <article><span>03</span><h2>提示词模板</h2><p>用目标、范围、约束、验收四段式描述任务。</p><a href="prompt-templates.html">阅读文章 <b>→</b></a></article>
-      <article><span>04</span><h2>调试 Bug 流程</h2><p>让 Codex 先复现、定位根因，再做最小修复。</p><a href="debug-with-codex.html">阅读文章 <b>→</b></a></article>
-      <article><span>05</span><h2>代码审查清单</h2><p>把 Codex 用成安全、严谨的 review 助手。</p><a href="code-review-checklist.html">阅读文章 <b>→</b></a></article>
+      <article><span>01</span><h2>Codex CLI 入门</h2><p>从安装、启动到完成第一个可验证任务。</p><a href="codex-cli-quickstart.html">安装与登录 <b>→</b></a></article>
+      <article><span>02</span><h2>AGENTS.md 模板</h2><p>把项目规则写成 Codex 每次都能理解的说明。</p><a href="agents-md-template.html">查看中英文示例 <b>→</b></a></article>
+      <article><span>03</span><h2>提示词模板</h2><p>用目标、范围、约束、验收四段式描述任务。</p><a href="prompt-templates.html">复制任务模板 <b>→</b></a></article>
+      <article><span>04</span><h2>调试 Bug 流程</h2><p>让 Codex 先复现、定位根因，再做最小修复。</p><a href="debug-with-codex.html">练习调试 <b>→</b></a></article>
+      <article><span>05</span><h2>代码审查清单</h2><p>把 Codex 用成安全、严谨的 review 助手。</p><a href="code-review-checklist.html">核对改动 <b>→</b></a></article>
+      <article><span>06</span><h2>Windows 安装失败</h2><p>npm.ps1 被拦截、codex 找不到，按命令输出定位原因。</p><a href="codex-windows-install.html">Windows 安装排错 <b>→</b></a></article>
+      <article><span>07</span><h2>浏览器登录没反应</h2><p>区分本机回调失败、设备码过期和账号额度问题。</p><a href="codex-login.html">登录问题排查 <b>→</b></a></article>
+      <article><span>08</span><h2>远程未安装 Codex CLI</h2><p>本机能运行，连接 SSH 主机时却提示未安装。</p><a href="codex-remote-cli.html">远程主机找不到 CLI <b>→</b></a></article>
+      <article><span>09</span><h2>创建和安装 Skills</h2><p>写一份 SKILL.md，让 Codex 生成搜索回归测试表。</p><a href="codex-skills.html">编写第一个 Skill <b>→</b></a></article>
+      <article><span>10</span><h2>配置 MCP 文档服务</h2><p>添加只读文档服务，核实工具是否真的完成了检索。</p><a href="codex-mcp.html">连接文档 MCP <b>→</b></a></article>
       <article><span>TOOL</span><h2>AGENTS.md 生成器</h2><p>填写项目命令和规则，生成一份可复制的 AGENTS.md。</p><a href="../tools/agents-md-generator.html">打开工具 <b>→</b></a></article>
     </section>
   </main>
