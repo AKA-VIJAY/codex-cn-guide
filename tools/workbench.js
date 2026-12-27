@@ -4,7 +4,6 @@
   const type = location.hash.slice(1);
   const modes = {
     json: ["JSON 原文", ".json,.txt", "校验并格式化", '{"订单号":9007199254740993,"标签":["A B","中文"],"已确认":true}'],
-    srt: ["SRT 字幕", ".srt,.txt", "提取文字", "1\n00:00:01,000 --> 00:00:02,500\n<i>今天的温度</i>\n是几度？\n\n2\n00:00:03,000 --> 00:00:04,500\n23"],
     image: ["图片", "image/jpeg,image/png,image/webp", "生成图片"]
   };
   if (!Object.hasOwn(modes,type)) return;
@@ -89,29 +88,6 @@
     return out;
   }
 
-  function subtitles(raw) {
-    const stamp = /^(\d{1,}:[0-5]\d:[0-5]\d[,.]\d{3})\s*-->\s*\d+:[0-5]\d:[0-5]\d[,.]\d{3}(?:\s+.*)?$/;
-    const lines = $("lines").value;
-    const cues = [];
-    const blocks = raw.trim().split(/\n[ \t]*\n+/);
-    let skipped = 0;
-    for (const block of blocks) {
-      const rows = block.trim().split("\n");
-      const i = /^\d+$/.test(rows[0].trim()) ? 1 : 0;
-      const m = stamp.exec((rows[i] || "").trim());
-      if (!m) { skipped++; continue; }
-      if (rows.slice(i + 1).some(s => stamp.test(s.trim()))) {
-        throw new Error("两条字幕之间缺少空行，请补上分隔再试。");
-      }
-      let body = rows.slice(i + 1).map(s => s.trim()).join(lines === "keep" ? "\n" : " ");
-      if ($("strip").checked) body = body.replace(/<\/?(?:i|b|u|s|font)(?:\s[^>]*)?>/gi,"").trim();
-      if (!body) { skipped++; continue; }
-      cues.push(($("time").checked ? "[" + m[1] + "] " : "") + body);
-    }
-    if (!cues.length) throw new Error("没有找到可读的 SRT 字幕。请检查时间轴和字幕间的空行，或载入示例对照。");
-    dst.value = cues.join(lines === "keep" ? "\n\n" : lines === "cue" ? "\n" : " ");
-    status("已提取 " + cues.length + " 条字幕。" + (skipped ? "有 " + skipped + " 个空白或格式异常的段落未导出，请对照原文。" : ""), skipped>0);
-  }
   const bytes = n => n < 1024 ? n + " B" : n < 1048576 ? (n/1024).toFixed(1)+" KB" : (n/1048576).toFixed(2)+" MB";
   const describe = (w,h,b) => w + " × " + h + " px · " + bytes(b.size);
   function encode(canvas, mime, quality) {
@@ -164,8 +140,8 @@
       if (type === "json") {
         dst.value = formatJSON(raw);
         status("JSON 语法有效，保留原始数字与键名。输出 " + dst.value.length + " 个字符。");
-      } else subtitles(raw);
-      ready(new Blob([dst.value], {type:type === "json" ? "application/json" : "text/plain;charset=utf-8"}), type === "json" ? "json" : "txt");
+      }
+      ready(new Blob([dst.value], {type:"application/json"}), "json");
       $("copy").disabled = false;
     } catch (err) {
       if (ticket === revision) status(err.message,true);
