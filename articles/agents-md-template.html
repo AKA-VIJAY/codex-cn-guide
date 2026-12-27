@@ -16,15 +16,16 @@
   <meta property="og:type" content="article">
   <meta property="og:locale" content="zh_CN">
   <meta name="google-adsense-account" content="ca-pub-2228193488482404">
+<link rel="stylesheet" href="https://aka-vijay.github.io/site-unified.css">
 </head>
-<body>
-  <header class="site-header"><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a><nav class="top-nav"><a href="./">文章</a><a href="https://aka-vijay.github.io/tools/">工具</a><a href="../resources/templates.html">资源</a></nav><a class="header-cta" href="../tools/agents-md-generator.html">生成模板 <span>↗</span></a></header>
-<nav class="mobile-nav" aria-label="移动导航"><a href="../articles/">教程文章</a><a href="https://aka-vijay.github.io/tools/">免费工具</a><a href="../resources/templates.html">模板资源</a><a href="https://aka-vijay.github.io/about/">关于</a></nav>
+<body class="unified-site">
+  <header class="u-header"><div class="u-head-row"><a class="u-brand" href="https://aka-vijay.github.io/" aria-label="AKA-VIJAY"><span aria-hidden="true" class="u-symbol">&gt;_</span>AKA-VIJAY</a><nav class="u-nav" aria-label="主导航"><a href="https://aka-vijay.github.io/codex-cn-guide/" aria-current="page">教程</a><a href="https://aka-vijay.github.io/tools/">工具</a><a href="https://aka-vijay.github.io/about/">关于</a></nav></div></header>
+
   <main class="article-layout">
     <article class="article-main">
       <span class="section-index">AGENTS.MD</span>
       <h1>Codex AGENTS.md 中文模板与配置教程</h1>
-      <p class="article-meta">作者：AKA-VIJAY · 更新于 <time datetime="2026-12-27">2026 年 12 月 27 日</time>（署名与导航）</p>
+      <p class="article-meta">作者：AKA-VIJAY · 更新于 <time datetime="2026-12-27">2026 年 12 月 27 日</time> · 进阶 · 预计阅读 15 分钟</p>
       <p class="lead">AGENTS.md 适合存放长期有效的仓库规则，例如项目命令、目录说明、测试要求和禁止事项。它能减少你每次重复交代上下文的成本。</p>
       <aside class="ad-placement" data-ad-placement="article" aria-label="广告" hidden><span>广告</span></aside>
       <nav class="article-toc" aria-label="模板下载"><a download="AGENTS.md" href="../resources/agents-md-template-zh.md">下载中文 AGENTS.md ↓</a><a download="AGENTS.md" href="../resources/agents-md-template.md">下载英文通用版 ↓</a></nav>
@@ -53,10 +54,23 @@
       <h2>没有读到规则时</h2>
       <ol><li>确认文件名是 <code>AGENTS.md</code>，没有隐藏的 .txt 后缀。保存后重新开启会话。</li><li>检查工作目录。Codex 从项目根目录沿路径读取到当前工作目录，兄弟目录里的说明不会自动覆盖本目录。</li><li>同一目录若有非空 <code>AGENTS.override.md</code> 会优先使用它。还要检查更靠近工作目录的具体规则。</li></ol>
       <p>详见 <a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">OpenAI 项目指令说明</a>。按项目填写可用<a href="../tools/agents-md-generator.html">规则生成器</a>，单次任务可以配合<a href="prompt-templates.html">提示词示例</a>。</p>
+
+<h2>从空白文件到可执行的仓库约定</h2>
+<p>不要一上来就复制一份很长的通用模板。首先让 Codex 只读项目根目录与现有说明文档，要求它找出真实存在的测试框架、入口文件、构建命令和生成目录。若项目是 Python 而非 Node.js，就不应保留 npm 命令。若代码库还没有测试，不要假设安装一个框架就能解决所有问题，先记录现状和可用的手工检查。规则文件负责说明长期有效的事实，不是替每个需求决定实现方式。</p>
+<ol><li>先看 README、依赖配置和版本控制忽略文件，确认运行环境与命令。</li><li>按项目实际结构列出可以修改的源代码目录、测试目录以及不能直接编辑的构建产物。</li><li>列明需要人工确认的行为，例如删除用户数据、改变外部接口、引入第三方依赖或执行发布命令。</li><li>写清验收要求，包括运行哪项回归测试；如命令缺失或结果不明确，应如实说明。</li><li>在新会话中请求只读解释，再通过一个很小的任务核对规则是否真的被遵循。</li></ol>
+<h2>有多个目录时，如何避免规则冲突</h2>
+<p>例如一个通用项目包含 frontend/ 和 backend/，两边使用不同的测试命令。仓库根目录放共同约束：保护现有接口、遵循版本管理流程、在提交前说明验证结果。frontend/ 里只写页面构建与浏览器验证，backend/ 里只写 API 与服务测试规则。让 Codex 从后端目录工作时检查适用规则，不要直接拿前端的命令要求后端通过。确认适用范围，比重复抄写同一大段安全规则更有效。</p>
+<p>如果新旧说明存在矛盾，先列出来再统一：比如一个文件要求只改 src/，另一个文件却要求生成代码写回 dist/。真正的需求可能只是构建产物由构建命令生成而非手工修改。不要为了消除矛盾让 Codex 擅自删掉已有文件。请它说明两条来源和正确的执行方式，再由维护者确认。</p>
+<h2>一份可直接照着验收的检查清单</h2>
+<ul><li>检查项目说明中的命令是否实际存在、执行目录是否清楚；不能用一份过时的模板替代项目的具体配置。</li><li>用只读请求让 Codex 复述允许修改的范围，并要求给出说明文件路径；这一步应该没有文件变动。</li><li>执行小型开发任务前，记录当前文件状态；修改后查看差异，确认没有把与任务无关的文件写入仓库。</li><li>验收时让 Codex 分开报告实际执行的命令、退出状态、失败原因、预期但未执行的检查。命令不存在不算测试通过。</li><li>之后遇到同一种错误，判断规则是否缺失或过于含糊，更新对应一条约定而不是无限制地追加细节。</li></ul>
+<p>验证截图时建议同时保留项目目录、规则路径和只读请求的文字输出；不要展示真实访问令牌、机器用户名或无关私人文件。这些是读者可以核实的检查步骤，本文没有声称在你的仓库里运行过它们。</p>
+<h2>什么不该写进规则文件？</h2>
+<p>密钥、密码、私有服务的完整连接凭据与真实个人数据都不应放入持久化规则。普通开发机和远端主机的路径可能不同，优先用项目相对路径说明。也不要通过 AGENTS.md 要求跳过所有权限确认，规则不是提升权限的开关。需要一次性的背景说明放在当前提示词；需要反复使用的完整流程，可以另外考虑 <a href="codex-skills.html">Skills</a>。两者应各有明确边界，不必为了使用新功能而增加额外配置。</p>
+<p>规则文件内容与加载顺序请以 <a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">官方 AGENTS.md 文档</a>为准，通用的配置方式和选择依据见 <a href="https://learn.chatgpt.com/docs/customization/overview">官方自定义能力概览</a>。</p>
+
     </article>
     <aside class="article-aside"><a href="../tools/agents-md-generator.html">打开生成器 →</a><a href="../resources/agents-md-template-zh.md" download="AGENTS.md">下载中文模板 ↓</a><a href="https://developers.openai.com/codex/guides/agents-md" target="_blank" rel="noopener">官方 AGENTS.md 指南 ↗</a></aside>
   </main>
-  <footer><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a><p>独立中文教程站</p><div><a href="https://aka-vijay.github.io/privacy/">隐私政策</a><a href="https://aka-vijay.github.io/about/">关于本站与广告</a></div><button class="privacy-choices" type="button" hidden>隐私和 Cookie 设置</button>
-  <div aria-label="全站信息"><a href="https://aka-vijay.github.io/">网站首页</a><a href="https://aka-vijay.github.io/tools/">实用工具</a><a href="https://aka-vijay.github.io/about/">关于本站</a><a href="https://aka-vijay.github.io/contact/">联系与纠错</a><a href="https://aka-vijay.github.io/privacy/">隐私政策</a><a href="https://aka-vijay.github.io/terms/">内容标准</a></div></footer>
+  <footer class="u-footer"><div class="u-foot-row"><span>AKA-VIJAY · 独立技术教程与工具站</span><div class="u-foot-links"><a href="https://aka-vijay.github.io/about/">关于</a><a href="https://aka-vijay.github.io/contact/">联系与纠错</a><a href="https://aka-vijay.github.io/privacy/">隐私政策</a><a href="https://aka-vijay.github.io/terms/">内容标准</a></div><button class="privacy-choices" type="button" hidden>隐私和 Cookie 设置</button></div></footer>
 </body>
 </html>

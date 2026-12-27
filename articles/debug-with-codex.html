@@ -16,15 +16,16 @@
   <meta property="og:type" content="article">
   <meta property="og:locale" content="zh_CN">
   <meta name="google-adsense-account" content="ca-pub-2228193488482404">
+<link rel="stylesheet" href="https://aka-vijay.github.io/site-unified.css">
 </head>
-<body>
-  <header class="site-header"><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a><nav class="top-nav"><a href="./">文章</a><a href="https://aka-vijay.github.io/tools/">工具</a><a href="../resources/templates.html">资源</a></nav><a class="header-cta" href="./">文章目录 <span>↗</span></a></header>
-<nav class="mobile-nav" aria-label="移动导航"><a href="../articles/">教程文章</a><a href="https://aka-vijay.github.io/tools/">免费工具</a><a href="../resources/templates.html">模板资源</a><a href="https://aka-vijay.github.io/about/">关于</a></nav>
+<body class="unified-site">
+  <header class="u-header"><div class="u-head-row"><a class="u-brand" href="https://aka-vijay.github.io/" aria-label="AKA-VIJAY"><span aria-hidden="true" class="u-symbol">&gt;_</span>AKA-VIJAY</a><nav class="u-nav" aria-label="主导航"><a href="https://aka-vijay.github.io/codex-cn-guide/" aria-current="page">教程</a><a href="https://aka-vijay.github.io/tools/">工具</a><a href="https://aka-vijay.github.io/about/">关于</a></nav></div></header>
+
   <main class="article-layout">
     <article class="article-main">
       <span class="section-index">DEBUG</span>
       <h1>用 Codex 调试 Bug：从复现到回归测试</h1>
-      <p class="article-meta">作者：AKA-VIJAY · 更新于 <time datetime="2026-12-27">2026 年 12 月 27 日</time>（署名与导航）</p>
+      <p class="article-meta">作者：AKA-VIJAY · 更新于 <time datetime="2026-12-27">2026 年 12 月 27 日</time> · 进阶 · 预计阅读 20 分钟</p>
       <p class="lead">调试任务最忌讳让 Codex 直接“猜一个修复”。正确流程是先复现，再定位根因，最后最小修改。</p>
       <aside class="ad-placement" data-ad-placement="article" aria-label="广告" hidden><span>广告</span></aside>
       <h2>五步流程</h2>
@@ -45,15 +46,32 @@
 
 修改后请添加回归测试，并输出验证命令结果。</code></pre>
       <h2>练习一次搜索故障</h2>
-      <p>在<a href="https://aka-vijay.github.io/">搜索框练习</a>里，先搜 <code>Codex</code>，再单独改变大小写，最后只在开头多输入一个空格。把每一次的实际结果记下来。这样能区分大小写和空格分别造成的影响。</p>
+      <p>在<a href="https://aka-vijay.github.io/practice/search/">搜索框练习</a>里，先搜 <code>Codex</code>，再单独改变大小写，最后只在开头多输入一个空格。把每一次的实际结果记下来。这样能区分大小写和空格分别造成的影响。</p>
       <p>切到“修复后”，再搜 <code>Codex CLI</code>。只去掉首尾空格应当匹配一条，误删关键词中间的空格却会漏掉这条。将它加入回归测试，就能发现一个看似简单的修复有没有改坏原功能。</p>
       <h2>验收标准</h2>
       <p>修复完成不等于任务完成。你应该看到：根因说明、代码差异、测试结果、未覆盖风险。</p>
       <div class="article-callout">如果 Codex 不能复现问题，让它先写一个失败测试。失败测试比猜测更可靠。</div>
+
+<h2>如何写一份模型能理解的错误报告</h2>
+<p>先描述你已经观察到的事实，不要在问题里提前指定不确定的原因。如果只说「缓存坏了」，模型可能将精力集中在缓存而错过输入转换的问题。更好的写法是记录发生环境、最短复现步骤、输入值、实际输出、预期输出和是否每次都能复现；必要时说明第一次出现的大致版本。若不能确定原因，直接写「原因未知」。这也方便人工在另一个环境重复验证。</p>
+<p>例如一个通用项目的计数功能收到三个对象，其中一个状态是空值，界面显示四条。首先用三条人工构造的数据复现，而不是一开始删除缓存或更换组件。核对列表渲染、统计函数以及数据变换是否一致。将真实结果和预期写进测试，确保后续任何修改都有明确判断标准。这里的场景仅作方法示意，没有引用任何真实业务数据。</p>
+<h2>先确认测试失败，再修改代码</h2>
+<p>有现成的测试框架时，优先添加能够单独复现的回归测试。在改实现之前运行该测试：失败应与目标问题有关。如果测试抛出的是依赖未安装、路径错误或配置缺失，并不证明目标故障已经复现。若没有现成框架，也可以用最小脚本、固定输入或手工操作记录，先观察实际输出。不要为了追求通过而删除断言或跳过测试。</p>
+<ol><li>清楚列出受影响的功能和正常行为，并要求保留不相关功能。</li><li>让 Codex 指出涉及的具体文件或函数，说明错误如何从输入传播到输出。</li><li>在隔离示例中确立一个失败条件，运行测试并保存可读的错误信息。</li><li>选择最小的修复，核对修改文件与原计划相符，再次运行同一条测试。</li><li>补充相邻边界和既有测试，确认原有行为没有被破坏。记录没跑过的环境或场景。</li></ol>
+<h2>一个可直接动手的最小实验</h2>
+<p>打开 <a href="https://aka-vijay.github.io/practice/search/">本站搜索框练习</a>，或下载 <a href="https://aka-vijay.github.io/downloads/codex-search-starter.zip">练习项目</a>。在新的练习目录中解压，不要覆盖正式项目。用项目提供的 npm test 先看失败信息，再让 Codex 只改造成问题的搜索逻辑，保留原有排序与结果集合。检查大小写、首尾空格、词间空格和空输入，比较修改前后的结果。该练习不同于私人项目，所有示例均可公开使用。</p>
+<p>和模型一起工作时，可以用下面几条只读 Git 命令判断修改范围（仅限已有 Git 仓库）。如练习目录还未初始化 Git，可以直接比对原文件副本与修改后文件。注意 Git 差异中不会显示未跟踪文件，因此先看 status。</p>
+<pre><code>git status --short
+git diff --stat
+git diff</code></pre>
+<p>验证截图应包含失败测试的名称和可公开的期望值、实际值，修复后再截图记录同一测试通过。若无法在当前系统运行测试，截图应改为错误输出，标清未验证，而不是制造「全通过」截图。</p>
+<h2>测试通过后仍然需要做什么</h2><p>如果某次问题只在特定环境出现，记录具体条件，例如浏览器类型、操作系统或依赖版本。不能只因为自己电脑上无法复现就认为反馈有误；也不应在不了解环境差异时扩大修改范围。</p>
+<p>检查改动是否悄悄放宽了验证、把错误吞掉或更换了匹配规则。回归测试只有在断言反映原有要求且确实运行时才有意义。对于用户界面，除了函数级测试，还可实际打开页面验证键盘操作、空结果和窗口宽度；终端测试并不一定覆盖所有界面行为。</p>
+<p>若测试未能重现错误或修复范围越来越大，先暂停修改并缩小调查问题，要求模型回到可观察的事实。用 <a href="code-review-checklist.html">审查清单</a>复核最终改动，然后才决定是否合并。更多 CLI 运行和权限说明见 <a href="https://learn.chatgpt.com/docs/codex/cli">官方 Codex CLI 文档</a>，差异查看方式见 <a href="https://git-scm.com/docs/git-diff">Git 官方文档</a>。实际操作必须以自己项目的测试和验证结果为准。</p>
+
     </article>
     <aside class="article-aside"><a href="code-review-checklist.html">下一篇：代码审查清单 →</a><a href="../resources/code-review-checklist.md">下载审查清单 →</a></aside>
   </main>
-  <footer><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a><p>独立中文教程站</p><div><a href="https://aka-vijay.github.io/privacy/">隐私政策</a><a href="https://aka-vijay.github.io/about/">关于本站与广告</a></div><button class="privacy-choices" type="button" hidden>隐私和 Cookie 设置</button>
-  <div aria-label="全站信息"><a href="https://aka-vijay.github.io/">网站首页</a><a href="https://aka-vijay.github.io/tools/">实用工具</a><a href="https://aka-vijay.github.io/about/">关于本站</a><a href="https://aka-vijay.github.io/contact/">联系与纠错</a><a href="https://aka-vijay.github.io/privacy/">隐私政策</a><a href="https://aka-vijay.github.io/terms/">内容标准</a></div></footer>
+  <footer class="u-footer"><div class="u-foot-row"><span>AKA-VIJAY · 独立技术教程与工具站</span><div class="u-foot-links"><a href="https://aka-vijay.github.io/about/">关于</a><a href="https://aka-vijay.github.io/contact/">联系与纠错</a><a href="https://aka-vijay.github.io/privacy/">隐私政策</a><a href="https://aka-vijay.github.io/terms/">内容标准</a></div><button class="privacy-choices" type="button" hidden>隐私和 Cookie 设置</button></div></footer>
 </body>
 </html>

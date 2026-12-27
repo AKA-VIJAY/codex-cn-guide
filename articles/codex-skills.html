@@ -16,25 +16,17 @@
   <meta property="og:type" content="article">
   <meta property="og:locale" content="zh_CN">
   <meta name="google-adsense-account" content="ca-pub-2228193488482404">
+<link rel="stylesheet" href="https://aka-vijay.github.io/site-unified.css">
 </head>
-<body>
-  <header class="site-header">
-    <a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a>
-    <nav class="top-nav" aria-label="主导航">
-      <a href="../index.html#learn">教程</a>
-      <a href="../articles/">文章</a>
-      <a href="https://aka-vijay.github.io/tools/">工具</a>
-      <a href="../resources/templates.html">资源</a>
-    </nav>
-    <a class="header-cta" href="../">返回首页 <span>↗</span></a>
-  </header>
-<nav class="mobile-nav" aria-label="移动导航"><a href="../articles/">教程文章</a><a href="https://aka-vijay.github.io/tools/">免费工具</a><a href="../resources/templates.html">模板资源</a><a href="https://aka-vijay.github.io/about/">关于</a></nav>
+<body class="unified-site">
+  <header class="u-header"><div class="u-head-row"><a class="u-brand" href="https://aka-vijay.github.io/" aria-label="AKA-VIJAY"><span aria-hidden="true" class="u-symbol">&gt;_</span>AKA-VIJAY</a><nav class="u-nav" aria-label="主导航"><a href="https://aka-vijay.github.io/codex-cn-guide/" aria-current="page">教程</a><a href="https://aka-vijay.github.io/tools/">工具</a><a href="https://aka-vijay.github.io/about/">关于</a></nav></div></header>
+
   <main class="article-layout">
     <article class="article-main">
       <span class="section-index">SKILLS / SKILL.MD</span>
       <h1>Codex Skills 安装与使用教程，做一个搜索测试助手</h1>
       <p class="lead">如果你每次改完搜索框都得提醒 Codex 检查大小写和空格，可以把这几步写成一个 Skill。本例只输出测试表，整个练习只需要一个 Markdown 文件。</p>
-      <p class="article-meta">作者：AKA-VIJAY · Codex 实战指南 · <time datetime="2026-12-20">2026 年 12 月 20 日</time> 核对</p>
+      <p class="article-meta">作者：AKA-VIJAY · Codex 实战指南 · <time datetime="2026-12-27">2026 年 12 月 27 日</time> 更新 · 进阶 · 预计阅读 15 分钟</p>
       <aside class="ad-placement" data-ad-placement="article" aria-label="广告" hidden><span>广告</span></aside>
       <nav class="article-toc" aria-label="本文目录"><a href="#place">选择位置</a><a href="#write">复制文件</a><a href="#check">调用和验收</a><a href="#missing">找不到技能</a></nav>
 <h2 id="place">只给这个项目使用</h2>
@@ -65,14 +57,23 @@ description: 为文章标题搜索生成回归测试表，适用于检查大小�
 <h2 id="missing">技能列表没有新条目</h2>
 <p>先核对工作目录是否在这个仓库里，再确认没有多套一层解压目录。检查文件是否误存为 SKILL.md.txt，头部两行分隔符是否齐全。保存后仍然看不到就重启 Codex。列表里有技能但没有按预期调用时，先显式选择该技能，对照测试表修改正文。</p>
       <h2>参考资料</h2><p><a href="https://learn.chatgpt.com/docs/build-skills">OpenAI 技能创建与发现规则</a> · <a href="https://learn.chatgpt.com/docs/codex/cli">OpenAI CLI 安装指南</a></p>
+
+<h2>先决定要不要把任务写成 Skill</h2>
+<p>只用一次的简单问题通常直接写在提示词里更方便。需要多次执行同一套步骤、使用一致的输入输出格式或引用额外说明时，Skill 才能发挥价值。仓库固定的文件范围、测试命令和安全边界更适合项目规则；需要连接外部服务时再评估 MCP。不要把三种功能混为一谈，也不要为了增加自动化而为每个小动作创建技能。</p>
+<p>在创建技能前，先把流程手工做一次，列出输入、执行顺序、交付物与异常情况。以上面的搜索测试表为例，Skill 的目标是计算并输出测试数据，它不负责修改搜索代码，也不应执行发布。这样的职责边界让你可以检查技能是否完成任务，而无需依赖它关于「完成」的自我评价。</p>
+<h2>怎样改进 name 和 description</h2>
+<p>名称应简短、能与其他技能区分；描述要说清适合处理什么任务、预计输入是什么。若只写「通用助手」「处理数据」，模型难以判断使用时机。一个清晰的描述可以为「依据一组示例标题生成查询测试表，适用于测试匹配与空格处理」。这不是要求每次都自动调用，关键流程可明确选择技能，减少错误匹配。</p>
+<p>正文应按实际流程组织：收到输入后核对数量与格式；按给定规则计算期望结果；输出固定字段；不明确时提出问题；没有执行测试就写预期而非通过。可为重复任务提供两三个合成示例，帮助不同用户理解边界。不要把账号凭据、个人资料或内部客户数据放在技能说明中，也不建议把过多任务全部塞进一个技能。</p>
+<h2>验证技能时检查正常与异常输入</h2>
+<ul><li>正常例子：三条普通标题与明确查询内容，确认得到正确的预期命中条数和标题。</li><li>空列表：请求中没有标题时，应返回可解释的空结果或要求补充，而不是自行捏造条目。</li><li>重复项：提前明确重复标题是否分别计数；规则未规定时，应说明假设，不能悄悄改变业务行为。</li><li>异常查询：遇到超出描述范围的匹配模式，例如要求正则表达式，但技能只定义普通子串，应先澄清，不要按完全不同的规则给出结果。</li></ul>
+<p>截图时只需要看到技能名称、人工合成的输入、输出测试表与运行状态。上面的例子提供了预期结果，读者仍需自行执行技能；本文不声称测试了你的账户、具体版本或项目。若要证明真实程序通过测试，应执行独立的测试命令，把结果与技能产生的期望数据逐项核对。</p>
+<h2>引入别人提供的技能前做一次审查</h2>
+<p>技能可能包含脚本、参考文件或额外工具。先阅读主说明，查看它引用了哪些路径和工具，是否包含下载依赖、执行命令、上传文件等行为，并确认实际需要的权限。适合初学者的技能完全可以只由文字组成，不依赖脚本或外部服务。没有必要为一个简单测试表授权访问其他目录、终端历史或账户信息。</p>
+<p>当需要改进已经使用的技能，先保存原始版本或记录差异，在示例输入上比较新旧结果。更新对业务行为的要求时尤其要核对默认值与边界。当前的搜索例子可与 <a href="debug-with-codex.html">调试教程</a>一起使用：Skill 负责输出检查表，调试流程负责复现与修复；不要把尚未运行的检查表当作运行记录。功能与位置要求可见 <a href="https://learn.chatgpt.com/docs/build-skills">官方技能创建指南</a>及 <a href="https://learn.chatgpt.com/docs/customization/overview">配置扩展概览</a>。</p>
+
     </article>
     <aside class="article-aside" aria-label="继续阅读"><a href="codex-cli-quickstart.html">安装与首次使用 →</a><a href="agents-md-template.html">项目规则与下载 →</a><a href="codex-mcp.html">连接文档 MCP →</a><a href="./">全部教程 →</a></aside>
   </main>
-  <footer>
-    <a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a>
-    <p>独立中文教程站，不隶属于 OpenAI。</p>
-    <div><a href="https://aka-vijay.github.io/privacy/">隐私政策</a><a href="https://developers.openai.com/codex/" target="_blank" rel="noopener">官方文档 ↗</a><a href="https://aka-vijay.github.io/about/">关于本站与广告</a></div>
-  <button class="privacy-choices" type="button" hidden>隐私和 Cookie 设置</button>
-  <div aria-label="全站信息"><a href="https://aka-vijay.github.io/">网站首页</a><a href="https://aka-vijay.github.io/tools/">实用工具</a><a href="https://aka-vijay.github.io/about/">关于本站</a><a href="https://aka-vijay.github.io/contact/">联系与纠错</a><a href="https://aka-vijay.github.io/privacy/">隐私政策</a><a href="https://aka-vijay.github.io/terms/">内容标准</a></div></footer>
+  <footer class="u-footer"><div class="u-foot-row"><span>AKA-VIJAY · 独立技术教程与工具站</span><div class="u-foot-links"><a href="https://aka-vijay.github.io/about/">关于</a><a href="https://aka-vijay.github.io/contact/">联系与纠错</a><a href="https://aka-vijay.github.io/privacy/">隐私政策</a><a href="https://aka-vijay.github.io/terms/">内容标准</a></div><button class="privacy-choices" type="button" hidden>隐私和 Cookie 设置</button></div></footer>
 </body>
 </html>

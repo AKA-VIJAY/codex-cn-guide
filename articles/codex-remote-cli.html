@@ -16,25 +16,17 @@
   <meta property="og:type" content="article">
   <meta property="og:locale" content="zh_CN">
   <meta name="google-adsense-account" content="ca-pub-2228193488482404">
+<link rel="stylesheet" href="https://aka-vijay.github.io/site-unified.css">
 </head>
-<body>
-  <header class="site-header">
-    <a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a>
-    <nav class="top-nav" aria-label="主导航">
-      <a href="../index.html#learn">教程</a>
-      <a href="../articles/">文章</a>
-      <a href="https://aka-vijay.github.io/tools/">工具</a>
-      <a href="../resources/templates.html">资源</a>
-    </nav>
-    <a class="header-cta" href="../">返回首页 <span>↗</span></a>
-  </header>
-<nav class="mobile-nav" aria-label="移动导航"><a href="../articles/">教程文章</a><a href="https://aka-vijay.github.io/tools/">免费工具</a><a href="../resources/templates.html">模板资源</a><a href="https://aka-vijay.github.io/about/">关于</a></nav>
+<body class="unified-site">
+  <header class="u-header"><div class="u-head-row"><a class="u-brand" href="https://aka-vijay.github.io/" aria-label="AKA-VIJAY"><span aria-hidden="true" class="u-symbol">&gt;_</span>AKA-VIJAY</a><nav class="u-nav" aria-label="主导航"><a href="https://aka-vijay.github.io/codex-cn-guide/" aria-current="page">教程</a><a href="https://aka-vijay.github.io/tools/">工具</a><a href="https://aka-vijay.github.io/about/">关于</a></nav></div></header>
+
   <main class="article-layout">
     <article class="article-main">
       <span class="section-index">SSH / REMOTE</span>
       <h1>此远程计算机上未安装 Codex CLI，怎么排查？</h1>
-      <p class="lead">在电脑上装好 Codex，连接远程项目时仍可能报“此远程计算机上未安装 Codex CLI”。下面以自己的 Linux 开发机为例，先把本机终端和远程终端分清。</p>
-      <p class="article-meta">作者：AKA-VIJAY · Codex 实战指南 · <time datetime="2026-12-20">2026 年 12 月 20 日</time> 核对</p>
+      <p class="lead">在电脑上装好 Codex，连接远程项目时仍可能报“此远程计算机上未安装 Codex CLI”。下面以一个示例 Linux 开发环境为例，先把本机终端和远程终端分清。</p>
+      <p class="article-meta">作者：AKA-VIJAY · Codex 实战指南 · <time datetime="2026-12-27">2026 年 12 月 27 日</time> 更新 · 进阶 · 预计阅读 12 分钟</p>
       <aside class="ad-placement" data-ad-placement="article" aria-label="广告" hidden><span>广告</span></aside>
       <nav class="article-toc" aria-label="本文目录"><a href="#where">确认主机</a><a href="#install">远程安装</a><a href="#shell">比较路径</a><a href="#done">重新连接</a></nav>
 <h2 id="where">确认你和应用连的是同一台主机</h2>
@@ -59,14 +51,22 @@ codex login status</code></pre>
 <h2 id="done">用远程项目验收</h2>
 <p>重新选择连接和远程目录。要求 Codex 只读报告工作目录和一份已知文件的名称，与刚才的 SSH 窗口对照。如果两种检查都能找到 CLI 但仍提示失败，核对连接别名绑定的 User、远端系统和应用提示，记录两个终端的版本输出。不要上传私钥或整个 SSH 配置。</p>
       <h2>参考资料</h2><p><a href="https://learn.chatgpt.com/docs/remote-connections#connect-to-an-ssh-host">SSH 远程项目说明</a> · <a href="https://learn.chatgpt.com/docs/codex/cli">OpenAI CLI 安装指南</a> · <a href="https://learn.chatgpt.com/docs/auth">登录方式和设备码</a></p>
+
+<h2>先分清三种环境：本机、WSL、SSH</h2>
+<p>本机安装 CLI 后，版本号只表示这一终端能够找到 Codex。Windows 下的 PowerShell、WSL 的 Linux 和通过 SSH 连接的另一台主机不是同一套运行环境。将项目目录选到远端时，文件读取和命令运行也在远端执行。本机能够打开项目或在本机 terminal 中运行 Codex，不能证明远端存在相同软件。远端不同账号还可能拥有不同的 PATH、软件安装与登录配置。</p>
+<p>当开发者使用同名主机或多个 SSH 配置时，不妨在已授权的远端终端中记录主机和账号，在应用建立连接后再次确认两者匹配。不要为了方便而让程序在所有账号之间复制身份凭据，也不要要求任何人把 SSH 私钥发给你。本教程的 devbox 是示意别名，不是真实服务器；下面的验证命令需要读者在自己的可信环境运行。</p>
+<h2>四种常见故障与对应检查</h2>
+<ol><li><strong>SSH 无法连接：</strong>先确认主机是否在线、是否能通过日常 SSH 方式登录、账号是否正确。还没到启动 CLI 的阶段，先不要重装 Codex。</li><li><strong>CLI 找不到：</strong>远端运行命令路径检查，确认 Node 或独立安装程序对应的可执行文件在哪。不要为了绕过 PATH 错误使用不明脚本；按官方安装方式安装到当前账号可控的位置。</li><li><strong>CLI 版本正常，登录状态异常：</strong>区分个人账号、工作区和 API 密钥认证。按远端身份验证文档处理，不要从别的机器复制完整凭据文件。不会通过修改主机网络设置解决账号授权问题。</li><li><strong>手工登录可用，应用远程仍失败：</strong>查看应用使用的登录 shell 与手工开启的交互 shell 是否相同，特别是版本管理器是否只在交互脚本初始化。读取相关配置而不是直接覆盖整份文件。</li></ol>
+<h2>用最小验证任务确认连接是正确的</h2>
+<p>准备一个只包含自建示例 README 的练习项目，例如内容只有「Demo project」。从远程连接选择该目录，给 Codex 一条只读指令：「只检查当前项目目录，不读取其他文件夹；告诉我 README 是否存在及第一行内容。不要修改文件。」在 SSH 窗口中手动核对相同目录和内容。预期两边一致；若不一致，优先检查连接与路径，而不是让工具在远端全盘寻找文件。</p>
+<p>确认读操作后，若确实要测试写入权限，可以在专门的示例目录中请求新增一个 demo-output.txt，内容为 ok，不覆盖任何文件，并在终端里核对该文件。使用新文件名和隔离目录比直接在正式项目上测试更安全。请在自己确认目标机器和目录后再授权修改，实际输出应由读者运行验证。</p>
+<h2>反馈问题前应该收集哪些信息</h2>
+<p>建议记录应用版本、远端操作系统类型、当前 shell、CLI 版本、哪一步开始失败以及是否能在手动终端复现。截图中不要展示完整 SSH 配置、内网地址、访问令牌、真实用户名或全部项目列表，只保留必要且脱敏的错误文字。报告「SSH 已通，远端 CLI 找不到」比只说「连接坏了」更有诊断价值。</p>
+<p>在远程开发过程中保持现有权限边界。连接服务的版本与具体设置可能更新，请通过 <a href="https://learn.chatgpt.com/docs/remote-connections">官方远程连接指南</a>核对 SSH 项目的要求。如果是普通本机安装问题，回到 <a href="codex-windows-install.html">Windows 常见安装排错</a>或 <a href="codex-cli-quickstart.html">CLI 入门</a>，无需重复配置远程环境。</p>
+
     </article>
     <aside class="article-aside" aria-label="继续阅读"><a href="codex-login.html">登录问题排查 →</a><a href="codex-cli-quickstart.html">安装与首次使用 →</a><a href="codex-mcp.html">连接文档 MCP →</a><a href="./">全部教程 →</a></aside>
   </main>
-  <footer>
-    <a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a>
-    <p>独立中文教程站，不隶属于 OpenAI。</p>
-    <div><a href="https://aka-vijay.github.io/privacy/">隐私政策</a><a href="https://developers.openai.com/codex/" target="_blank" rel="noopener">官方文档 ↗</a><a href="https://aka-vijay.github.io/about/">关于本站与广告</a></div>
-  <button class="privacy-choices" type="button" hidden>隐私和 Cookie 设置</button>
-  <div aria-label="全站信息"><a href="https://aka-vijay.github.io/">网站首页</a><a href="https://aka-vijay.github.io/tools/">实用工具</a><a href="https://aka-vijay.github.io/about/">关于本站</a><a href="https://aka-vijay.github.io/contact/">联系与纠错</a><a href="https://aka-vijay.github.io/privacy/">隐私政策</a><a href="https://aka-vijay.github.io/terms/">内容标准</a></div></footer>
+  <footer class="u-footer"><div class="u-foot-row"><span>AKA-VIJAY · 独立技术教程与工具站</span><div class="u-foot-links"><a href="https://aka-vijay.github.io/about/">关于</a><a href="https://aka-vijay.github.io/contact/">联系与纠错</a><a href="https://aka-vijay.github.io/privacy/">隐私政策</a><a href="https://aka-vijay.github.io/terms/">内容标准</a></div><button class="privacy-choices" type="button" hidden>隐私和 Cookie 设置</button></div></footer>
 </body>
 </html>

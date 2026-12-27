@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="区分 ChatGPT 计划的使用额度与独立 API 计费，学会查看额度、识别限额提示并合理减少无效任务。">
+  <title>Codex 额度与计费说明：ChatGPT 登录与 API 怎么区分｜Codex 实战指南</title>
+  <link rel="canonical" href="https://aka-vijay.github.io/codex-cn-guide/articles/codex-usage-billing.html">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../placements.css">
+  <script src="../config.js" defer></script>
+  <script src="../ads.js" defer></script>
+  <meta property="og:title" content="Codex 额度与计费说明：ChatGPT 登录与 API 怎么区分">
+  <meta property="og:description" content="区分 ChatGPT 计划的使用额度与独立 API 计费，学会查看额度、识别限额提示并合理减少无效任务。">
+  <meta property="og:url" content="https://aka-vijay.github.io/codex-cn-guide/articles/codex-usage-billing.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="google-adsense-account" content="ca-pub-2228193488482404">
+<link rel="stylesheet" href="https://aka-vijay.github.io/site-unified.css">
+</head><body class="unified-site">
+  <header class="u-header"><div class="u-head-row"><a class="u-brand" href="https://aka-vijay.github.io/" aria-label="AKA-VIJAY"><span aria-hidden="true" class="u-symbol">&gt;_</span>AKA-VIJAY</a><nav class="u-nav" aria-label="主导航"><a href="https://aka-vijay.github.io/codex-cn-guide/" aria-current="page">教程</a><a href="https://aka-vijay.github.io/tools/">工具</a><a href="https://aka-vijay.github.io/about/">关于</a></nav></div></header>
+
+  <main class="article-layout"><article class="article-main"><span class="section-index">USAGE / BILLING</span><h1>Codex 额度与计费说明：ChatGPT 登录与 API 怎么区分</h1>
+<p class="article-meta">作者：AKA-VIJAY · Codex 实战指南 · 更新于 <time datetime="2026-12-27">2026 年 12 月 27 日</time> · 入门 · 预计阅读 10 分钟</p>
+<aside class="ad-placement" data-ad-placement="article" aria-label="广告" hidden><span>广告</span></aside>
+
+<p class="lead">很多人安装 Codex 后遇到「额度不足」或费用相关提示，却不知道自己用的是 ChatGPT 计划还是 API 账户。本篇不提供容易过时的固定次数表，而是教你核对当前认证方式、额度周期、费用规则和真正应该检查的页面。套餐规则可能因产品更新及工作区设置发生变化，最终以账户内显示与 OpenAI 当期官方说明为准。</p>
+<nav class="article-toc" aria-label="本文目录"><a href="#auth">两种计费</a><a href="#usage">查看用量</a><a href="#limit">额度不足怎么办</a><a href="#reduce">减少无效消耗</a><a href="#faq">常见问题</a></nav>
+<h2 id="auth">一、先确定正在使用哪种认证方式</h2>
+<p><strong>通过 ChatGPT 账号登录：</strong>如果使用账户登录 Codex，会按当前 ChatGPT 计划、工作区及适用额度规则使用服务。部分计划共享 ChatGPT 与 Codex 的额度，具体共享范围、周期和可用功能以当期官方公告及设置页为准。计划中包含额度不意味着无限使用所有功能，也不表示另外送出等量 API 余额。</p>
+<p><strong>使用 OpenAI API 密钥：</strong>API 密钥连接到 OpenAI API 平台的项目或组织。此类会话独立按平台适用的模型、输入输出及其他计费规则计算。ChatGPT 的订阅付款不等于 API 账户充值。使用 API 前应确认所属的项目、组织、权限和预算，避免在错误的计费主体上执行长任务。</p>
+<p>如果通过 CLI 使用，可运行以下只读命令查看登录状态。输出格式可能随版本变化，请查看官方 CLI 文档并根据当前版本帮助理解结果。不要把身份令牌、认证文件或 API 密钥粘贴到聊天、截图或仓库里。</p>
+<pre><code>codex --version
+codex login status</code></pre>
+<p>注意：运行代码的主机和计费身份是两个维度。即使项目在本地电脑运行，调用模型仍可能产生相应的在线使用量；远端环境的登录状态也可能与本机不同。不要仅根据看到的是本地终端，推断任务免费或不消耗额度。</p>
+<h2 id="usage">二、怎样查看实际剩余额度</h2>
+<ol><li>先核对使用的 ChatGPT 账号与工作区，确认当前会话属于个人或正确的团队空间。</li><li>在 ChatGPT 设置的用量区域，或客户端提供的用量与计费页面，查看剩余额度、适用周期、重置时间及可用余额。不同客户端的入口名称可能稍有差异。</li><li>在交互式 Codex CLI 会话中可检查 /status 显示的当前信息；若命令不存在，使用当前版本帮助。对于具体账户状态，优先看账户官方页面。</li><li>若使用独立 API 密钥，在 <a href="https://platform.openai.com/usage">API 用量页面</a>选择正确的组织或项目，按时间和模型查看实际使用情况。费用规则参见 <a href="https://openai.com/api/pricing/">API 官方价格页</a>。</li></ol>
+<p>OpenAI 官方当前说明指出，一项长时间编码任务可能消耗比短问题更多的额度，与模型、上下文、工具、推理和任务规模有关。部分计划会同时显示较短周期与一周的限制，需同时满足适用限制；另一些计划可能有不同周期。看到某个周期重置并不一定意味着所有额度都已经恢复。请勿根据某个百分比推断还能准确进行多少条消息。</p>
+<p>想截图记录用量时，只需保留计划类别、剩余比例、重置时间与限制提示；不要把付款信息、邮箱、账号标识或项目名称对外公开。这里提供查询方式，并没有读取或测试读者的个人账户余额。</p>
+<h2 id="limit">三、出现限额提示，应该采取哪一步</h2>
+<p><strong>第一种：当前计划的额度用完。</strong>查看提示明确指出的限制以及重置时间。有些账户可能提供额外用量购买选项，也可能没有；确认到账户适用的条款与价格后再决定是否购买。任务不紧急时，等待重置通常比临时切换计费方式更容易控制成本。</p>
+<p><strong>第二种：API 项目预算、余额或频率限制。</strong>检查当前 API 项目和组织、计费状态及返回的错误类型。余额问题、请求频率问题与认证失败不同，不能全部靠更换密钥解决。使用 API 密钥之前应理解实际费率与支出限制。不要为了绕过用量限制批量注册其他账号。</p>
+<p><strong>第三种：功能或工作区权限不足。</strong>有些模型、工作方式或功能在特定账户条件下尚未开放，团队可能由管理员控制访问。这不一定是费用问题。检查所选工作区、客户端登录状态及权限配置。若 CLI 尚未成功登录，先看 <a href="codex-login.html">登录排查</a>，不要立刻充值。</p>
+<p><strong>第四种：任务中途遇到限制。</strong>先检查现有项目状态与已生成文件，记录完成到哪一步，不要重新提交整项任务而重复消耗。按账户实际提示选择等待、调整任务范围或其它受支持的选项。重启本机或重装 CLI 通常不能改变到账户的计费规则。</p>
+<h2 id="reduce">四、怎样让每一项任务更有价值</h2>
+<p>先在当前会话说清楚目标和范围，不要让工具扫描整个磁盘或复制与任务无关的数据。让模型先查相关文件及测试命令，随后做一个可单独验证的小修改。把不能确定的事情留作后续核对，不要反复让它猜。对于长任务，按阶段确认产出并记录未完成项。</p>
+<p>遇到产品功能或配置问题，先查官方文档，避免要求模型反复试错。对并行任务与更复杂的模型，根据真实需求和账户可用选项选择，不必把所有小问题升级成复杂的代理任务。把重复项目约定写进 <a href="agents-md-template.html">AGENTS.md</a>，也能减少每次重新解释背景的时间。</p>
+<p>例子：如果你只是想修复一项列表筛选错误，先固定三条合成数据和一个失败输入，要求只改筛选函数并运行对应测试。不要一上来要求重新设计页面、替换框架、部署网站和生成整套文档。范围明确还有助于你评估每次修改是否真的解决问题。</p>
+<h2 id="faq">五、常见问题</h2>
+<h3>付费订阅等于拥有 API 余额吗？</h3>
+<p>不等于。ChatGPT 登录对应计划规则，API 密钥对应独立的 API 计费主体。两者各自查看官方账户页面。购买前区分自己需要的是 ChatGPT 产品功能还是开发者 API。</p>
+<h3>为什么别人看见的额度周期和我不同？</h3>
+<p>产品更新、计划、模型、组织设置和共享额度功能都可能导致页面显示不同。不要直接照搬别人的历史截图。优先看自己使用的计划、当前工作区和真实限制提示。</p>
+<h3>额度剩余百分之十还能执行多少次任务？</h3>
+<p>没有通用次数。短问答和大型代码任务的实际消耗相差很大，另一个周期的限额也可能影响使用。用量页面是核对状态的工具，不是固定任务计数器。</p>
+<h3>用完额度之后，原有项目文件会自动删除吗？</h3>
+<p>用量限制和项目文件管理不是一件事。遇到限制时先确认文件已经保存、检查实际修改，把任务状态记录下来。云端环境及留存规则另以对应产品说明为准，不要假设任务结束后数据永久保存。</p>
+<h2>参考来源</h2>
+<p>本页在 2026 年 12 月 27 日根据官方公开文档核对。参见 <a href="https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan">如何在 ChatGPT 计划中使用 Codex</a>、<a href="https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-shared-usage-limits">ChatGPT 与 Codex 共享用量规则</a>、<a href="https://help.openai.com/en/articles/12642688-chatgpt-rate-card-for-plus-pro-and-business">官方费率和额度说明</a>。如涉及组织计费或购买计划，请在对应官方页面确认，本文不提供固定额度或费用保证。</p>
+
+</article><aside class="article-aside"><a href="codex-cli-quickstart.html">CLI 安装与登录 →</a><a href="prompt-templates.html">任务提示词模板 →</a><a href="codex-file-task.html">文件处理实战 →</a><a href="./">全部教程 →</a></aside></main>
+  <footer class="u-footer"><div class="u-foot-row"><span>AKA-VIJAY · 独立技术教程与工具站</span><div class="u-foot-links"><a href="https://aka-vijay.github.io/about/">关于</a><a href="https://aka-vijay.github.io/contact/">联系与纠错</a><a href="https://aka-vijay.github.io/privacy/">隐私政策</a><a href="https://aka-vijay.github.io/terms/">内容标准</a></div><button class="privacy-choices" type="button" hidden>隐私和 Cookie 设置</button></div></footer>
+</body></html>

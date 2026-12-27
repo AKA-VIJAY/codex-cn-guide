@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="通过不含个人信息的合成文本练习，学会限定读取路径、生成独立汇总、拒绝覆盖和验证原文件完整性。">
+  <title>用 Codex 安全处理文件：第一次本地文件整理实战｜Codex 实战指南</title>
+  <link rel="canonical" href="https://aka-vijay.github.io/codex-cn-guide/articles/codex-file-task.html">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../placements.css">
+  <script src="../config.js" defer></script>
+  <script src="../ads.js" defer></script>
+  <meta property="og:title" content="用 Codex 安全处理文件：第一次本地文件整理实战">
+  <meta property="og:description" content="通过不含个人信息的合成文本练习，学会限定读取路径、生成独立汇总、拒绝覆盖和验证原文件完整性。">
+  <meta property="og:url" content="https://aka-vijay.github.io/codex-cn-guide/articles/codex-file-task.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="google-adsense-account" content="ca-pub-2228193488482404">
+<link rel="stylesheet" href="https://aka-vijay.github.io/site-unified.css">
+</head><body class="unified-site">
+  <header class="u-header"><div class="u-head-row"><a class="u-brand" href="https://aka-vijay.github.io/" aria-label="AKA-VIJAY"><span aria-hidden="true" class="u-symbol">&gt;_</span>AKA-VIJAY</a><nav class="u-nav" aria-label="主导航"><a href="https://aka-vijay.github.io/codex-cn-guide/" aria-current="page">教程</a><a href="https://aka-vijay.github.io/tools/">工具</a><a href="https://aka-vijay.github.io/about/">关于</a></nav></div></header>
+
+  <main class="article-layout"><article class="article-main"><span class="section-index">PRACTICE / FILE SAFETY</span><h1>用 Codex 安全处理文件：第一次本地文件整理实战</h1>
+<p class="article-meta">作者：AKA-VIJAY · Codex 实战指南 · 更新于 <time datetime="2026-12-27">2026 年 12 月 27 日</time> · 入门 · 预计阅读 15 分钟</p>
+<aside class="ad-placement" data-ad-placement="article" aria-label="广告" hidden><span>广告</span></aside>
+
+<p class="lead">处理文件是一个很适合初学者的 Codex 练习：目标清楚、输入规模小、结果容易手工核对。本文只统计两份自行创建的普通 TXT 文件的行数，生成一份独立 CSV 清单。不涉及个人资料、项目机密或真实业务数据。重点不是让工具访问更多文件，而是学习怎样控制它只读取必要的输入、避免覆盖原件并验证输出。</p>
+<nav class="article-toc" aria-label="本文目录"><a href="#prepare">准备目录</a><a href="#prompt">提交任务</a><a href="#script">参考实现</a><a href="#verify">检查结果</a><a href="#errors">异常处理</a></nav>
+<h2 id="prepare">一、准备一个与正式资料分开的练习目录</h2>
+<p>先创建一个名为 file-demo 的新文件夹，确认这个目录里没有真实资料。在其中创建 input 文件夹，再新建两份 UTF-8 文本。第一份 alpha.txt 内容为两行，第二份 beta.txt 内容为三行。文本内容是公开的人工作业样例。请确保文件末尾没有额外的空白行，以便与下面的期望验证一致。</p>
+<pre><code>file-demo/
+  input/
+    alpha.txt
+    beta.txt</code></pre>
+<p>alpha.txt 的内容：</p><pre><code>apple
+banana</code></pre>
+<p>beta.txt 的内容：</p><pre><code>red
+green
+blue</code></pre>
+<p>不要把桌面、下载目录、照片或任意工作文件夹直接交给工具试验。选择新的练习目录作为 Codex 的工作目录；如果使用命令行，进入该目录后再启动，核对当前运行位置。云端与远端环境里的目录不一定与本机相同。无需把两份文本上传到第三方格式转换网站，也不需要联网查询它们的内容。</p>
+<h2 id="prompt">二、用四段式提示词交代范围与验收</h2>
+<pre><code>请先检查当前练习目录，不读其他目录。
+目标：统计 input 中 alpha.txt 和 beta.txt 的行数，
+生成一个 CSV，列为 filename,lines。
+范围：只读这两个文件，只能新增 summarize.py 和 summary.csv。
+约束：不覆盖现有输出，不移动、删除或修改原始文件，
+不处理符号链接，不访问外部网络，不安装依赖。
+使用 UTF-8 读取，明确说明如何计数空行。
+验收：alpha.txt 为 2 行，beta.txt 为 3 行。
+先给出将读取和写入的路径，经我确认后执行。
+最后报告实际结果、原文件完整性与未验证项。</code></pre>
+<p>在模型给出计划后，应先核对列出的文件是否只有两份示例。如果它提议递归遍历父目录、改变原始文件名、上传整批资料或在现有结果上覆盖，先纠正计划，不要授权这些不必要的动作。审批界面是权限边界，模型在提示词中声称「安全」并不自动意味着执行安全。</p>
+<h2 id="script">三、参考实现：明确限制读取对象和输出位置</h2>
+<p>下面用 Python 3 标准库提供一个可重复运行的参考实现。需要 Python 3 的本地环境；代码只处理两份固定示例文件，不递归扫描。以 splitlines() 计算行数，最后仅用排他的创建模式生成 summary.csv。如果输出已存在，程序停止而不是覆盖。对于正式业务文件，仍需额外考虑编码、符号链接和同时写入等问题；这个简单教程不承诺对恶意并发修改提供完整防护。</p>
+<pre><code>from pathlib import Path
+import csv
+
+root = Path(__file__).resolve().parent
+source = root / "input"
+target = root / "summary.csv"
+
+if source.is_symlink() or not source.is_dir():
+    raise ValueError("input must be a regular directory")
+
+rows = []
+for name in ("alpha.txt", "beta.txt"):
+    path = source / name
+    if path.is_symlink() or not path.is_file():
+        raise ValueError(f"invalid input: {name}")
+    lines = path.read_text(encoding="utf-8").splitlines()
+    rows.append((name, len(lines)))
+
+with target.open("x", encoding="utf-8", newline="") as file:
+    writer = csv.writer(file)
+    writer.writerow(("filename", "lines"))
+    writer.writerows(rows)
+print(target.name)</code></pre>
+<p>如果你使用 Codex 来生成脚本，不需要它逐字匹配参考实现，但要满足同样的输入范围、安全约束和输出行为。不要因为看到脚本短小就直接改用更宽泛的递归扫描。运行前确认 Python 版本和当前工作目录。输入编码不支持时，应该停止运行并报告具体问题，不要用忽略错误的方式悄悄丢失字符。</p>
+<pre><code>python --version
+python summarize.py</code></pre>
+<p>在某些 Windows 环境中也可以使用 Python Launcher（py）；不同系统的安装命令不同，以自己终端中可用的 Python 为准。脚本没有依赖第三方软件，不需要安装库。若第一条命令找不到 Python，请先从 <a href="https://www.python.org/downloads/">Python 官网</a>了解适用安装方式。</p>
+<h2 id="verify">四、用三项独立证据验收是否完成</h2>
+<p>第一，打开新生成的 summary.csv，预期内容如下。CSV 行尾可随平台与库设置变化，核对字段与值即可，不一定要要求文本字节完全相同。使用文本编辑器或表格程序打开都可以。</p>
+<pre><code>filename,lines
+alpha.txt,2
+beta.txt,3</code></pre>
+<p>第二，确认 input 中仍然只有原来的两份文件。可在运行前与运行后比较文件内容或计算哈希值，哈希相同意味着字节一致。不要只检查修改时间，因为文件可能被复制或触发其它操作。第三，再执行一次同样的命令，确认它拒绝覆盖已有 summary.csv；这是本练习的重要安全测试。</p>
+<div class="article-callout"><strong>本站参考脚本验证（2026-12-27）：</strong>在独立 Linux 环境用人工合成的两份文本运行上述 Python 脚本，确认 CSV 两条数据分别为 2、3；第二次运行退出失败且已有输出字节不变；两份源文件 SHA-256 校验值前后相同。没有使用实际私人文件，未测试真实 Windows 设备或 Codex 客户端会话。</div>
+<p>建议截图时显示终端的两个运行结果和公开示例 CSV，同时展示没有发生修改的源文件比较结果。避免截图系统中其他目录、姓名或私人信息。若读者未执行这些命令，请将其视为期望结果，不要当成自己设备的实测记录。</p>
+<h2 id="errors">五、遇到问题如何处理</h2>
+<ul><li>如果系统找不到输入文件，先核对工作目录和实际文件名，不要让模型去整个磁盘里寻找。</li><li>如果输出已经存在，请手工确认旧文件后使用另一个输出路径；不要要求工具自动删除已有文件来通过验证。</li><li>如果统计结果不符，检查文件末尾的空白行、换行符和编码。行数的定义应在任务开始时写清楚，而不是调整测试结果以匹配错误输出。</li><li>如果工具需要扩大访问权限、安装依赖或联网才能继续，先问清原因；此练习本身不需要这些步骤。</li></ul>
+<h2>六、如何把经验迁移到日常任务</h2>
+<p>从几条合成文本扩展到更多文件前，重新定义文件类型、最大数量、读取编码、失败处理和输出路径。先列出拟处理的文件清单，并检查是否含有不应该被处理的内容。不要直接沿用练习脚本去递归扫描或覆盖正式资料。处理大量数据时，可以先试跑一小批公开测试数据，再确认完整输入是否授权使用。</p>
+<p>对于 PDF 合并、图片压缩或普通音频转换这样的日常任务，如果已有专门的在线工具，通常不必临时让模型写脚本；可在 <a href="https://aka-vijay.github.io/tools/">实用工具中心</a>按功能选择，并阅读各自的隐私和格式限制说明。编程任务则继续学习 <a href="prompt-templates.html">提示词模板</a>与 <a href="debug-with-codex.html">调试及验证流程</a>。</p>
+<p>官方参考：<a href="https://docs.python.org/3/library/pathlib.html">Python pathlib</a>、<a href="https://docs.python.org/3/library/csv.html">Python CSV 库</a>与 <a href="https://learn.chatgpt.com/docs/cli/reference">Codex 命令行权限说明</a>。</p>
+
+</article><aside class="article-aside"><a href="codex-cli-quickstart.html">CLI 安装与登录 →</a><a href="prompt-templates.html">任务提示词模板 →</a><a href="codex-file-task.html">文件处理实战 →</a><a href="./">全部教程 →</a></aside></main>
+  <footer class="u-footer"><div class="u-foot-row"><span>AKA-VIJAY · 独立技术教程与工具站</span><div class="u-foot-links"><a href="https://aka-vijay.github.io/about/">关于</a><a href="https://aka-vijay.github.io/contact/">联系与纠错</a><a href="https://aka-vijay.github.io/privacy/">隐私政策</a><a href="https://aka-vijay.github.io/terms/">内容标准</a></div><button class="privacy-choices" type="button" hidden>隐私和 Cookie 设置</button></div></footer>
+</body></html>

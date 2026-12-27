@@ -16,15 +16,16 @@
   <meta property="og:type" content="article">
   <meta property="og:locale" content="zh_CN">
   <meta name="google-adsense-account" content="ca-pub-2228193488482404">
+<link rel="stylesheet" href="https://aka-vijay.github.io/site-unified.css">
 </head>
-<body>
-  <header class="site-header"><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a><nav class="top-nav"><a href="./">文章</a><a href="https://aka-vijay.github.io/tools/">工具</a><a href="../resources/templates.html">资源</a></nav><a class="header-cta" href="../resources/codex-prompt-templates.md" download>下载模板 <span>↗</span></a></header>
-<nav class="mobile-nav" aria-label="移动导航"><a href="../articles/">教程文章</a><a href="https://aka-vijay.github.io/tools/">免费工具</a><a href="../resources/templates.html">模板资源</a><a href="https://aka-vijay.github.io/about/">关于</a></nav>
+<body class="unified-site">
+  <header class="u-header"><div class="u-head-row"><a class="u-brand" href="https://aka-vijay.github.io/" aria-label="AKA-VIJAY"><span aria-hidden="true" class="u-symbol">&gt;_</span>AKA-VIJAY</a><nav class="u-nav" aria-label="主导航"><a href="https://aka-vijay.github.io/codex-cn-guide/" aria-current="page">教程</a><a href="https://aka-vijay.github.io/tools/">工具</a><a href="https://aka-vijay.github.io/about/">关于</a></nav></div></header>
+
   <main class="article-layout">
     <article class="article-main">
       <span class="section-index">PROMPTS</span>
       <h1>Codex 提示词模板与编程实例</h1>
-      <p class="article-meta">作者：AKA-VIJAY · 更新于 <time datetime="2026-12-27">2026 年 12 月 27 日</time>（署名与导航）</p>
+      <p class="article-meta">作者：AKA-VIJAY · 更新于 <time datetime="2026-12-27">2026 年 12 月 27 日</time> · 入门 · 预计阅读 12 分钟</p>
       <p class="lead">高质量提示词不是越长越好，而是能让 Codex 明确行动边界和完成标准。</p>
       <aside class="ad-placement" data-ad-placement="article" aria-label="广告" hidden><span>广告</span></aside>
       <h2>通用模板</h2>
@@ -61,10 +62,28 @@
 <pre><code>只读搜索组件。从输入框输入「 Codex CLI 」开始，沿事件处理、标准化、筛选和渲染的顺序说明数据变化。
 每一步引用实际函数和文件位置。无法确定的情况标明待验证，不要修改文件。</code></pre>
 <p>可以先用<a href="https://aka-vijay.github.io/">搜索框练习</a>观察差异，再把通用规则写进 <a href="agents-md-template.html">AGENTS.md</a>。审查改动时，用<a href="code-review-checklist.html">代码审查清单</a>检查边界情况。</p>
+
+<h2>四段式提示词为什么有用？</h2>
+<p>目标说明完成后你想看到的结果，而不是规定模型必须如何实现；范围列出哪些文件可以读、哪些可以修改和哪些保持不变；约束明确现有接口、代码风格、隐私与权限；验收写成具体可重复的检查。这样一来，任务失败时可以判断是需求理解错误、修改范围扩大，还是验证缺失。单纯要求「专业一点」「尽量完善」无法自动产生清晰边界。</p>
+<p>提示词里的占位符要替换成真实、允许处理的信息。如果你刚接触陌生仓库，先让模型只读检查相关文件并告诉你现有测试方法，确认后再提修改动作。对于任何删除文件、迁移数据、覆盖结果、发送外部请求的任务，明确写出需要事前人工确认。这些限制也要和客户端实际权限保持一致。</p>
+<h2>例子：安全处理一批合成文本</h2>
+<p>假设你想整理一个练习目录中的几份自建 TXT 文件，将每份内容的行数记录到新文件里。不需要让 Codex 访问整个硬盘，更不需要上传任何实际个人文件。使用新建示例项目，按下面的提示词让它先列步骤。若已经存在输出文件，要拒绝覆盖并改用新名称。</p>
+<pre><code>请只读练习目录 input/ 中的 TXT 示例文件。
+目标：生成文件名和行数的汇总清单。
+范围：只读取 input/；经确认后在 output/ 新建汇总文件。
+约束：不改、不移动、不删除原始文件，不扫描其他位置。
+验收：报告每个文件对应的行数；输出路径已经存在时停止。
+先告诉我将读取的文件和预计输出，获得确认再写入。</code></pre>
+<p>实际操作建议准备两份内容分别为两行和三行的普通文本，手工核对行数是否相符，并确认原始文件没有变化。这是预期验收方法，读者必须用自己的合成输入执行才能确认结果。更完整的演练见 <a href="codex-file-task.html">安全处理文件教程</a>。</p>
+<h2>当任务很大时，把提示词分成阶段</h2>
+<ol><li>调查阶段：只读项目，给出相关文件、当前行为、测试入口与已知风险。不要立即修改。</li><li>计划阶段：明确要调整的行为、必要文件和独立验证步骤，并说明有没有第三方依赖、需要外部连接或新增权限。</li><li>实现阶段：只落实已确认的计划，不顺手重构无关代码；遇到必须扩大范围的情况先给出理由。</li><li>验证阶段：执行约定测试，列出命令、真实结果和未验证项；明确区分测试运行失败与项目行为失败。</li><li>交付阶段：提供修改文件和结果摘要，保留回滚方式；是否合并、发布或删除数据由你继续确认。</li></ol>
+<h2>怎样在同一次对话中纠正偏差</h2>
+<p>如果模型误解了目标，用一条具体反例替换抽象批评。例如原要求是保留词间空格，发现它删掉所有空格，就举出输入 Codex CLI 必须保留空格的例子。要求保留已通过的测试，并新增能够复现反例的断言。不要只说「再优化一下」，这会使模型猜测你所说的优化究竟是什么。</p>
+<p>当上下文已经混入多个目标，可以开始新的任务，将最终确认的目标、范围和规则整理成简短描述。对于长期规则，放在 <a href="agents-md-template.html">AGENTS.md</a>；重复流程则考虑 <a href="codex-skills.html">Skills</a>。提示词不等于权限：即便写明允许修改，也不能替代应用或系统实际权限确认。客户端支持的交互方式以 <a href="https://learn.chatgpt.com/docs/codex/cli">官方 CLI 指南</a>和 <a href="https://learn.chatgpt.com/docs/customization/overview">自定义能力文档</a>为准。</p>
+
     </article>
     <aside class="article-aside"><a href="../resources/codex-prompt-templates.md" download>下载提示词模板 →</a><a href="debug-with-codex.html">下一篇：调试流程 →</a></aside>
   </main>
-  <footer><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a><p>独立中文教程站</p><div><a href="https://aka-vijay.github.io/privacy/">隐私政策</a><a href="https://aka-vijay.github.io/about/">关于本站与广告</a></div><button class="privacy-choices" type="button" hidden>隐私和 Cookie 设置</button>
-  <div aria-label="全站信息"><a href="https://aka-vijay.github.io/">网站首页</a><a href="https://aka-vijay.github.io/tools/">实用工具</a><a href="https://aka-vijay.github.io/about/">关于本站</a><a href="https://aka-vijay.github.io/contact/">联系与纠错</a><a href="https://aka-vijay.github.io/privacy/">隐私政策</a><a href="https://aka-vijay.github.io/terms/">内容标准</a></div></footer>
+  <footer class="u-footer"><div class="u-foot-row"><span>AKA-VIJAY · 独立技术教程与工具站</span><div class="u-foot-links"><a href="https://aka-vijay.github.io/about/">关于</a><a href="https://aka-vijay.github.io/contact/">联系与纠错</a><a href="https://aka-vijay.github.io/privacy/">隐私政策</a><a href="https://aka-vijay.github.io/terms/">内容标准</a></div><button class="privacy-choices" type="button" hidden>隐私和 Cookie 设置</button></div></footer>
 </body>
 </html>

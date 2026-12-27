@@ -16,25 +16,17 @@
   <meta property="og:type" content="article">
   <meta property="og:locale" content="zh_CN">
   <meta name="google-adsense-account" content="ca-pub-2228193488482404">
+<link rel="stylesheet" href="https://aka-vijay.github.io/site-unified.css">
 </head>
-<body>
-  <header class="site-header">
-    <a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a>
-    <nav class="top-nav" aria-label="主导航">
-      <a href="../index.html#learn">教程</a>
-      <a href="../articles/">文章</a>
-      <a href="https://aka-vijay.github.io/tools/">工具</a>
-      <a href="../resources/templates.html">资源</a>
-    </nav>
-    <a class="header-cta" href="../">返回首页 <span>↗</span></a>
-  </header>
-<nav class="mobile-nav" aria-label="移动导航"><a href="../articles/">教程文章</a><a href="https://aka-vijay.github.io/tools/">免费工具</a><a href="../resources/templates.html">模板资源</a><a href="https://aka-vijay.github.io/about/">关于</a></nav>
+<body class="unified-site">
+  <header class="u-header"><div class="u-head-row"><a class="u-brand" href="https://aka-vijay.github.io/" aria-label="AKA-VIJAY"><span aria-hidden="true" class="u-symbol">&gt;_</span>AKA-VIJAY</a><nav class="u-nav" aria-label="主导航"><a href="https://aka-vijay.github.io/codex-cn-guide/" aria-current="page">教程</a><a href="https://aka-vijay.github.io/tools/">工具</a><a href="https://aka-vijay.github.io/about/">关于</a></nav></div></header>
+
   <main class="article-layout">
     <article class="article-main">
       <span class="section-index">WINDOWS / POWERSHELL</span>
       <h1>Windows 安装 Codex CLI 失败怎么办？</h1>
       <p class="lead">“无法加载文件 npm.ps1”和“无法将 codex 识别为命令”出现在不同阶段。先在报错的 PowerShell 窗口里跑一次检查，找出第一条失败的命令。</p>
-      <p class="article-meta">作者：AKA-VIJAY · Codex 实战指南 · <time datetime="2026-12-27">2026 年 12 月 27 日</time> 核对</p>
+      <p class="article-meta">作者：AKA-VIJAY · Codex 实战指南 · <time datetime="2026-12-27">2026 年 12 月 27 日</time> 核对 · 入门 · 预计阅读 15 分钟</p>
       <aside class="ad-placement" data-ad-placement="article" aria-label="广告" hidden><span>广告</span></aside>
       <nav class="article-toc" aria-label="本文目录"><a href="#check">检查环境</a><a href="#script">脚本报错</a><a href="#path">找不到命令</a><a href="#errors">分辨错误</a><a href="#verify">验证</a></nav>
 <p class="article-callout">适用范围：Windows 10/11 上使用 npm 安装 Codex CLI 的读者，重点是 PowerShell 命令解析和全局安装。独立安装器、WSL、远程 SSH 各有自己的环境，不保证存在 codex.cmd。以下命令和判断基于 npm 与 Microsoft 官方文档；本文这一轮未在 Windows 真机重现，错误文字为常见代表例，而非作者个人日志。</p><h2 id="check">先看 PowerShell 找到了什么</h2>
@@ -89,11 +81,6 @@ npm.cmd view @openai/codex version</code></pre>
     </article>
     <aside class="article-aside" aria-label="继续阅读"><a href="codex-cli-quickstart.html">安装与首次使用 →</a><a href="codex-login.html">登录问题排查 →</a><a href="codex-remote-cli.html">远程主机找不到 CLI →</a><a href="./">全部教程 →</a></aside>
   </main>
-  <footer>
-    <a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a>
-    <p>独立中文教程站，不隶属于 OpenAI。</p>
-    <div><a href="https://aka-vijay.github.io/privacy/">隐私政策</a><a href="https://developers.openai.com/codex/" target="_blank" rel="noopener">官方文档 ↗</a><a href="https://aka-vijay.github.io/about/">关于本站与广告</a></div>
-  <button class="privacy-choices" type="button" hidden>隐私和 Cookie 设置</button>
-  <div aria-label="全站信息"><a href="https://aka-vijay.github.io/">网站首页</a><a href="https://aka-vijay.github.io/tools/">实用工具</a><a href="https://aka-vijay.github.io/about/">关于本站</a><a href="https://aka-vijay.github.io/contact/">联系与纠错</a><a href="https://aka-vijay.github.io/privacy/">隐私政策</a><a href="https://aka-vijay.github.io/terms/">内容标准</a></div></footer>
+  <footer class="u-footer"><div class="u-foot-row"><span>AKA-VIJAY · 独立技术教程与工具站</span><div class="u-foot-links"><a href="https://aka-vijay.github.io/about/">关于</a><a href="https://aka-vijay.github.io/contact/">联系与纠错</a><a href="https://aka-vijay.github.io/privacy/">隐私政策</a><a href="https://aka-vijay.github.io/terms/">内容标准</a></div><button class="privacy-choices" type="button" hidden>隐私和 Cookie 设置</button></div></footer>
 </body>
 </html>

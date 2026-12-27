@@ -16,15 +16,16 @@
   <meta property="og:type" content="article">
   <meta property="og:locale" content="zh_CN">
   <meta name="google-adsense-account" content="ca-pub-2228193488482404">
+<link rel="stylesheet" href="https://aka-vijay.github.io/site-unified.css">
 </head>
-<body>
-  <header class="site-header"><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a><nav class="top-nav"><a href="./">文章</a><a href="https://aka-vijay.github.io/tools/">工具</a><a href="../resources/templates.html">资源</a></nav><a class="header-cta" href="../resources/code-review-checklist.md">下载清单 <span>↗</span></a></header>
-<nav class="mobile-nav" aria-label="移动导航"><a href="../articles/">教程文章</a><a href="https://aka-vijay.github.io/tools/">免费工具</a><a href="../resources/templates.html">模板资源</a><a href="https://aka-vijay.github.io/about/">关于</a></nav>
+<body class="unified-site">
+  <header class="u-header"><div class="u-head-row"><a class="u-brand" href="https://aka-vijay.github.io/" aria-label="AKA-VIJAY"><span aria-hidden="true" class="u-symbol">&gt;_</span>AKA-VIJAY</a><nav class="u-nav" aria-label="主导航"><a href="https://aka-vijay.github.io/codex-cn-guide/" aria-current="page">教程</a><a href="https://aka-vijay.github.io/tools/">工具</a><a href="https://aka-vijay.github.io/about/">关于</a></nav></div></header>
+
   <main class="article-layout">
     <article class="article-main">
       <span class="section-index">REVIEW</span>
       <h1>Codex 代码审查清单：发现真正重要的问题</h1>
-      <p class="article-meta">作者：AKA-VIJAY · 更新于 <time datetime="2026-12-27">2026 年 12 月 27 日</time>（署名与导航）</p>
+      <p class="article-meta">作者：AKA-VIJAY · 更新于 <time datetime="2026-12-27">2026 年 12 月 27 日</time> · 进阶 · 预计阅读 15 分钟</p>
       <p class="lead">让 Codex 做审查时，不要让它泛泛评价“代码质量”。要让它优先找会造成线上问题的风险。</p>
       <aside class="ad-placement" data-ad-placement="article" aria-label="广告" hidden><span>广告</span></aside>
       <h2>审查提示词</h2>
@@ -50,10 +51,29 @@ P2：测试缺失、可维护性风险
 <p>在拉取请求的 Files changed 中定位改动行，再对照 Checks 里实际运行的测试。已在该仓库配置 Codex 代码审查的团队可以参考 <a href="https://learn.chatgpt.com/docs/third-party/github">GitHub 审查指南</a>。在本地工作时，把<a href="prompt-templates.html">审查提示词</a>与准备合并的差异一起交给 Codex 即可。</p>
 <h2>审查后的动作</h2>
       <p>不要把 Codex 的审查结果直接当结论。你要确认它引用的文件位置真实、风险成立、修复建议符合项目设计。</p>
+
+<h2>第一步：把审查对象固定下来</h2>
+<p>同一个文件可能同时有已提交、已暂存和未暂存的修改；不明确目标就容易审查错版本。先确定是检查当前未提交改动，还是比较某个分支与基线。若使用 Git，下面几条命令是只读检查，不会提交代码，也不会改动文件。未跟踪文件不会出现在普通差异中，需要单独核对状态。已有与任务无关的改动时，应先告诉审查者哪些属于本次范围。</p>
+<pre><code>git status --short
+git diff --stat
+git diff
+git diff --cached</code></pre>
+<p>如果差异很大，可以按改动路径分组，先看入口及其直接影响，再核对相关测试。不必一次将整个仓库的历史交给模型。审查数据库修改、权限配置或外部接口时，不只看当前行，还应追踪调用处、默认值、错误分支与兼容性。对实际未读取的模块明确标注未知，不因为没找到问题就断言没有风险。</p>
+<h2>第二步：用一个小例子判断问题是否成立</h2>
+<p>假设某个通用库存列表新增「数量」字段。合法数量可以为零，而旧逻辑用 if(quantity) 判断是否显示。审查时应输入零、正数、空值和负数四类例子。若零库存被隐藏，问题是行为回归；如果负数量是否合法尚无依据，先问清规则，不能要求作者直接拒绝负数。不要把个人偏好当作错误，例如仅仅改变变量名称、调整空行，并不一定影响结果。</p>
+<ul><li>问题描述：列表中数量为零的有效记录没有显示。</li><li>触发条件：输入包含数量为零的条目。</li><li>预期行为：保留该记录并显示 0；实际行为需要在当前版本中复现。</li><li>修复建议：根据项目数据约定明确区分缺失值和零，并补一条针对性测试。</li></ul>
+<p>这里的库存是人工构造的教学数据。它演示如何写审查意见，不是实际生产系统的故障报告，也不表示本网站已经运行此测试。实际审查应该引用你自己允许检查的代码位置和可重复的输入。</p>
+<h2>第三步：把审查重点分级</h2>
+<p><strong>安全与数据完整性：</strong>检查未授权访问、意外把敏感字段写入日志、非预期删除和无条件覆盖；若涉及权限或数据存储，确认失败时不会留下无法恢复的中间状态。不要在审查中执行具有破坏性的验证命令，只用隔离测试环境和合成数据复现。</p>
+<p><strong>功能兼容：</strong>检查原有调用方、输入输出格式、空值、零、重复值和边界长度。新增功能即使在正常输入下运行，也可能让旧版本无法读取结果。确认新代码对错误返回和超时行为的处理符合项目现有约定。</p>
+<p><strong>可验证性：</strong>判断测试是否覆盖真正修改的条件、是否有被跳过的检查、是否使用固定了预期行为的断言。测试全绿只说明被执行的测试通过，不能证明所有环境或所有输入都安全。记录运行环境和未验证项。</p>
+<h2>第四步：如何处理模型审查中的误报</h2>
+<p>逐条查看问题引用的文件与代码行，确认当前改动真的包含该行为。若模型提议更换底层库、调整多个无关模块，先要求提供最小复现场景和兼容性影响；无法证明风险就不应贸然修改。每条意见最终标为成立、不成立或待进一步验证，并留下理由。优先修复可复现的高影响问题，之后再次审查新的差异，不要直接自动批准合并。</p>
+<p>审查截图应展示受影响的几行修改和对应的测试结果，而不是整个项目或私人资料。使用 GitHub 的团队可比较 PR 的实际提交与 Checks 结果，配合 <a href="https://git-scm.com/docs/git-diff">Git 差异命令官方文档</a>与 <a href="https://learn.chatgpt.com/docs/developer-commands?surface=cli">Codex CLI 审查命令</a>。如果当前客户端提供 /review，可以选择当前未提交变动或比较的基线，仍要用人工判断决定是否接受建议。</p>
+
     </article>
     <aside class="article-aside"><a href="../resources/code-review-checklist.md">下载 Markdown 清单 →</a><a href="./">返回文章目录 →</a></aside>
   </main>
-  <footer><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a><p>独立中文教程站</p><div><a href="https://aka-vijay.github.io/privacy/">隐私政策</a><a href="https://aka-vijay.github.io/about/">关于本站与广告</a></div><button class="privacy-choices" type="button" hidden>隐私和 Cookie 设置</button>
-  <div aria-label="全站信息"><a href="https://aka-vijay.github.io/">网站首页</a><a href="https://aka-vijay.github.io/tools/">实用工具</a><a href="https://aka-vijay.github.io/about/">关于本站</a><a href="https://aka-vijay.github.io/contact/">联系与纠错</a><a href="https://aka-vijay.github.io/privacy/">隐私政策</a><a href="https://aka-vijay.github.io/terms/">内容标准</a></div></footer>
+  <footer class="u-footer"><div class="u-foot-row"><span>AKA-VIJAY · 独立技术教程与工具站</span><div class="u-foot-links"><a href="https://aka-vijay.github.io/about/">关于</a><a href="https://aka-vijay.github.io/contact/">联系与纠错</a><a href="https://aka-vijay.github.io/privacy/">隐私政策</a><a href="https://aka-vijay.github.io/terms/">内容标准</a></div><button class="privacy-choices" type="button" hidden>隐私和 Cookie 设置</button></div></footer>
 </body>
 </html>
