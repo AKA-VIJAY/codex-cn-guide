@@ -19,3 +19,4 @@ https://aka-vijay.github.io/codex-cn-guide/tools/image-compress.html
 https://aka-vijay.github.io/codex-cn-guide/tools/json-formatter.html
 https://aka-vijay.github.io/codex-cn-guide/tools/ncm.html
 https://aka-vijay.github.io/codex-cn-guide/tools/srt-to-txt.html
+https://aka-vijay.github.io/codex-cn-guide/articles/codex-srt-offset.html
