@@ -25,35 +25,40 @@
     <nav class="top-nav" aria-label="主导航">
       <a href="../index.html#learn">教程</a>
       <a href="../articles/">文章</a>
-      <a href="../tools/">工具</a>
+      <a href="https://aka-vijay.github.io/tools/">工具</a>
       <a href="../resources/templates.html">资源</a>
     </nav>
     <a class="header-cta" href="../">返回首页 <span>↗</span></a>
   </header>
-<nav class="mobile-nav" aria-label="移动导航"><a href="../articles/">教程文章</a><a href="../tools/">免费工具</a><a href="../resources/templates.html">模板资源</a><a href="../about.html">关于</a></nav>
+<nav class="mobile-nav" aria-label="移动导航"><a href="../articles/">教程文章</a><a href="https://aka-vijay.github.io/tools/">免费工具</a><a href="../resources/templates.html">模板资源</a><a href="https://aka-vijay.github.io/about/">关于</a></nav>
   <main class="site-page lab">
     <section class="page-hero"><span class="section-index">IMAGES / RESIZE</span>
       <h1>图片压缩与格式转换</h1><p>缩小照片最长边，转换 JPG、PNG 或 WebP。对比前后的画面、尺寸和体积，选择合适的版本下载。</p>
     </section>
     <aside class="ad-placement ad-wide" data-ad-placement="top" aria-label="广告" hidden><span>广告</span></aside>
     <div class="workspace">
-      <div class="local-label"><span>浏览器本地处理 · 文件不上传</span><a href="./">全部工具 ↗</a></div>
+      <div class="local-label"><span>浏览器本地处理 · 文件不上传</span><a href="https://aka-vijay.github.io/tools/">全部工具 ↗</a></div>
       <iframe id="studio" title="图片压缩与格式转换工作区" src="workbench.html#image" sandbox="allow-scripts allow-downloads" referrerpolicy="no-referrer"></iframe>
       <noscript>请在浏览器中启用 JavaScript 后使用工具。</noscript>
-      <h2>使用说明与常见问题</h2>
+      <h2>适合什么场景</h2><p>网页活动海报、商品缩略图或文章配图通常不需要原相机的完整分辨率。先根据实际展示宽度选择最长边，例如横图用于 1200 px 的网页，先设 1200；提交到要求小于 500 KB 的表单时，先缩尺寸再调整质量，直到体积满足要求，并放大核对文字与细小边缘。参数是推荐起点，不保证输出固定字节数。</p><h2>使用说明与常见问题</h2>
       <details><summary>怎样缩小图片又保留细节？</summary><p>先载入示例，把最长边改为 600 像素，点“生成图片”。原图 1200 × 720 会变为 600 × 360。工具会保持比例，不主动放大。处理照片可从 82% 质量开始，放大检查人脸、文字和边缘。</p></details>
 <details><summary>透明背景应该选哪种格式？</summary><p>PNG 和支持透明度的 WebP 可以保留透明区域。选择 JPG 时透明部分会铺成白色。PNG 不提供质量滑块，想继续缩小可以降低最长边或试试 WebP。部分浏览器可能不支持 WebP 导出。</p></details>
 <details><summary>为什么处理后体积反而变大？</summary><p>原图已高度压缩，或者把照片另存为 PNG，都可能让体积增加。先看结果大小再决定是否保存。仅用于单张静态图片，原图最多 20 MB、4800 万像素，输出最多 1600 万像素。动画和原始元数据不保留。</p></details>
 
-      <details><summary>我的文件保存在哪里？</summary><p>输入和结果留在独立的浏览器处理区，清空或刷新后请重新导入。下载的文件由你保管。外层页面可能展示广告，详见<a href="../privacy.html">隐私政策</a>。</p></details>
+      <details><summary>最长边和质量分别影响什么？</summary><p>最长边决定像素尺寸，质量参数影响 JPG 或 WebP 压缩程度。先满足所需像素尺寸，再比较低、中、高质量输出。</p></details>
+<details><summary>能精准压到 100 KB 吗？</summary><p>不能指定精确目标体积。输出与画面复杂度、格式和浏览器编码器有关；生成后查看体积，逐步调整参数。</p></details>
+<details><summary>为什么 JPG 有白色背景？</summary><p>JPG 不支持透明通道，工具使用白底填充。需要透明标志或贴纸请选 PNG 或 WebP（需浏览器支持）。</p></details>
+<details><summary>能批量处理、裁剪或把 HEIC 转成 JPG 吗？</summary><p>此工具只接受静态 JPG、PNG、WebP，一次处理一张，不提供裁剪、HEIC 转换或动画保留。</p></details>
+<details><summary>会保留 ICC 色彩配置、EXIF 或原图 DPI 吗？</summary><p>工具通过浏览器画布重新编码，不承诺保留原始颜色配置、打印 DPI、拍摄信息或元数据。印刷、专业调色应使用可控的专业软件。参考 <a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob">Canvas 导出说明</a>。</p></details>
+<details><summary>我的文件保存在哪里？</summary><p>输入和结果留在独立的浏览器处理区，清空或刷新后请重新导入。下载的文件由你保管。外层页面可能展示广告，详见<a href="https://aka-vijay.github.io/privacy/">隐私政策</a>。</p></details>
       <h2>相关工具与教程</h2><div class="related-links"><a href="json-formatter.html">JSON 格式化与校验 ↗</a><a href="srt-to-txt.html">SRT 字幕转 TXT ↗</a><a href="https://aka-vijay.github.io/pdf/images-to-pdf.html">图片转 PDF ↗</a></div>
     </div>
   </main>
   <footer>
     <a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a>
     <p>独立中文教程站，不隶属于 OpenAI。</p>
-    <div><a href="../privacy.html">隐私政策</a><a href="https://developers.openai.com/codex/" target="_blank" rel="noopener">官方文档 ↗</a><a href="../about.html">关于本站与广告</a></div>
+    <div><a href="https://aka-vijay.github.io/privacy/">隐私政策</a><a href="https://developers.openai.com/codex/" target="_blank" rel="noopener">官方文档 ↗</a><a href="https://aka-vijay.github.io/about/">关于本站与广告</a></div>
   <button class="privacy-choices" type="button" hidden>隐私和 Cookie 设置</button>
-  <div aria-label="全站信息"><a href="https://aka-vijay.github.io/about/">关于本站</a><a href="https://aka-vijay.github.io/contact/">联系与纠错</a><a href="https://aka-vijay.github.io/privacy/">隐私政策</a><a href="https://aka-vijay.github.io/terms/">内容标准</a></div></footer>
+  <div aria-label="全站信息"><a href="https://aka-vijay.github.io/">网站首页</a><a href="https://aka-vijay.github.io/tools/">实用工具</a><a href="https://aka-vijay.github.io/about/">关于本站</a><a href="https://aka-vijay.github.io/contact/">联系与纠错</a><a href="https://aka-vijay.github.io/privacy/">隐私政策</a><a href="https://aka-vijay.github.io/terms/">内容标准</a></div></footer>
 </body>
 </html>

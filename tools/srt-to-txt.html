@@ -25,35 +25,40 @@
     <nav class="top-nav" aria-label="主导航">
       <a href="../index.html#learn">教程</a>
       <a href="../articles/">文章</a>
-      <a href="../tools/">工具</a>
+      <a href="https://aka-vijay.github.io/tools/">工具</a>
       <a href="../resources/templates.html">资源</a>
     </nav>
     <a class="header-cta" href="../">返回首页 <span>↗</span></a>
   </header>
-<nav class="mobile-nav" aria-label="移动导航"><a href="../articles/">教程文章</a><a href="../tools/">免费工具</a><a href="../resources/templates.html">模板资源</a><a href="../about.html">关于</a></nav>
+<nav class="mobile-nav" aria-label="移动导航"><a href="../articles/">教程文章</a><a href="https://aka-vijay.github.io/tools/">免费工具</a><a href="../resources/templates.html">模板资源</a><a href="https://aka-vijay.github.io/about/">关于</a></nav>
   <main class="site-page lab">
     <section class="page-hero"><span class="section-index">SUBTITLES / TEXT</span>
       <h1>SRT 字幕转 TXT</h1><p>导入 UTF-8 字幕或粘贴 SRT，去掉序号与时间轴，导出纯文本。可选保留换行、起始时间和常见样式。</p>
     </section>
     <aside class="ad-placement ad-wide" data-ad-placement="top" aria-label="广告" hidden><span>广告</span></aside>
     <div class="workspace">
-      <div class="local-label"><span>浏览器本地处理 · 文件不上传</span><a href="./">全部工具 ↗</a></div>
+      <div class="local-label"><span>浏览器本地处理 · 文件不上传</span><a href="https://aka-vijay.github.io/tools/">全部工具 ↗</a></div>
       <iframe id="studio" title="SRT 字幕转 TXT工作区" src="workbench.html#srt" sandbox="allow-scripts allow-downloads" referrerpolicy="no-referrer"></iframe>
       <noscript>请在浏览器中启用 JavaScript 后使用工具。</noscript>
-      <h2>使用说明与常见问题</h2>
+      <h2>适合什么场景</h2><p>采访剪辑需要提取可阅读的台词时，选择逐条换行，便于对照字幕。复核双语翻译时保持原换行，若要标注剪辑时间，勾选保留起始时间。制作配音文稿时可合并成一段。转换不会听声音，也不会修改 SRT 原文件；时间轴需要保持时，使用另一个专门的修复工作流。</p><h2>使用说明与常见问题</h2>
       <details><summary>怎样从 SRT 提取纯台词？</summary><p>打开一个 UTF-8 编码的 .srt 文件，工具会自动处理。载入示例时，第一段的两行对白会合在一行，第二段的“23”会保留。只有紧挨时间轴上方的序号会作为编号处理。</p></details>
 <details><summary>剪辑对稿时，如何留下时间？</summary><p>勾选“保留起始时间”，再点“提取文字”。每段开头就会带上时间，方便回到剪辑软件定位。双语字幕可选“保留原换行”。若要保留斜体、粗体等标签，取消去掉样式的选项。</p></details>
 <details><summary>字幕不完整或显示乱码怎么办？</summary><p>检查各段之间是否有空行，时间轴应类似 00:00:01,000 --&gt; 00:00:02,500。原文件若采用其他编码，请在文本编辑器中另存为 UTF-8。文件上限 2 MB，不支持直接从视频中识别人声。</p></details>
 
-      <details><summary>我的文件保存在哪里？</summary><p>输入和结果留在独立的浏览器处理区，清空或刷新后请重新导入。下载的文件由你保管。外层页面可能展示广告，详见<a href="../privacy.html">隐私政策</a>。</p></details>
+      <details><summary>TXT 能再原样转回 SRT 吗？</summary><p>不能从已去除的编号、起止时间、分段和样式自动恢复完整原文件。保留 SRT 原件，TXT 用于核稿或文稿整理。</p></details>
+<details><summary>字幕中的数字会被误删吗？</summary><p>工具只把紧邻有效时间轴上方的纯数字行作为编号。例如字幕正文只有“23”时会保留。</p></details>
+<details><summary>输出少了一两句怎么办？</summary><p>查看处理状态是否提示跳过异常或空白段落，逐条与原字幕对照。时间轴需有效且段间有空行，先修复格式再重试。</p></details>
+<details><summary>能处理 ASS、WebVTT、内嵌 MP4 字幕吗？</summary><p>本工具面向 SRT 文本，不是视频解复用、ASS 或 WebVTT 转换器。请先使用有权处理的源字幕导出标准 SRT。</p></details>
+<details><summary>想让字幕整体提前或延后怎么办？</summary><p>TXT 提取无法保留完整时间轴；固定时间偏移可参考<a href="../articles/codex-srt-offset.html">字幕时间码修复实战</a>。如果偏差随时间增长，则可能是变速或同步漂移。</p></details>
+<details><summary>我的文件保存在哪里？</summary><p>输入和结果留在独立的浏览器处理区，清空或刷新后请重新导入。下载的文件由你保管。外层页面可能展示广告，详见<a href="https://aka-vijay.github.io/privacy/">隐私政策</a>。</p></details>
       <h2>相关工具与教程</h2><div class="related-links"><a href="json-formatter.html">JSON 格式化与校验 ↗</a><a href="image-compress.html">图片压缩与格式转换 ↗</a><a href="ncm.html">音频格式检测与转换 ↗</a></div>
     </div>
   </main>
   <footer>
     <a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a>
     <p>独立中文教程站，不隶属于 OpenAI。</p>
-    <div><a href="../privacy.html">隐私政策</a><a href="https://developers.openai.com/codex/" target="_blank" rel="noopener">官方文档 ↗</a><a href="../about.html">关于本站与广告</a></div>
+    <div><a href="https://aka-vijay.github.io/privacy/">隐私政策</a><a href="https://developers.openai.com/codex/" target="_blank" rel="noopener">官方文档 ↗</a><a href="https://aka-vijay.github.io/about/">关于本站与广告</a></div>
   <button class="privacy-choices" type="button" hidden>隐私和 Cookie 设置</button>
-  <div aria-label="全站信息"><a href="https://aka-vijay.github.io/about/">关于本站</a><a href="https://aka-vijay.github.io/contact/">联系与纠错</a><a href="https://aka-vijay.github.io/privacy/">隐私政策</a><a href="https://aka-vijay.github.io/terms/">内容标准</a></div></footer>
+  <div aria-label="全站信息"><a href="https://aka-vijay.github.io/">网站首页</a><a href="https://aka-vijay.github.io/tools/">实用工具</a><a href="https://aka-vijay.github.io/about/">关于本站</a><a href="https://aka-vijay.github.io/contact/">联系与纠错</a><a href="https://aka-vijay.github.io/privacy/">隐私政策</a><a href="https://aka-vijay.github.io/terms/">内容标准</a></div></footer>
 </body>
 </html>

@@ -23,21 +23,21 @@
     <nav class="top-nav" aria-label="主导航">
       <a href="../index.html#learn">教程</a>
       <a href="../articles/">文章</a>
-      <a href="../tools/">工具</a>
+      <a href="https://aka-vijay.github.io/tools/">工具</a>
       <a href="../resources/templates.html">资源</a>
     </nav>
     <a class="header-cta" href="../">返回首页 <span>↗</span></a>
   </header>
-<nav class="mobile-nav" aria-label="移动导航"><a href="../articles/">教程文章</a><a href="../tools/">免费工具</a><a href="../resources/templates.html">模板资源</a><a href="../about.html">关于</a></nav>
+<nav class="mobile-nav" aria-label="移动导航"><a href="../articles/">教程文章</a><a href="https://aka-vijay.github.io/tools/">免费工具</a><a href="../resources/templates.html">模板资源</a><a href="https://aka-vijay.github.io/about/">关于</a></nav>
   <main class="article-layout">
     <article class="article-main">
       <span class="section-index">WINDOWS / POWERSHELL</span>
       <h1>Windows 安装 Codex CLI 失败怎么办？</h1>
       <p class="lead">“无法加载文件 npm.ps1”和“无法将 codex 识别为命令”出现在不同阶段。先在报错的 PowerShell 窗口里跑一次检查，找出第一条失败的命令。</p>
-      <p class="article-meta">作者：AKA-VIJAY · Codex 实战指南 · <time datetime="2026-12-20">2026 年 12 月 20 日</time> 核对</p>
+      <p class="article-meta">作者：AKA-VIJAY · Codex 实战指南 · <time datetime="2026-12-27">2026 年 12 月 27 日</time> 核对</p>
       <aside class="ad-placement" data-ad-placement="article" aria-label="广告" hidden><span>广告</span></aside>
-      <nav class="article-toc" aria-label="本文目录"><a href="#check">检查环境</a><a href="#script">脚本报错</a><a href="#path">找不到命令</a><a href="#verify">验证</a></nav>
-<h2 id="check">先看 PowerShell 找到了什么</h2>
+      <nav class="article-toc" aria-label="本文目录"><a href="#check">检查环境</a><a href="#script">脚本报错</a><a href="#path">找不到命令</a><a href="#errors">分辨错误</a><a href="#verify">验证</a></nav>
+<p class="article-callout">适用范围：Windows 10/11 上使用 npm 安装 Codex CLI 的读者，重点是 PowerShell 命令解析和全局安装。独立安装器、WSL、远程 SSH 各有自己的环境，不保证存在 codex.cmd。以下命令和判断基于 npm 与 Microsoft 官方文档；本文这一轮未在 Windows 真机重现，错误文字为常见代表例，而非作者个人日志。</p><h2 id="check">先看 PowerShell 找到了什么</h2>
 <pre><code>Get-Command node,npm,npm.cmd,codex,codex.cmd -All -ErrorAction SilentlyContinue |
   Select-Object Name,Source
 node --version
@@ -57,17 +57,43 @@ npm.cmd list -g @openai/codex --depth=0</code></pre>
 <ul><li><strong>返回 False，包列表也为空。</strong> 当前 npm 环境里没有它。若刚切过 Node 版本，先回到原来的版本核对。独立安装器装的 CLI 不在 npm 列表里。</li>
 <li><strong>返回 True。</strong> 核实路径是自己的 npm 目录后，用 <code>&amp; $launcher --version</code> 直接验证。它能运行而裸命令失败时，检查当前用户的 Path 是否包含上面的目录。添加目录时保留其他条目，重开终端复查。</li>
 <li><strong>有多个路径。</strong> 对照第一步的 Source 确认实际使用的安装来源，后续只用对应方式更新。</li></ul>
+<h2 id="errors">按出现的错误分流，不要一律卸载重装</h2>
+<h3>1. PowerShell 报 PSSecurityException</h3>
+<p>例如出现「running scripts is disabled on this system」或中文的「无法加载文件，因为在此系统上禁止运行脚本」。先查看当前生效策略和各作用域：</p>
+<pre><code>Get-ExecutionPolicy
+Get-ExecutionPolicy -List
+Get-Command npm,npm.cmd,codex,codex.cmd -All -ErrorAction SilentlyContinue</code></pre>
+<p>MachinePolicy 或 UserPolicy 可能由组织管理。不要为了运行工具擅自改组策略，也不要将安全策略直接设成 Unrestricted。若管理员允许 npm 提供的 .cmd 启动方式，可使用上面的 npm.cmd。如果 .cmd 同样被组织安全产品阻止，应联系管理员。</p>
+<h3>2. CommandNotFoundException，但包确实安装了</h3>
+<p>Windows 版 npm 全局可执行入口放在 npm 的全局 prefix 目录，不是 node_modules 下面。用如下只读检查定位问题，注意 <code>where.exe</code> 是 Windows 路径搜索程序，不是 PowerShell 的 Where-Object 别名。</p>
+<pre><code>where.exe node
+where.exe npm.cmd
+where.exe codex.cmd
+npm.cmd prefix -g
+$env:Path -split ';'</code></pre>
+<p>举例：如果 prefix 为某个用户目录，且其中能找到 codex.cmd，说明包入口存在；当前 Path 没有这个目录才需要添加它。请使用 Windows 环境变量界面编辑当前用户 Path，保留原条目，避免用 setx 一次性覆盖整条 Path。重新打开终端和 IDE 后再查看 Get-Command 的 Source。</p>
+<p>若只在 VS Code 或某个 IDE 中找不到，而系统终端正常，应先退出并重启 IDE，再检查该终端究竟是本机、WSL 还是 SSH。不要把 Windows 的 npm 全局路径添加到 Linux shell。</p>
+<h3>3. 安装时报 ENOTFOUND、ETIMEDOUT 或证书错误</h3>
+<p>这是注册表连接问题，通常还没有成功安装软件。先检查 npm 当前使用的注册表和它是否可达：</p>
+<pre><code>npm.cmd config get registry
+npm.cmd ping
+npm.cmd view @openai/codex version</code></pre>
+<p>如果 ping 或查询失败，按错误区分 DNS、代理、网络访问限制和证书问题。单位网络请使用组织批准的代理和证书配置；不要关闭 strict-ssl、上传 .npmrc 或从不可信网站下载同名包。若包查询成功但安装仍失败，再核对安装错误的具体代码。</p>
+<h3>4. npm ERR! code EACCES / EPERM</h3>
+<p>权限拒绝并不自动意味着必须以管理员运行。先确认 prefix 属于自己、目标文件没有被仍在运行的进程占用，检查安全软件通知和组织权限要求。不要删除系统目录、禁用防护软件或改变整个盘的权限。多套 Node 并存时，使用同一环境的 npm 与 Codex，避免共享或错用全局安装目录。</p>
+<h3>5. 命令可运行却仍然是旧版本</h3>
+<p>检查 Get-Command -All 和 where.exe 是否列出多个入口，再用对应入口运行 --version；版本号能证明当前执行的是哪个版本，但并不证明账号已登录。决定保留哪种安装来源后，只按它的官方更新方式更新。独立安装器的版本不会因更新另一个 npm 全局包而变化。</p>
 <h2 id="verify">以一次正常启动作为验收</h2>
 <p>在新的 PowerShell 窗口运行 <code>codex.cmd --version</code>，再进入一个自己的练习目录执行 <code>codex.cmd</code>。看到登录选择或任务输入框，说明已通过启动检查。如果卡在浏览器授权，继续看<a href="codex-login.html">登录排查</a>。</p>
-      <h2>参考资料</h2><p><a href="https://learn.chatgpt.com/docs/codex/cli">OpenAI CLI 安装指南</a> · <a href="https://docs.npmjs.com/cli/v11/configuring-npm/folders">npm 全局命令位置</a> · <a href="https://learn.microsoft.com/zh-cn/powershell/module/microsoft.powershell.core/about/about_command_precedence">PowerShell 命令优先级</a></p>
+      <p>最终验收建议记录三项：<code>Get-Command codex.cmd</code> 的路径、<code>codex.cmd --version</code> 的本机版本、同一账户的 <code>codex.cmd login status</code>。只在脱敏后分享这些诊断信息。首次运行成功但授权或任务失败时，继续使用对应排查章节，不重复安装。</p><h2>参考资料</h2><p><a href="https://learn.chatgpt.com/docs/codex/cli">OpenAI CLI 安装指南</a> · <a href="https://docs.npmjs.com/cli/v11/configuring-npm/folders">npm 全局命令位置</a> · <a href="https://learn.microsoft.com/zh-cn/powershell/module/microsoft.powershell.core/about/about_command_precedence">PowerShell 命令优先级</a> · <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies/">Microsoft 执行策略</a> · <a href="https://docs.npmjs.com/cli/configuring-npm/folders/">npm 全局目录</a></p>
     </article>
     <aside class="article-aside" aria-label="继续阅读"><a href="codex-cli-quickstart.html">安装与首次使用 →</a><a href="codex-login.html">登录问题排查 →</a><a href="codex-remote-cli.html">远程主机找不到 CLI →</a><a href="./">全部教程 →</a></aside>
   </main>
   <footer>
     <a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a>
     <p>独立中文教程站，不隶属于 OpenAI。</p>
-    <div><a href="../privacy.html">隐私政策</a><a href="https://developers.openai.com/codex/" target="_blank" rel="noopener">官方文档 ↗</a><a href="../about.html">关于本站与广告</a></div>
+    <div><a href="https://aka-vijay.github.io/privacy/">隐私政策</a><a href="https://developers.openai.com/codex/" target="_blank" rel="noopener">官方文档 ↗</a><a href="https://aka-vijay.github.io/about/">关于本站与广告</a></div>
   <button class="privacy-choices" type="button" hidden>隐私和 Cookie 设置</button>
-  <div aria-label="全站信息"><a href="https://aka-vijay.github.io/about/">关于本站</a><a href="https://aka-vijay.github.io/contact/">联系与纠错</a><a href="https://aka-vijay.github.io/privacy/">隐私政策</a><a href="https://aka-vijay.github.io/terms/">内容标准</a></div></footer>
+  <div aria-label="全站信息"><a href="https://aka-vijay.github.io/">网站首页</a><a href="https://aka-vijay.github.io/tools/">实用工具</a><a href="https://aka-vijay.github.io/about/">关于本站</a><a href="https://aka-vijay.github.io/contact/">联系与纠错</a><a href="https://aka-vijay.github.io/privacy/">隐私政策</a><a href="https://aka-vijay.github.io/terms/">内容标准</a></div></footer>
 </body>
 </html>

@@ -23,11 +23,17 @@ class Page(HTMLParser):
             self.jsonld.append(json.loads(self.script)); self.script=None
 
 pages={}
+redirects = {root/"about.html": "https://aka-vijay.github.io/about/", root/"privacy.html": "https://aka-vijay.github.io/privacy/", root/"tools"/"index.html": "https://aka-vijay.github.io/tools/"}
 private_editors = {root/'tools'/name for name in ('audio-editor.html','workbench.html')}
 for file in root.rglob('*.html'):
     html=file.read_text(encoding='utf-8')
     if '</head>' not in html: continue
     parser=Page(); parser.feed(html); pages[file]=parser
+    if file in redirects:
+        assert parser.canonical == [redirects[file]]
+        assert 'content="0; url='+redirects[file]+'"' in html
+        assert 'ads.js' not in html
+        continue
     if file in private_editors:
         assert 'name="robots" content="noindex,nofollow"' in html
         assert "connect-src 'none'" in html and 'ads.js' not in html
@@ -42,7 +48,7 @@ for file, page in pages.items():
         assert target.exists(), f'Broken link {file.name}: {link}'
         if parsed.fragment and target in pages:
             assert unquote(parsed.fragment) in pages[target].ids, f'Missing anchor {file.name}: {link}'
-for editor in private_editors:
+for editor in private_editors | set(redirects):
     del pages[editor]
 urls=[n.text for n in ET.parse(root/'sitemap.xml').findall('.//{*}loc')]
 assert len(urls)==len(set(urls))==len(pages)

@@ -47,14 +47,19 @@
       </article>
     </section>
     <section class="faq" id="faq">
-      <h2>常见问题</h2>
+      <h2>实用场景与选型</h2><p>按用途选择输出：例如有权使用的录音、原创旁白和客户交付的普通音效，日常分享可选 MP3；需要再剪辑、降噪或交给后续编辑，优先保留原件并输出 WAV。不要把文件改后缀当成格式转换。转换前确认素材许可、时长、大小和声道数，试听输出后再交付。</p><h2>常见问题</h2>
       <details><summary>为什么后缀是 .ncm，检测结果却不同？</summary><p>文件可能被改过名。选择文件后，工具先检查开头的格式标记。例如，标准 WAV 通常以 RIFF 开头，并在第 9 到 12 个字节写入 WAVE。能识别格式不代表音频完整，转换时还需要浏览器成功解码。</p></details>
       <details><summary>FLAC 转 MP3 和 WAV 该怎么选？</summary><p>MP3 是有损压缩，可节省空间。WAV 输出 44.1 kHz、16 位 PCM，立体声每分钟约 10.6 MB。高采样率原件可能被重采样，请保留原件。已经压缩的 MP3 转 WAV 也无法补回丢失的细节。</p></details>
       <details><summary>音频转换失败怎么办？</summary><p>先确认源文件能完整播放。请使用较新的浏览器，检查文件是否超过限制。一次处理一首可以降低内存占用。只支持单声道和双声道，普通转码仅导出音频，不复制歌词、封面和标签。</p></details>
-      <details><summary>这个工具怎样保护我的音频？</summary><p>本页使用浏览器的音频解码能力、<a href="https://lame.sourceforge.io/" rel="noreferrer">LAME</a> 的 JavaScript 版本和本地 WAV 写入程序。页面不需要登录，不向服务器发送文件和文件名。文件选择、试听和下载在独立的浏览器沙箱内完成。工具外的说明页使用 Google AdSense，广告服务可能使用 Cookie 和 IP 地址。托管方可能记录常规网页访问。<a href="../privacy.html">查看隐私政策</a>。</p></details>
+      <details><summary>MP3 的码率怎么选？</summary><p>较高码率通常产生较大文件；较低码率适合以体积为优先的语音分享。音乐或复杂音效应测试可接受的听感。再次有损编码可能带来额外损失。</p></details>
+<details><summary>普通音频有哪些限制？</summary><p>每次最多 6 个文件，单个文件最大 80 MB；解码后必须不超过 15 分钟且为单声道或双声道。手机内存较小时建议逐个转换。</p></details>
+<details><summary>为什么显示普通格式但转换失败？</summary><p>格式检测只是检查文件头；内部编码、损坏和设备能力仍可能让浏览器无法解码。参考 <a href="https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/decodeAudioData">Web Audio 解码说明</a>。</p></details>
+<details><summary>输出的 WAV 等于无损保留原始音频吗？</summary><p>WAV 为 44.1 kHz、16 位 PCM。采样率、位深可能发生变化，不适合替代高规格母带归档；压缩源转 WAV 也不会恢复已丢失的细节。</p></details>
+<details><summary>可以处理平台受保护下载吗？</summary><p>不可以。本工具只识别受保护的 NCM 并停止。请通过原平台播放，或取得有明确授权的普通源音频。</p></details>
+<details><summary>这个工具怎样保护我的音频？</summary><p>本页使用浏览器的音频解码能力、<a href="https://lame.sourceforge.io/" rel="noreferrer">LAME</a> 的 JavaScript 版本和本地 WAV 写入程序。页面不需要登录，不向服务器发送文件和文件名。文件选择、试听和下载在独立的浏览器沙箱内完成。工具外的说明页使用 Google AdSense，广告服务可能使用 Cookie 和 IP 地址。托管方可能记录常规网页访问。<a href="https://aka-vijay.github.io/privacy/">查看隐私政策</a>。</p></details>
     </section>
     <div class="tools-next" aria-label="其他工具和教程">
-      <a href="./">全部工具 ↗</a>
+      <a href="https://aka-vijay.github.io/tools/">全部工具 ↗</a>
       <a href="srt-to-txt.html">SRT 字幕转文字 ↗</a>
       <a href="../articles/">Codex 教程目录 ↗</a>
       <a href="agents-md-generator.html">AGENTS.md 生成器 ↗</a>
@@ -63,8 +68,8 @@
   </main>
   <footer><div class="wrap">
     <span>Codex 实战指南 · 免费工具</span>
-    <span>MP3 编码使用 <a href="https://lame.sourceforge.io/" rel="noreferrer">LAME</a> · <a href="./audio-licenses.txt">开源许可与源码</a> · <a href="../privacy.html">隐私政策</a></span>
+    <span>MP3 编码使用 <a href="https://lame.sourceforge.io/" rel="noreferrer">LAME</a> · <a href="./audio-licenses.txt">开源许可与源码</a> · <a href="https://aka-vijay.github.io/privacy/">隐私政策</a></span>
   <button class="privacy-choices" type="button" hidden>隐私和 Cookie 设置</button>
-  </div><div aria-label="全站信息"><a href="https://aka-vijay.github.io/about/">关于本站</a><a href="https://aka-vijay.github.io/contact/">联系与纠错</a><a href="https://aka-vijay.github.io/privacy/">隐私政策</a><a href="https://aka-vijay.github.io/terms/">内容标准</a></div></footer>
+  </div><div aria-label="全站信息"><a href="https://aka-vijay.github.io/">网站首页</a><a href="https://aka-vijay.github.io/tools/">实用工具</a><a href="https://aka-vijay.github.io/about/">关于本站</a><a href="https://aka-vijay.github.io/contact/">联系与纠错</a><a href="https://aka-vijay.github.io/privacy/">隐私政策</a><a href="https://aka-vijay.github.io/terms/">内容标准</a></div></footer>
 </body>
 </html>

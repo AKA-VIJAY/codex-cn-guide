@@ -23,21 +23,21 @@
     <nav class="top-nav" aria-label="主导航">
       <a href="../index.html#learn">教程</a>
       <a href="../articles/">文章</a>
-      <a href="../tools/">工具</a>
+      <a href="https://aka-vijay.github.io/tools/">工具</a>
       <a href="../resources/templates.html">资源</a>
     </nav>
     <a class="header-cta" href="../">返回首页 <span>↗</span></a>
   </header>
-<nav class="mobile-nav" aria-label="移动导航"><a href="../articles/">教程文章</a><a href="../tools/">免费工具</a><a href="../resources/templates.html">模板资源</a><a href="../about.html">关于</a></nav>
+<nav class="mobile-nav" aria-label="移动导航"><a href="../articles/">教程文章</a><a href="https://aka-vijay.github.io/tools/">免费工具</a><a href="../resources/templates.html">模板资源</a><a href="https://aka-vijay.github.io/about/">关于</a></nav>
   <main class="article-layout">
     <article class="article-main">
       <span class="section-index">CLI / ACCOUNT</span>
       <h1>Codex 登录失败，浏览器授权后终端没反应怎么办？</h1>
       <p class="lead">浏览器打开了成功页，终端却还在等待。先保留原来的窗口，再开一个处于相同系统、相同用户下的终端，检查刚才那次登录有没有生效。</p>
-      <p class="article-meta">作者：AKA-VIJAY · Codex 实战指南 · <time datetime="2026-12-20">2026 年 12 月 20 日</time> 核对</p>
+      <p class="article-meta">作者：AKA-VIJAY · Codex 实战指南 · <time datetime="2026-12-27">2026 年 12 月 27 日</time> 核对</p>
       <aside class="ad-placement" data-ad-placement="article" aria-label="广告" hidden><span>广告</span></aside>
-      <nav class="article-toc" aria-label="本文目录"><a href="#status">查看状态</a><a href="#browser">本机授权</a><a href="#device">远程登录</a><a href="#verify">验收</a></nav>
-<h2 id="status">先确定卡在哪一步</h2>
+      <nav class="article-toc" aria-label="本文目录"><a href="#status">查看状态</a><a href="#browser">本机授权</a><a href="#device">远程登录</a><a href="#account">账号和计费</a><a href="#verify">验收</a></nav>
+<p class="article-callout">适用范围：已安装 Codex CLI，能运行版本命令，但 ChatGPT 浏览器授权、远程设备码或任务调用遇到问题。本文根据官方认证说明整理常见诊断，不是某次真实账号恢复案例；未在本轮重新执行账号登录，不承诺所有账号、版本或组织允许同一种方式。</p><h2 id="status">先确定卡在哪一步</h2>
 <pre><code>codex --version
 codex login status</code></pre>
 <ul><li>第一条就找不到命令，先处理<a href="codex-windows-install.html">安装或 PATH</a>，还没到登录环节。</li><li>第二条显示已登录，核对使用的是 ChatGPT 还是 API 凭据。若与预期一致，可以在练习目录重新启动 <code>codex</code>，不必再开授权页。</li><li>仍未登录，检查浏览器和启动命令的终端是否在同一台机器上。尤其注意编辑器左下角的远程连接标识。</li></ul>
@@ -48,18 +48,35 @@ codex login status</code></pre>
 <p>如果实际运行 Codex 的是远端主机，笔记本浏览器里的 localhost 通常指向笔记本。账号和工作区允许设备码登录时，在目标主机的终端执行以下命令。</p>
 <pre><code>codex login --device-auth</code></pre>
 <p>只在自己发起的登录流程中，按终端提示打开官方验证页并输入一次性代码。完成后在同一台主机运行 <code>codex login status</code>。设备码过期就重新发起一次。若组织未开放该方式，请向管理员确认支持的登录方式，不要转发设备码或认证文件。</p>
+<h2 id="account">登录、授权范围和计费不是同一件事</h2>
+<p>在排查时，将过程拆成三个阶段：CLI 启动、身份认证、任务请求。打开授权页面只说明认证开始；终端状态正确才表示当前 CLI 能读取凭据；第一项任务正常完成，才说明当前账号和环境能实际使用它。</p>
+<h3>怎样判断使用的是 ChatGPT 账号还是 API 凭据？</h3>
+<p>使用 <code>codex login status</code> 核对当前方式。ChatGPT 登录和 API 平台凭据是两种不同的入口，使用权益和计费也可能不同。不要假设 ChatGPT 订阅自动覆盖 API 调用，或 API 密钥能够解决 ChatGPT 工作区的权限问题。请只选择自己获准使用的账号和工作区。</p>
+<h3>本机能用、远程主机提示未登录</h3>
+<p>同一个 IDE 界面可以连接多个执行环境。先在目标终端确认主机、当前用户和实际 CLI 路径：</p>
+<pre><code># Linux / WSL / SSH
+hostname
+whoami
+command -v codex
+codex --version
+codex login status</code></pre>
+<p>本机 PowerShell 可使用 <code>hostname</code>、<code>whoami</code> 与 <code>Get-Command codex -All</code>。这些检查仅用于定位环境，不会读取密钥；分享输出前依然要删去用户名、主机名等敏感信息。不要复制认证缓存到不受信任的设备。</p>
+<h3>浏览器出现登录成功但终端无变化</h3>
+<p>先在相同主机、相同用户的新终端检查登录状态。如果已认证，尝试正常启动一次。如果仍未认证，关闭旧授权页并只发起一次新登录。跨设备场景优先使用官方允许的设备码方式，避免公开带认证参数的 URL、验证码或回调数据。若账号或工作区禁用某种方式，向管理员核实，不尝试绕过组织限制。</p>
+<h3>已登录，报 401、403 或 429</h3>
+<p>这些 HTTP 状态通常分别涉及认证、权限与请求限制，但真实原因以返回的详细错误和官方说明为准。先检查当前认证方式和目标工作区，再核对额度、计费和服务可用性；不要直接删除凭据、创建新账号或重复付款。网络超时也可能来自环境代理、服务状态或连接限制，而不是密码错误。</p>
 <h2 id="verify">已登录，但第一条任务仍失败</h2>
 <p>打开一个可读的练习目录，启动 Codex 后输入下面这句话。</p><pre><code>只列出当前目录下的文件名，不改文件，也不要安装依赖。</code></pre>
 <p>若提示额度用尽，核对当前使用的账号与计费方式。若只在某个目录报权限问题，换到自己的空练习目录复查。若仍需反馈，记录 CLI 版本、系统、发生时间和脱敏后的错误文字，不要附上认证缓存或完整日志。</p>
-      <h2>参考资料</h2><p><a href="https://learn.chatgpt.com/docs/auth">登录方式和设备码</a> · <a href="https://learn.chatgpt.com/docs/remote-connections#connect-to-an-ssh-host">SSH 远程项目说明</a></p>
+      <h3>提交故障反馈时应提供什么？</h3><p>记录操作系统、Codex 版本、终端是本机还是 WSL/SSH、认证方式、出现错误的阶段、错误代码和发生时间。仅摘录必要且脱敏的错误文字；不要提供密码、一次性代码、完整回调链接、API 密钥、认证缓存或包含客户信息的截图。</p><h2>参考资料</h2><p><a href="https://learn.chatgpt.com/docs/auth">登录方式和设备码</a> · <a href="https://learn.chatgpt.com/docs/remote-connections#connect-to-an-ssh-host">SSH 远程项目说明</a></p>
     </article>
     <aside class="article-aside" aria-label="继续阅读"><a href="codex-cli-quickstart.html">安装与首次使用 →</a><a href="codex-remote-cli.html">远程主机找不到 CLI →</a><a href="codex-windows-install.html">Windows 安装排错 →</a><a href="./">全部教程 →</a></aside>
   </main>
   <footer>
     <a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a>
     <p>独立中文教程站，不隶属于 OpenAI。</p>
-    <div><a href="../privacy.html">隐私政策</a><a href="https://developers.openai.com/codex/" target="_blank" rel="noopener">官方文档 ↗</a><a href="../about.html">关于本站与广告</a></div>
+    <div><a href="https://aka-vijay.github.io/privacy/">隐私政策</a><a href="https://developers.openai.com/codex/" target="_blank" rel="noopener">官方文档 ↗</a><a href="https://aka-vijay.github.io/about/">关于本站与广告</a></div>
   <button class="privacy-choices" type="button" hidden>隐私和 Cookie 设置</button>
-  <div aria-label="全站信息"><a href="https://aka-vijay.github.io/about/">关于本站</a><a href="https://aka-vijay.github.io/contact/">联系与纠错</a><a href="https://aka-vijay.github.io/privacy/">隐私政策</a><a href="https://aka-vijay.github.io/terms/">内容标准</a></div></footer>
+  <div aria-label="全站信息"><a href="https://aka-vijay.github.io/">网站首页</a><a href="https://aka-vijay.github.io/tools/">实用工具</a><a href="https://aka-vijay.github.io/about/">关于本站</a><a href="https://aka-vijay.github.io/contact/">联系与纠错</a><a href="https://aka-vijay.github.io/privacy/">隐私政策</a><a href="https://aka-vijay.github.io/terms/">内容标准</a></div></footer>
 </body>
 </html>

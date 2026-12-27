@@ -16,8 +16,8 @@
   <meta property="og:locale" content="zh_CN">
   <meta name="google-adsense-account" content="ca-pub-2228193488482404">
 </head><body>
-  <header class="site-header"><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a><nav class="top-nav" aria-label="主导航"><a href="../articles/">文章</a><a href="../tools/">工具</a><a href="../resources/templates.html">免费资源</a></nav><a class="header-cta" href="../articles/">文章目录</a></header>
-<nav class="mobile-nav" aria-label="移动导航"><a href="../articles/">教程文章</a><a href="../tools/">免费工具</a><a href="../resources/templates.html">模板资源</a><a href="../about.html">关于</a></nav>
+  <header class="site-header"><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a><nav class="top-nav" aria-label="主导航"><a href="../articles/">文章</a><a href="https://aka-vijay.github.io/tools/">工具</a><a href="../resources/templates.html">免费资源</a></nav><a class="header-cta" href="../articles/">文章目录</a></header>
+<nav class="mobile-nav" aria-label="移动导航"><a href="../articles/">教程文章</a><a href="https://aka-vijay.github.io/tools/">免费工具</a><a href="../resources/templates.html">模板资源</a><a href="https://aka-vijay.github.io/about/">关于</a></nav>
   <main class="article-layout"><article class="article-main"><span class="section-index">CLI QUICKSTART</span><h1>Codex CLI 安装与登录教程</h1>
 
 <p class="article-meta">作者：AKA-VIJAY · Codex 实战指南 · 更新于 <time datetime="2026-12-27">2026 年 12 月 27 日</time> · 约 10 分钟</p>
@@ -71,7 +71,7 @@ codex</code></pre>
 <h2 id="check">4. 打开网页，亲手验收</h2>
 <ol><li>在练习文件夹里找到 <code>index.html</code>，用浏览器打开。</li><li>确认姓名、简介和三个项目卡片都出现，没有遮挡。</li><li>缩窄窗口，检查长文字、卡片和按钮有没有溢出。</li><li>继续告诉 Codex：“把姓名改为我的名字，保留其他结构”，再刷新检查。</li></ol>
 <p>文件被生成、命令执行成功、界面看起来正确，是三种不同证据。若它没有实际打开浏览器，就不能把“已验证手机排版”当成已完成的事实。让它清楚列出没有验证的部分，你再补上检查。</p>
-<p><a href="https://aka-vijay.github.io/#task">试做第二个练习，修复搜索框</a>，或直接<a href="https://aka-vijay.github.io/downloads/codex-search-starter.zip">下载完整调试项目 ZIP</a>。解压、运行 <code>npm test</code>，初始 3 通过、3 失败；修复后应为 6 通过、0 失败。该项目已在 Node.js v24.24.0 上独立运行验证，包含需求、AGENTS.md 和验收用例；这不是 Codex 自动生成成功率的统计。进入已有代码项目后，先保存工作或创建 Git 检查点，再让 Codex 阅读规则与测试。不要把空目录练习中的“无需测试”直接套用到真实业务。</p>
+<p><a href="https://aka-vijay.github.io/practice/search/#task">试做第二个练习，修复搜索框</a>，或直接<a href="https://aka-vijay.github.io/downloads/codex-search-starter.zip">下载完整调试项目 ZIP</a>。解压、运行 <code>npm test</code>，初始 3 通过、3 失败；修复后应为 6 通过、0 失败。该项目已在 Node.js v24.24.0 上独立运行验证，包含需求、AGENTS.md 和验收用例；这不是 Codex 自动生成成功率的统计。进入已有代码项目后，先保存工作或创建 Git 检查点，再让 Codex 阅读规则与测试。不要把空目录练习中的“无需测试”直接套用到真实业务。</p>
 <h2 id="errors">5. 卡住时先查这几项</h2>
 <nav class="article-toc" aria-label="详细排错"><a href="codex-windows-install.html">Windows 安装失败</a><a href="codex-login.html">授权后没反应</a><a href="codex-remote-cli.html">远程计算机上未安装 CLI</a></nav>
 <h3>PowerShell 提示 npm.ps1 无法运行</h3><p>先尝试 <code>npm.cmd --version</code> 和 <code>npm.cmd install -g @openai/codex</code>；若 Codex 的 PowerShell 启动脚本也被拦截，尝试 <code>codex.cmd --version</code>。受管理的电脑应遵守组织策略，不必为了本教程修改全局执行策略。</p>
@@ -82,6 +82,6 @@ codex</code></pre>
 <h2>参考来源与适用范围</h2><p>安装命令参考 <a href="https://github.com/openai/codex">OpenAI Codex 官方仓库</a>，首次任务参考 <a href="https://learn.chatgpt.com/docs/codex/cli">官方 CLI 指南</a>，登录参考 <a href="https://learn.chatgpt.com/docs/auth">身份验证文档</a>。本文是本站设计的练习，不是 OpenAI 官方教程，界面和可用功能可能随版本变化。</p>
 
   </article><aside class="article-aside"><a href="prompt-templates.html">继续：四段式提示词模板</a><a href="../resources/templates.html">免费模板资源</a><a href="../tools/agents-md-generator.html">AGENTS.md 生成器</a><a href="./">全部教程</a></aside></main>
-  <footer><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a><p>独立中文教程站，不隶属于 OpenAI。</p><div><a href="../privacy.html">隐私政策</a><a href="../about.html">关于本站与广告</a></div><button class="privacy-choices" type="button" hidden>隐私和 Cookie 设置</button>
-  <div aria-label="全站信息"><a href="https://aka-vijay.github.io/about/">关于本站</a><a href="https://aka-vijay.github.io/contact/">联系与纠错</a><a href="https://aka-vijay.github.io/privacy/">隐私政策</a><a href="https://aka-vijay.github.io/terms/">内容标准</a></div></footer>
+  <footer><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a><p>独立中文教程站，不隶属于 OpenAI。</p><div><a href="https://aka-vijay.github.io/privacy/">隐私政策</a><a href="https://aka-vijay.github.io/about/">关于本站与广告</a></div><button class="privacy-choices" type="button" hidden>隐私和 Cookie 设置</button>
+  <div aria-label="全站信息"><a href="https://aka-vijay.github.io/">网站首页</a><a href="https://aka-vijay.github.io/tools/">实用工具</a><a href="https://aka-vijay.github.io/about/">关于本站</a><a href="https://aka-vijay.github.io/contact/">联系与纠错</a><a href="https://aka-vijay.github.io/privacy/">隐私政策</a><a href="https://aka-vijay.github.io/terms/">内容标准</a></div></footer>
 </body></html>
