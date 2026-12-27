@@ -7,7 +7,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 
 const source = fs.readFileSync(new URL("../ads.js", import.meta.url), "utf8");
-function run({ enabled = true, client = "ca-pub-1234567890123456", host = "aka-vijay.github.io", protocol = "https:", slot = "1234567890", twice = false, placement = "article", embed = false } = {}) {
+function run({ enabled = true, client = "ca-pub-1234567890123456", host = "aka-vijay.github.io", protocol = "https:", slot = "1234567890", twice = false, placement = "article", embed = false, pathname = "/codex-cn-guide/articles/codex-cli-quickstart.html" } = {}) {
   const head = [], observers = [], events = {};
   const container = { dataset: { adPlacement: placement }, hidden: true, children: [], appendChild(el) { this.children.push(el); } };
   const window = { SITE_CONFIG: { adsenseClient: client, adsEnabled: enabled, adSlots: { article: slot, top: "0987654321" } } };
@@ -20,7 +20,7 @@ function run({ enabled = true, client = "ca-pub-1234567890123456", host = "aka-v
     createElement: tag => ({ tag, style: {}, dataset: {}, addEventListener(name, callback) { events[name] = callback; } }),
     head: { appendChild(el) { head.push(el); } }
   };
-  const context = vm.createContext({ window, document, location: { origin: protocol + "//" + host }, console,
+  const context = vm.createContext({ window, document, location: { origin: protocol + "//" + host, pathname }, console,
     MutationObserver: class { constructor(callback) { observers.push(callback); } observe() {} } });
   vm.runInContext(source, context);
   if (twice) vm.runInContext(source, context);
@@ -53,6 +53,21 @@ test("forks, pages without a placement and invalid slots send no requests", () =
     assert.equal(result.head.length, 0);
   }
 });
+test("directory, resources and about routes do not request ads, including index aliases", () => {
+  for (const pathname of [
+    "/codex-cn-guide/about.html", "/codex-cn-guide/privacy.html",
+    "/codex-cn-guide/articles/", "/codex-cn-guide/articles/index.html",
+    "/codex-cn-guide/tools/", "/codex-cn-guide/tools/index.html",
+    "/codex-cn-guide/resources/templates.html"
+  ]) {
+    const result = run({ pathname, placement: "top" });
+    assert.equal(result.head.length, 0, pathname);
+    assert.equal(result.container.hidden, true, pathname);
+  }
+  assert.equal(run({pathname: "/", placement:"top"}).head.length, 1);
+  assert.equal(run({pathname: "/codex-cn-guide/"}).head.length, 1);
+  assert.equal(run({pathname: "/codex-cn-guide/articles/codex-cli-quickstart.html"}).head.length, 1);
+});
 test("homepage uses its own responsive unit", () => {
   const result = run({ placement: "top" });
   assert.equal(result.container.children[0].dataset.adSlot, "0987654321");
@@ -78,7 +93,7 @@ test("entry banner has one queue item and privacy choices only when applicable",
   assert.equal(count,1);
   assert.equal(window.adsbygoogle.length,1);
 });
-test("one early manual unit per content page, none in the private editor or privacy policy", () => {
+test("manual slot markup is consistent; private editor and privacy policy contain none", () => {
   const guide=new URL("../",import.meta.url);
   const publicFiles=fs.readFileSync(new URL("sitemap.txt",guide),"utf8").trim().split(/\s+/).map(u=>{
     const path=new URL(u).pathname.split("/codex-cn-guide/")[1];

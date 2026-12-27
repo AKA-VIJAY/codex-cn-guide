@@ -7,6 +7,17 @@
   // Keep forks, previews and pages without a manual slot free of ad requests.
   const production = location.origin === "https://aka-vijay.github.io" && window.top === window;
   if (!clientValid || config.adsEnabled !== true || !production) return;
+  // Navigation and informational pages are intentionally ad-free. Keep account
+  // verification intact; these destinations help users find substantive content.
+  const route = location.pathname.replace(/\/index\.html$/, "/");
+  const noAds = new Set([
+    "/codex-cn-guide/about.html",
+    "/codex-cn-guide/privacy.html",
+    "/codex-cn-guide/articles/",
+    "/codex-cn-guide/resources/templates.html",
+    "/codex-cn-guide/tools/"
+  ]);
+  if (noAds.has(route)) return;
   const slotFor = container => config.adSlots?.[container.dataset.adPlacement];
   const units = placements.filter(container => /^\d{10}$/.test(slotFor(container) || "")).slice(0, 1);
   if (units.length === 0) return;
