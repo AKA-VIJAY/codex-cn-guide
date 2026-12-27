@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="原创 Python 实战：下载批量素材整理模板，预览 MP4、MOV、图片和音频的编号计划；12 项实测覆盖不覆盖原件、复制字节一致和错误路径，再练习新增 WebP 支持。">
+  <title>用 Codex 批量整理素材文件名：先预览、再复制、不覆盖原件｜Codex 实战指南</title>
+  <link rel="canonical" href="https://aka-vijay.github.io/codex-cn-guide/articles/codex-safe-media-copy.html">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../placements.css">
+  <script src="../config.js" defer></script>
+  <script src="../ads.js" defer></script>
+  <meta property="og:title" content="用 Codex 批量整理素材文件名：先预览、再复制、不覆盖原件｜Codex 实战指南">
+  <meta property="og:description" content="原创 Python 实战：下载批量素材整理模板，预览 MP4、MOV、图片和音频的编号计划；12 项实测覆盖不覆盖原件、复制字节一致和错误路径，再练习新增 WebP 支持。">
+  <meta property="og:url" content="https://aka-vijay.github.io/codex-cn-guide/articles/codex-safe-media-copy.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="google-adsense-account" content="ca-pub-2228193488482404">
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a><nav class="top-nav"><a href="./">文章</a><a href="../tools/">工具</a><a href="../resources/templates.html">资源</a></nav><a class="header-cta" href="./">文章目录 <span>↗</span></a></header>
+<nav class="mobile-nav" aria-label="移动导航"><a href="../articles/">教程文章</a><a href="../tools/">免费工具</a><a href="../resources/templates.html">模板资源</a><a href="../about.html">关于</a></nav>
+  <main class="article-layout">
+        <article class="article-main">
+      <span class="section-index">PRACTICE / SAFE FILE WORKFLOW</span>
+      <h1>用 Codex 批量整理素材文件名：先预览、再复制、不覆盖原件</h1>
+      <p class="article-meta">作者：AKA-VIJAY · <time datetime="2026-12-27">2026 年 12 月 27 日</time> · 原创练习 · Python 3.12.16</p>
+      <p class="lead">拍摄结束后，一批相机片段、封面和录音文件名各不相同，交接给剪辑时想统一成 shot_001、shot_002……。直接批量重命名有风险：原工程可能引用原来的文件名。这里提供一个不改原件的 Python 模板，默认只列计划，经你明确执行后才复制到新目录，并用真实测试检查行为。</p>
+      <aside class="ad-placement" data-ad-placement="article" aria-label="广告" hidden><span>广告</span></aside>
+      <nav class="article-toc" aria-label="本文目录"><a href="#plan">规则与示例</a><a href="#download">下载与运行</a><a href="#verify">安全验收</a><a href="#extend">Codex 扩展练习</a><a href="#limits">适用边界</a></nav>
+      <h2 id="plan">先决定整理规则，而不是让模型直接重命名</h2>
+      <p>场景：你需要把一批原始素材的副本交给另一台剪辑电脑。本例不根据拍摄时间排序，而是按文件名排序，先忽略大小写比较，再用原名解决排序并列；序号从 001 开始，后缀统一小写。整理完成后你可以继续从原素材目录打开原工程。</p>
+      <pre><code>原文件                  新副本
+A-roll.mp4              shot_001.mp4
+B-roll.MOV              shot_002.mov
+封面.JPG                shot_003.jpg
+notes.txt               （忽略）</code></pre>
+      <p>下载包中的三个媒体扩展名文件只是本站构造的纯文本占位样例，用来验证复制与命名逻辑，不是真实视频或图片，不能用播放器打开。请不要把占位文件当作格式转换的样本。</p>
+      <h2 id="download">下载完整脚本和样例：默认没有写操作</h2>
+      <p><a href="../resources/codex-safe-media-copy.zip" download><strong>下载素材文件整理练习（ZIP，约 4.7 KB）</strong></a>，也可以从 <a href="https://github.com/AKA-VIJAY/codex-cn-guide/tree/main/examples/safe-media-copy">Github 源码目录</a>查看。仅使用 Python 标准库，不需 pip install 或 API Key。Python 3.10+ 可作为练习环境；本站实际运行环境为 Linux、Python 3.12.16，未在 Windows 或 macOS 真机验证。</p>
+      <p>解压后先在终端执行：</p>
+      <pre><code>python --version
+python -m unittest discover -s tests -v
+python organize.py samples organized --prefix shot</code></pre>
+      <p>Windows 如果只能用 Python Launcher，以上命令中的 <code>python</code> 可替换为 <code>py -3</code>。最后一条只在终端打印 JSON 计划；本站实测此时 organized 目录并不存在。输出的 <code>mode</code> 是 <code>preview</code>，files 记录原文件名和目标文件名。</p>
+      <pre><code>{
+  "mode": "preview",
+  "files": [
+    {"from": "A-roll.mp4", "to": "shot_001.mp4"},
+    {"from": "B-roll.MOV", "to": "shot_002.mov"},
+    {"from": "封面.JPG", "to": "shot_003.jpg"}
+  ]
+}</code></pre>
+      <p>确认映射符合实际用途后，再明确执行复制：</p>
+      <pre><code>python organize.py samples organized --prefix shot --apply</code></pre>
+      <p>本次实际终端提示 <code>Copied 3 files.</code>；三个文件均按计划生成。再次执行同样命令会返回退出码 1，并提示目标必须是新目录。保留原输出，使用另一个全新输出目录名即可，不必删除素材。</p>
+      <h2 id="verify">不要只验收“能跑”：检查原始文件、冲突与真实输出</h2>
+      <p>在干净解压目录执行全部单元测试，最终 ZIP 的 12 条测试全部通过，无跳过。独立执行命令后，还使用 Linux 的 <code>cmp</code> 对三个复制文件与对应样例做了逐字节比对，全部一致。</p>
+      <pre><code>Ran 12 tests
+OK</code></pre>
+      <ul>
+        <li>预览后目标目录不存在；固定排序、后缀小写；忽略不支持文件和子目录。</li>
+        <li>显式复制后输出文件与输入字节相同，原文件内容不变。</li>
+        <li>已有目标目录及其中的文件不能被覆盖；拒绝无效前缀、源内输出路径、不存在源目录、空目录、缺少输出父目录。</li>
+        <li>不跟随源文件符号链接，拒绝悬空的输出符号链接；这两项在本次 Linux 测试均实际运行。</li>
+      </ul>
+      <p>核心防覆盖方式不是先检查文件是否存在就直接用普通写入模式，而是在新目录中使用独占创建 <code>xb</code>。如果目标文件意外已经存在，打开操作会失败。</p>
+      <pre><code>with src.open("rb") as read, dst.open("xb") as write:
+    shutil.copyfileobj(read, write)</code></pre>
+      <h2 id="extend">用 Codex 增加一种格式：先写失败测试</h2>
+      <p>现有脚本只处理 MP4、MOV、JPG、JPEG、PNG、WAV。如果你需要交接 WebP 封面，先在练习目录启动 Codex（安装方法见<a href="codex-cli-quickstart.html">CLI 快速入门</a>），而不是直接让它访问正式项目文件夹。</p>
+      <pre><code>先读 AGENTS.md 和 organize.py，运行全部现有测试。
+新增一条 WebP 回归测试：
+在临时测试目录创建 Z-cover.WEBP，
+预览结果应包含 Z-cover.WEBP → shot_003.webp。
+先运行测试并确认新增测试失败。
+然后只增加 .webp 扩展名支持，不改原件保护逻辑。
+重新执行所有测试，报告真实结果和修改的文件。
+不要扫描/修改项目之外的路径。</code></pre>
+      <p>本站参考扩展在解压项目中实际验证过：在 <code>tests/test_organize.py</code> 中增加下列测试，原有三条素材排序结果中不会出现新 WebP 项，因此新增测试失败。</p>
+      <pre><code>def test_webp_supported(self):
+    (self.source / "Z-cover.WEBP").write_bytes(b"webp")
+    rows = json.loads(self.cli().stdout)["files"]
+    self.assertIn(
+        {"from": "Z-cover.WEBP", "to": "shot_003.webp"}, rows
+    )</code></pre>
+      <p>在 <code>organize.py</code> 的 <code>EXTENSIONS</code> 集合中加入 <code>".webp"</code> 后，重新运行测试。</p>
+      <div class="article-callout">参考验证结果：新增测试后 13 项测试中 1 项失败；仅增加扩展名后 13 项全部通过。该记录来自本站 Python 实际执行，并不是虚构的 Codex 对话日志。下载包保留原始版本和 12 项测试，方便独立练习。</div>
+      <p>这类扩展的关键在于验收新任务时保留此前的文件安全测试。可参考<a href="code-review-checklist.html">代码审查清单</a>检查是否偷偷增加了递归扫描、删除或覆盖逻辑。</p>
+      <h2 id="limits">正式素材使用前的四个检查</h2>
+      <ol><li>先对备份或副本操作；打开原工程确认素材引用位置，避免移动原素材目录。</li><li>本例按文件名字典序排列而非自然数字、创建时间或拍摄时间。若你需要按时间或相机分组，请先定规则和写样例测试。</li><li>确认输出盘空间。本脚本复制整个文件，未保留文件系统元数据、未解析真实媒体格式、不会自动清理部分失败的副本，也不支持执行中改变目录或恶意并发替换文件。</li><li>正式文件先小批量试跑，确认映射、输出数量和文件内容，再扩大范围；未验证超大目录性能及各剪辑器的导入行为。</li></ol>
+      <p>官方参考：<a href="https://docs.python.org/3/library/unittest.html">Python unittest 测试框架</a>、<a href="https://docs.python.org/3/library/functions.html#open">Python open 文件模式</a>。代码、占位素材和测试皆为本站原创示例。</p>
+    </article>
+    <aside class="article-aside" aria-label="继续阅读">
+      <a href="debug-with-codex.html">通用调试与回归测试 →</a>
+      <a href="agents-md-template.html">AGENTS.md 项目规则 →</a>
+      <a href="codex-srt-offset.html">字幕时间轴修复实战 →</a>
+      <a href="./">全部教程 →</a>
+    </aside>
+  </main>
+  <footer><a class="brand" href="../index.html"><span class="brand-mark">&gt;_</span><span>CODEX<span class="brand-dot">.</span>指南</span></a><p>独立中文教程站</p><div><a href="../privacy.html">隐私政策</a><a href="../about.html">关于本站与广告</a></div><button class="privacy-choices" type="button" hidden>隐私和 Cookie 设置</button>
+  <div aria-label="全站信息"><a href="https://aka-vijay.github.io/about/">关于本站</a><a href="https://aka-vijay.github.io/contact/">联系与纠错</a><a href="https://aka-vijay.github.io/privacy/">隐私政策</a><a href="https://aka-vijay.github.io/terms/">内容标准</a></div></footer>
+</body>
+</html>
